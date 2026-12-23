@@ -83,4 +83,4 @@ const io='IntersectionObserver' in window?new IntersectionObserver(es=>es.forEac
 function reveal(){if(reduce||!io)return;g.querySelectorAll('.tile').forEach((el,i)=>{el.classList.add('rv');el.style.transitionDelay=(i%4)*60+'ms';io.observe(el)})}
 let first=true;
 addEventListener('hashchange',()=>{if(reduce){build();return}document.body.classList.add('swap');setTimeout(()=>{build();document.body.classList.remove('swap')},280)});build();
-</script></body></html>
+</script><script src="nav.js"></script></body></html>

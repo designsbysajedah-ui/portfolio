@@ -66,4 +66,4 @@ addEventListener('keydown',e=>{if(e.key==='ArrowRight')go(k+1);if(e.key==='Arrow
 let x0=null;st.addEventListener('touchstart',e=>x0=e.touches[0].clientX,{passive:true});st.addEventListener('touchend',e=>{if(x0===null)return;const d=e.changedTouches[0].clientX-x0;if(Math.abs(d)>40)go(k+(d<0?1:-1));x0=null});
 go(0);
 </script>
-</body></html>
+<script src="nav.js"></script></body></html>
