@@ -1,0 +1,481 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Prescripta · Sajedah Andalsi</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Funnel+Display:wght@500;600;700&family=Funnel+Sans:wght@400;500&family=Outfit:wght@400;500;600&display=swap">
+<style>
+/* Prescripta case study. Content from the team's Prescripta presentation. */
+:root {
+  --bg: #ffffff; --soft: #f4f4f5; --ink: #0e0e0e; --sec: #4a4a4a; --mut: #6b6b6b;
+  --line: rgba(14, 14, 14, 0.12); --accent: #1f44ff;
+  --display: "Funnel Display", "Helvetica Neue", system-ui, sans-serif;
+  --body: "Funnel Sans", "Helvetica Neue", system-ui, sans-serif;
+  --gut: max(40px, env(safe-area-inset-left, 0px)); --gutr: max(40px, env(safe-area-inset-right, 0px));
+  color-scheme: light;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 18px/1.65 var(--body); -webkit-font-smoothing: antialiased; overflow-x: clip; }
+img { display: block; max-width: 100%; }
+a { color: inherit; text-decoration: none; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
+h1, h2, h3, p, blockquote, figure { margin: 0; }
+h1, h2, h3 { font-family: var(--display); font-weight: 600; }
+@view-transition { navigation: auto; }
+
+/* Header + reading progress */
+header { position: fixed; top: 0; left: 0; right: 0; z-index: 20; height: 68px; display: flex; align-items: center; justify-content: space-between; padding: 0 var(--gutr) 0 var(--gut); background: rgba(255, 255, 255, .92); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); box-shadow: 0 1px 0 var(--line); }
+header .name { font: 600 18px var(--display); display: flex; gap: 10px; align-items: center; }
+header .dot { width: 10px; height: 10px; border-radius: 50%; background: var(--accent); }
+header nav { display: flex; gap: 24px; font-size: 15px; color: var(--sec); }
+header nav a:hover { color: var(--accent); }
+.progress { position: fixed; top: 68px; left: 0; height: 2px; width: 100%; background: var(--accent); transform-origin: 0 50%; transform: scaleX(0); z-index: 21; }
+
+/* Hero */
+.hero { padding: 140px var(--gutr) 0 var(--gut); max-width: 1400px; margin: 0 auto; }
+.back { font-size: 15px; color: var(--mut); display: inline-flex; gap: 8px; }
+.back:hover { color: var(--accent); }
+.meta { margin-top: 32px; font-size: 15px; color: var(--mut); display: flex; flex-wrap: wrap; gap: 4px 0; }
+.meta span + span::before { content: "·"; margin: 0 10px; }
+.hero h1 { font-size: clamp(64px, 11vw, 176px); line-height: .86; letter-spacing: -0.065em; font-weight: 700; margin-top: 16px; }
+.hero .sub { display: grid; grid-template-columns: 1fr auto; gap: 24px 48px; align-items: end; margin-top: 28px; }
+.hero .sub p { font-size: clamp(20px, 2vw, 26px); color: var(--sec); max-width: 36ch; line-height: 1.4; }
+.pill { display: inline-flex; align-items: center; height: 50px; padding: 0 24px; border-radius: 99px; background: var(--accent); color: #fff; font-weight: 500; font-size: 16px; white-space: nowrap; transition: background-color .25s; }
+.pill:hover { background: var(--ink); }
+.cover { margin: 56px auto 0; max-width: 1400px; padding: 0 var(--gutr) 0 var(--gut); }
+.cover .im { border-radius: 24px; overflow: hidden; aspect-ratio: 16 / 9; background: var(--soft); position: relative; }
+.cover .im img { position: absolute; left: 0; top: -10%; width: 100%; height: 120%; object-fit: cover; will-change: transform; }
+.stats { max-width: 1400px; margin: 0 auto; padding: 48px var(--gutr) 0 var(--gut); display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; }
+.stat { border-top: 2px solid var(--ink); padding-top: 16px; }
+.stat .n { font: 700 clamp(44px, 5vw, 72px)/1 var(--display); letter-spacing: -0.05em; font-variant-numeric: tabular-nums; }
+.stat .l { font-size: 15px; color: var(--sec); margin-top: 8px; }
+
+/* Body: sticky contents + sections */
+.body { max-width: 1400px; margin: 0 auto; padding: 120px var(--gutr) 0 var(--gut); display: grid; grid-template-columns: 220px 1fr; gap: 64px; }
+.toc { position: sticky; top: 108px; align-self: start; }
+.toc p { font-size: 14px; color: var(--mut); margin-bottom: 14px; }
+.toc ol { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; font-size: 15px; }
+.toc a { display: flex; align-items: center; gap: 12px; color: var(--mut); transition: color .25s; }
+.toc a i { width: 16px; height: 2px; background: var(--line); transition: width .35s cubic-bezier(.2, .7, .2, 1), background-color .25s; }
+.toc a.on { color: var(--ink); font-weight: 500; }
+.toc a.on i { width: 32px; background: var(--accent); }
+section { padding-bottom: 140px; scroll-margin-top: 100px; }
+.eyebrow { font-size: 15px; color: var(--accent); font-weight: 500; }
+section h2 { font-size: clamp(36px, 4.4vw, 64px); line-height: 1; letter-spacing: -0.045em; margin-top: 12px; max-width: 18ch; }
+.lead { font-size: 21px; color: var(--sec); max-width: 60ch; margin-top: 24px; line-height: 1.55; }
+.grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-top: 48px; }
+.grid3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin-top: 48px; }
+.item { border-top: 1px solid var(--line); padding-top: 18px; }
+.item b { display: block; font: 600 21px/1.25 var(--display); letter-spacing: -0.02em; }
+.item p { color: var(--sec); font-size: 16px; margin-top: 8px; }
+.item .num { font: 600 14px var(--display); color: var(--accent); display: block; margin-bottom: 8px; }
+figure { margin-top: 48px; }
+figure .im { border-radius: 18px; overflow: hidden; background: var(--soft); position: relative; }
+figure img { width: 100%; height: 100%; object-fit: cover; }
+figcaption { font-size: 15px; color: var(--mut); margin-top: 12px; }
+.figs2 { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+.figs2 figure { margin-top: 48px; }
+
+/* Placeholders */
+.todo { color: var(--accent); }
+.ph { display: flex; flex-direction: column; justify-content: flex-end; gap: 2px; padding: 18px; font-size: 14px; color: var(--mut); background: var(--soft); }
+.ph b { color: var(--accent); font-weight: 600; }
+
+/* Constraints: can vs can't */
+.split { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-top: 48px; }
+.split > div { border-radius: 20px; padding: 28px; }
+.split .yes { background: var(--soft); }
+.split .no { border: 1px solid var(--line); }
+.split h3 { font-size: 22px; letter-spacing: -0.02em; display: flex; align-items: center; gap: 10px; }
+.split h3 i { width: 10px; height: 10px; border-radius: 50%; background: var(--accent); }
+.split .no h3 i { background: transparent; border: 2px solid var(--mut); }
+.split ul { margin: 16px 0 0; padding: 0; list-style: none; display: grid; gap: 10px; font-size: 16px; color: var(--sec); }
+
+/* Survey bars */
+.bars { margin-top: 48px; display: grid; gap: 18px; max-width: 860px; }
+.bars h3 { font-size: 20px; letter-spacing: -0.02em; margin-top: 16px; }
+.bar { display: grid; grid-template-columns: 80px 1fr; gap: 20px; align-items: center; }
+.bar .f { font: 700 26px var(--display); letter-spacing: -0.03em; font-variant-numeric: tabular-nums; }
+.bar .t { font-size: 16px; color: var(--sec); }
+.bar .track { grid-column: 2; height: 8px; border-radius: 99px; background: var(--soft); overflow: hidden; margin-top: 8px; }
+.bar .track i { display: block; height: 100%; width: var(--w); background: var(--accent); border-radius: 99px; transform-origin: 0 50%; transition: transform 1.1s cubic-bezier(.2, .7, .2, 1); }
+.anim .bar .track i { transform: scaleX(0); }
+.anim .bars.in .bar .track i { transform: scaleX(1); }
+
+/* Quotes */
+blockquote { margin-top: 48px; font: 500 clamp(28px, 3.2vw, 44px)/1.18 var(--display); letter-spacing: -0.03em; max-width: 26ch; padding-left: 28px; border-left: 4px solid var(--accent); }
+blockquote cite { display: block; font: 400 15px var(--body); letter-spacing: 0; color: var(--mut); margin-top: 16px; font-style: normal; }
+.qpair { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-top: 48px; }
+.q { border-radius: 20px; padding: 28px; background: var(--soft); }
+.q.miss { background: var(--ink); color: #fff; }
+.q span { font: 600 14px var(--display); color: var(--accent); }
+.q.miss span { color: #8fa2ff; }
+.q p { font: 500 22px/1.35 var(--display); letter-spacing: -0.02em; margin-top: 12px; }
+
+/* Persona */
+.persona { display: grid; grid-template-columns: 280px 1fr; gap: 40px; margin-top: 48px; align-items: start; }
+.persona .im { aspect-ratio: 4 / 5; border-radius: 20px; overflow: hidden; }
+.persona blockquote { margin-top: 0; font-size: clamp(24px, 2.4vw, 32px); }
+.tags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 24px; }
+.tags span { border: 1px solid var(--line); border-radius: 99px; padding: 6px 14px; font-size: 14px; }
+
+/* Prototype versions */
+.versions { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 24px; }
+.v { border: 1px solid var(--line); border-radius: 18px; padding: 22px; transition: border-color .25s, transform .35s cubic-bezier(.2, .7, .2, 1); }
+.v:hover { border-color: var(--accent); transform: translateY(-4px); }
+.v span { font: 700 32px var(--display); color: var(--accent); letter-spacing: -0.04em; }
+.v b { display: block; font: 600 18px var(--display); margin-top: 8px; }
+.v p { font-size: 15px; color: var(--sec); margin-top: 6px; }
+
+/* Next project */
+.next { display: block; background: var(--ink); color: #fff; margin-top: 40px; position: relative; overflow: hidden; }
+.next .in { max-width: 1400px; margin: 0 auto; padding: 120px var(--gutr) 120px var(--gut); display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: center; }
+.next small { color: rgba(255, 255, 255, .6); font-size: 15px; }
+.next h2 { font-size: clamp(56px, 8vw, 128px); line-height: .9; letter-spacing: -0.06em; margin-top: 12px; transition: color .25s; }
+.next:hover h2 { color: #8fa2ff; }
+.next .im { border-radius: 20px; overflow: hidden; aspect-ratio: 1150 / 759; }
+.next .im img { width: 100%; height: 100%; object-fit: cover; transition: transform .8s cubic-bezier(.2, .7, .2, 1); }
+.next:hover .im img { transform: scale(1.04); }
+footer { background: var(--ink); color: rgba(255, 255, 255, .6); padding: 0 var(--gutr) 40px var(--gut); font-size: 15px; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 16px; }
+footer nav { display: flex; gap: 20px; flex-wrap: wrap; }
+footer a:hover { color: #fff; }
+
+/* Reveal */
+.rv { transition: opacity .9s cubic-bezier(.2, .7, .2, 1), transform .9s cubic-bezier(.2, .7, .2, 1); }
+.anim .rv:not(.in) { opacity: 0; transform: translateY(36px); }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .cover .im img { transform: none !important; }
+  .anim .bar .track i { transform: none; }
+  @view-transition { navigation: none; }
+}
+
+@media (max-width: 1024px) {
+  .body { grid-template-columns: 1fr; gap: 0; padding-top: 88px; }
+  .toc { display: none; }
+  .stats { grid-template-columns: 1fr 1fr; }
+  .next .in { grid-template-columns: 1fr; }
+}
+@media (max-width: 720px) {
+  :root { --gut: max(16px, env(safe-area-inset-left, 0px)); --gutr: max(16px, env(safe-area-inset-right, 0px)); }
+  body { font-size: 17px; }
+  header nav { gap: 16px; font-size: 14px; }
+  header nav a.opt { display: none; }
+  .hero { padding-top: 104px; }
+  .hero .sub { grid-template-columns: 1fr; }
+  .cover .im { aspect-ratio: 4 / 3; border-radius: 18px; }
+  .grid2, .grid3, .split, .figs2, .qpair, .versions { grid-template-columns: 1fr; }
+  .persona { grid-template-columns: 1fr; }
+  .persona .im { max-width: 240px; }
+  section { padding-bottom: 96px; }
+  .lead { font-size: 18px; }
+  .bar { grid-template-columns: 64px 1fr; gap: 14px; }
+  .bar .f { font-size: 22px; }
+}
+
+/* Caffeine Collectiv: one calm reading column */
+.cc .hero h1 { font-size: clamp(52px, 8.4vw, 132px); line-height: .9; }
+.cc .body { grid-template-columns: 200px minmax(0, 760px); justify-content: start; gap: 80px; }
+.cc section { padding-bottom: 120px; }
+.cc section h2 { font-size: clamp(32px, 3.6vw, 48px); line-height: 1.08; letter-spacing: -0.035em; max-width: 22ch; }
+.cc .lead { font-size: 19px; line-height: 1.7; color: var(--sec); max-width: 64ch; }
+.cc .note { margin-top: 28px; padding: 20px 24px; border-radius: 16px; background: var(--soft); font-size: 16px; color: var(--sec); max-width: 64ch; }
+.cc .note b { color: var(--ink); font-weight: 600; }
+.cc figure .im { border-radius: 16px; border: 1px solid var(--line); }
+.cc .bars h3 { font: 500 17px var(--body); color: var(--ink); letter-spacing: 0; margin-top: 28px; }
+.cc .bars h3 small { color: var(--mut); font-size: 15px; margin-left: 8px; }
+.cc .bar { grid-template-columns: 64px 1fr; row-gap: 4px; }
+.cc .bar .f { font-size: 20px; }
+.cc .bar .t { font-size: 16px; }
+.cc .stats { grid-template-columns: repeat(4, 1fr); }
+.cc .stat { border-top-width: 1px; }
+.cc .stat .n { font-size: clamp(40px, 4.4vw, 60px); }
+.feat { display: grid; grid-template-columns: 220px 1fr; gap: 40px; align-items: start; padding: 40px 0; border-top: 1px solid var(--line); }
+.feat:first-of-type { margin-top: 40px; }
+.feat .shot { border-radius: 22px; overflow: hidden; border: 1px solid var(--line); aspect-ratio: 390 / 844; background: var(--soft); }
+.feat .shot img { width: 100%; height: 100%; object-fit: cover; object-position: top; }
+.feat .num { font: 600 14px var(--display); color: var(--accent); }
+.feat h3 { font-size: 24px; letter-spacing: -0.02em; margin-top: 6px; }
+.feat p { color: var(--sec); font-size: 17px; margin-top: 10px; }
+.feat ul { margin: 14px 0 0; padding-left: 18px; color: var(--sec); font-size: 16px; display: grid; gap: 6px; }
+.shots3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 40px; }
+.shots3 figure { margin: 0; }
+.shots3 .im { aspect-ratio: 390 / 844; border-radius: 18px !important; }
+.shots3 img { object-position: top; }
+.before { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 40px; }
+.before > div { border: 1px solid var(--line); border-radius: 16px; padding: 22px 24px; }
+.before span { font: 600 13px var(--display); letter-spacing: .04em; text-transform: uppercase; color: var(--mut); }
+.before .after span { color: var(--accent); }
+.before p { margin-top: 8px; font-size: 17px; }
+.cc .cover .im { aspect-ratio: 2300 / 1518; border-radius: 20px; }
+@media (max-width: 1024px) { .cc .body { grid-template-columns: 1fr; } }
+@media (max-width: 720px) {
+  .cc .stats { grid-template-columns: 1fr 1fr; }
+  .feat { grid-template-columns: 1fr; gap: 20px; }
+  .feat .shot { max-width: 220px; }
+  .shots3 { grid-template-columns: repeat(3, 1fr); gap: 8px; }
+  .before { grid-template-columns: 1fr; }
+}
+
+/* Covers: show the whole image, no crop */
+.cover .im img { top: 0 !important; height: 100% !important; transform: none !important; }
+.next .im { aspect-ratio: 3 / 2 !important; }
+.cc-proto{display:grid;grid-template-columns:340px 1fr;gap:48px;align-items:center;margin-top:32px}
+.cc-frame{width:340px;height:700px;border-radius:24px;background:transparent;overflow:hidden}
+.cc-frame iframe{width:100%;height:100%;border:0;display:block;background:transparent}
+.cc-steps{list-style:none;padding:0;margin:0;display:grid;gap:22px;counter-reset:s}
+.cc-steps li{counter-increment:s;display:grid;grid-template-columns:44px 1fr;gap:4px 14px}
+.cc-steps li::before{content:counter(s);grid-row:span 2;width:36px;height:36px;border-radius:50%;background:var(--accent);color:#fff;display:grid;place-items:center;font-size:15px;font-weight:500}
+.cc-steps b{font-weight:500;font-size:18px}.cc-steps span{color:#6b6b6b;font-size:15px;line-height:1.45}
+@media (max-width:900px){.cc-proto{grid-template-columns:1fr}.cc-frame{width:340px;height:700px;margin:0 auto}}
+
+/* Prescripta: brand slate + mint used only inside product moments */
+.px{--slate:#223440;--mint:#eefaf8;--fog:#b9cdd8;--steel:#4d6676}
+.band{background:var(--slate);color:#fff;padding:120px 0;margin:0 0 140px}
+.band .wide{max-width:1400px;margin:0 auto;padding:0 var(--gutr) 0 var(--gut)}
+.band .eyebrow{color:#9fd8cf}
+.band h2{font-size:clamp(32px,3.6vw,48px);line-height:1.08;letter-spacing:-.035em;max-width:22ch;margin-top:12px}
+.band .lead{color:rgba(255,255,255,.72);font-size:19px;max-width:60ch}
+.mess{position:relative;margin-top:40px;border-radius:16px;overflow:hidden;background:#11181d}
+.mess img{width:100%;filter:saturate(.9)}
+.mess .tag{position:absolute;left:20px;bottom:20px;background:#fff;color:var(--ink);font-size:14px;padding:8px 14px;border-radius:99px}
+.ins{list-style:none;padding:0;margin:40px 0 0;counter-reset:i}
+.ins li{display:grid;grid-template-columns:56px 1fr;padding:20px 0;border-top:1px solid var(--line);counter-increment:i;font-size:17px;color:var(--sec)}
+.ins li::before{content:counter(i,decimal-leading-zero);font:600 14px var(--display);color:var(--accent);padding-top:4px}
+.ins b{display:block;color:var(--ink);font:600 19px/1.3 var(--display);margin-bottom:4px}
+.big72{display:grid;grid-template-columns:auto 1fr;gap:32px;align-items:center;margin-top:40px;padding:28px;border-radius:20px;background:var(--soft)}
+.big72 .n{font:700 88px/1 var(--display);letter-spacing:-.05em;color:var(--accent)}
+.big72 .dots{display:grid;grid-template-columns:repeat(25,1fr);gap:5px;margin-top:14px}
+.big72 .dots i{aspect-ratio:1;border-radius:50%;background:var(--line)}
+.big72 .dots i.f{background:var(--accent)}
+.big72 p{font-size:17px;color:var(--sec)}
+.pcard{display:grid;grid-template-columns:200px 1fr;gap:36px;margin-top:40px;align-items:start}
+.pcard img{width:200px;height:200px;border-radius:50%;object-fit:cover}
+.pcard dl{display:grid;grid-template-columns:110px 1fr;gap:8px 16px;margin:20px 0 0;font-size:16px}
+.pcard dt{color:var(--mut)}.pcard dd{margin:0}
+.gf{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:32px}
+.gf>div{border-radius:18px;padding:24px}
+.gf .g{background:var(--soft)}.gf .f{border:1px solid var(--line)}
+.gf h3{font-size:19px;letter-spacing:-.01em}
+.gf ul{margin:12px 0 0;padding-left:18px;color:var(--sec);font-size:16px;display:grid;gap:8px}
+/* journey */
+.jr{margin-top:40px}
+.jr svg{width:100%;height:auto;display:block;overflow:visible}
+.jr .steps{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin-top:8px}
+.jr .steps button{font:500 14px/1.25 var(--body);color:var(--mut);background:none;border:0;border-top:2px solid var(--line);padding:12px 4px 0;text-align:left;cursor:pointer;transition:color .25s,border-color .25s}
+.jr .steps button[aria-selected=true]{color:var(--ink);border-color:var(--accent)}
+.jr .detail{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:28px}
+.jr .detail div{border-radius:16px;padding:20px 22px;background:var(--soft);transition:opacity .3s}
+.jr .detail div:nth-child(2){background:#fff1ef}
+.jr .detail div:nth-child(3){background:#edf1ff}
+.jr .detail span{font:600 13px var(--display);color:var(--mut)}
+.jr .detail div:nth-child(2) span{color:#c2410c}.jr .detail div:nth-child(3) span{color:var(--accent)}
+.jr .detail ul{margin:10px 0 0;padding:0;list-style:none;display:grid;gap:6px;font-size:16px}
+.jr .feel{font:600 22px var(--display);letter-spacing:-.02em;margin-top:24px}
+.jr .feel small{font:400 15px var(--body);color:var(--mut);margin-left:8px}
+/* browser frame */
+.win{border-radius:14px;overflow:hidden;background:#fff;box-shadow:0 30px 60px -30px rgba(34,52,64,.45),0 0 0 1px rgba(34,52,64,.1)}
+.win .bar{height:30px;display:flex;align-items:center;gap:6px;padding:0 12px;background:#e9eef1}
+.win .bar i{width:9px;height:9px;border-radius:50%;background:#c9d3d9}
+.win img{width:100%;display:block}
+.wire{margin-top:40px;border-radius:16px;overflow:hidden}
+.v1{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:24px}
+.v1 figure{margin:0}
+/* testing quotes */
+.quotes{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:40px}
+.quotes p{border-radius:16px;padding:20px 22px;background:var(--soft);font:500 18px/1.4 var(--display);letter-spacing:-.01em;margin:0}
+.quotes p.hit{background:var(--ink);color:#fff}
+.quotes p.hit::after{content:"Changed";display:block;font:500 13px var(--body);color:#8fa2ff;margin-top:10px}
+/* before / after */
+.ba-tabs{display:flex;flex-wrap:wrap;gap:8px;margin-top:40px}
+.ba-tabs button,.tour-nav button{font:500 15px var(--body);height:40px;padding:0 16px;border-radius:99px;border:1px solid var(--line);background:#fff;color:var(--sec);cursor:pointer;transition:background-color .25s,color .25s,border-color .25s}
+.ba-tabs button[aria-selected=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.ba{margin-top:24px;border-radius:22px;background:linear-gradient(160deg,#eaf6f4,#c9dbe2);padding:40px}
+.ba .row{display:grid;grid-template-columns:1fr 48px 1fr;align-items:center;gap:12px}
+.ba .row>div{display:flex;flex-direction:column;align-items:center;gap:12px}
+.ba .row img{max-height:420px;width:auto;max-width:100%;border-radius:12px;box-shadow:0 20px 40px -24px rgba(34,52,64,.5)}
+.ba .row span{font:500 13px var(--body);color:var(--steel);background:rgba(255,255,255,.7);padding:4px 12px;border-radius:99px}
+.ba .arrow{font-size:28px;color:var(--steel);text-align:center}
+.ba blockquote{margin:28px auto 0;max-width:50ch;font-size:22px;border:0;padding:0;text-align:center;color:var(--slate)}
+.ba-pane{display:none}.ba-pane.on{display:block;animation:fade .45s ease}
+@keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+/* final tour */
+.tour{display:grid;grid-template-columns:240px minmax(0,900px);gap:40px;align-items:start;margin-top:48px}
+.tour-nav{display:grid;gap:6px}
+.tour-nav button{text-align:left;border-radius:12px;height:auto;padding:12px 16px;border-color:transparent;background:none}
+.tour-nav button[aria-selected=true]{background:rgba(255,255,255,.1);color:#fff}
+.band .tour-nav button{color:rgba(255,255,255,.6)}
+.tour-nav button small{display:block;font-size:13px;color:rgba(255,255,255,.45);margin-top:2px}
+.tour .win{position:relative}
+.tour .screen{position:relative;aspect-ratio:685/444;background:var(--mint)}
+.tour .screen img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .45s}
+.tour .screen img.on{opacity:1}
+.tour .cap{margin-top:16px;color:rgba(255,255,255,.7);font-size:16px;min-height:2.6em}
+@media (max-width:900px){.tour{grid-template-columns:1fr}.tour-nav{grid-template-columns:repeat(3,1fr)}.jr .steps{grid-template-columns:repeat(4,1fr)}.jr .detail{grid-template-columns:1fr}.ba .row{grid-template-columns:1fr}.ba .arrow{transform:rotate(90deg)}.ba{padding:24px}}
+@media (max-width:600px){.gf,.quotes,.v1{grid-template-columns:1fr}.pcard{grid-template-columns:1fr}.pcard img{width:140px;height:140px}.big72{grid-template-columns:1fr}.tour-nav{grid-template-columns:1fr 1fr}.ba blockquote{font-size:18px}}
+@media (prefers-reduced-motion:reduce){.ba-pane.on{animation:none}.tour .screen img{transition:none}}
+
+header .name .logo { height: 30px; width: auto; display: block; }
+@media (max-width: 600px) { header .name .logo { height: 26px; } }
+</style></head><body class="cc px">
+<header><a class="name" href="index.html"><img class="logo" src="images/logo-blue.svg" alt="Designs by Sajedah"></a><nav aria-label="Main"><a href="gallery.html">Gallery</a><a class="opt" href="index.html#community">Community</a><a href="index.html#about">About</a><a href="index.html#contact">Contact</a></nav></header>
+<div class="progress" id="progress" aria-hidden="true"></div>
+<main>
+<div class="hero">
+  <a class="back" href="index.html#work">← All projects</a>
+  <p class="meta"><span>Healthcare</span><span>Web app</span><span>Team project</span><span>2025</span></p>
+  <h1>Prescripta</h1>
+  <div class="sub"><p>A streamlined pharmacy management portal that brings every daily task into one clear, organized view.</p></div>
+</div>
+<div class="cover"><div class="im" style="aspect-ratio:1952/1266"><img id="coverImg" src="images/prescripta/cover-sajedah.jpg" alt="Prescripta: a streamlined pharmacy management portal, on a desktop and a phone"></div></div>
+<div class="stats">
+  <div class="stat rv"><div class="n">72%</div><div class="l">of patients prefer providers engaged in their outcomes</div></div>
+  <div class="stat rv"><div class="n">7</div><div class="l">steps mapped in the user journey</div></div>
+  <div class="stat rv"><div class="n">6</div><div class="l">pieces of user testing feedback</div></div>
+  <div class="stat rv"><div class="n">4</div><div class="l">design changes from testing</div></div>
+</div>
+<div class="body">
+  <aside class="toc" aria-label="Sections"><p>On this page</p><ol id="toc">
+    <li><a href="#problem"><i></i>The problem</a></li><li><a href="#research"><i></i>Research</a></li><li><a href="#persona"><i></i>Persona</a></li>
+    <li><a href="#journey"><i></i>User journey</a></li><li><a href="#initial"><i></i>Initial designs</a></li><li><a href="#testing"><i></i>User testing</a></li>
+    <li><a href="#changes"><i></i>Design changes</a></li><li><a href="#final"><i></i>Final designs</a></li><li><a href="#reflection"><i></i>Reflection</a></li>
+  </ol></aside>
+  <div>
+    <section id="problem">
+      <p class="eyebrow rv">The problem</p>
+      <h2 class="rv">Pharmacy software looks like this.</h2>
+      <div class="mess rv"><img src="images/prescripta/cut/mess.jpg" alt="Collage of cluttered existing pharmacy portals"></div>
+      <p class="lead rv">There is a need for a platform that manages patients and addresses issues by providing secure access to patient data, enabling pharmacists to monitor treatment progress, identify potential drug interactions, and enhance communication with both patients and healthcare providers.</p>
+    </section>
+    <section id="research">
+      <p class="eyebrow rv">Research</p>
+      <h2 class="rv">Too much data on screen, not enough patient.</h2>
+      <div class="big72 rv"><div class="n">72%</div><div><p>of patients prefer pharmaceutical providers engaged in their outcomes, yet many current interfaces make patient information and updates feel secondary.</p><div class="dots" aria-hidden="true"><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i></div></div></div>
+      <ol class="ins rv">
+        <li><div><b>Information overload</b>Pharmaceutical portals contain important data that often needs to be available quickly. Many pieces of data on the screen at once make current interfaces cumbersome to navigate.</div></li>
+        <li><div><b>Real barriers</b>Issues like regulation, integration with workflow, security and privacy, and organizational policy remain barriers.</div></li>
+        <li><div><b>Safety needs speed</b>Access to current prescriptions, allergies and medical histories helps prevent medication errors and flags potential drug interactions instantly.</div></li>
+        <li><div><b>Cleaner structure</b>There are organization struggles within current portals, and a cleaner structure would make common tasks much easier.</div></li>
+      </ol>
+      <p class="note rv"><b>Domain:</b> a young pharmacist or technician, age 30 to 34, a couple of years into the job, who feels their management system is dated.</p>
+    </section>
+    <section id="persona">
+      <p class="eyebrow rv">Persona</p>
+      <h2 class="rv">Meet Dr. Doktoure.</h2>
+      <div class="pcard rv"><img src="images/prescripta/cut/doc.jpg" alt="Dr. Doktoure, persona">
+        <div><p class="lead" style="margin:0">Tech-savvy but busy, he manages prescription review, dispensing, inventory, patient communication and reporting, overseeing staff and operations while working directly with patients and payers.</p>
+        <dl><dt>Age</dt><dd>34</dd><dt>Role</dt><dd>Pharmacy Technician</dd><dt>Experience</dt><dd>6 years in retail pharmacy</dd><dt>Location</dt><dd>Sacramento, CA</dd></dl></div></div>
+      <div class="gf rv"><div class="g"><h3>His goals</h3><ul><li>See upcoming patient requests and daily tasks easily</li><li>Search medication and find its ingredients and info easily</li><li>View a patient profile with current prescriptions, recent symptoms and information including insurance</li></ul></div>
+      <div class="f"><h3>His frustrations</h3><ul><li>Clunky portal design makes things cramped, with a high learning curve</li><li>Manual insurance verification and delays</li><li>Medication expiry issues</li><li>Delayed or missed notifications, no follow-ups and limited access to counseling</li></ul></div></div>
+    </section>
+    <section id="journey">
+      <p class="eyebrow rv">User journey</p>
+      <h2 class="rv">The day dips at process and dispense.</h2>
+      <p class="lead rv">We mapped feelings, actions, pain points and opportunities across seven steps, from login to the end-of-day report. Pick a step to see what happens there.</p>
+      <div class="jr rv" id="jr"><svg viewBox="0 -10 700 160" role="img" aria-label="Feelings across the journey: neutral at login, mostly positive at the dashboard, neutral at review, negative at process and dispense, then neutral through report">
+<g font-family="Funnel Sans" font-size="11" fill="#6b6b6b"><text x="0" y="29">Positive</text><text x="0" y="79">Neutral</text><text x="0" y="129">Negative</text></g>
+<g stroke="rgba(14,14,14,.1)" stroke-dasharray="3 5"><line x1="56" x2="700" y1="25" y2="25"/><line x1="56" x2="700" y1="75" y2="75"/><line x1="56" x2="700" y1="125" y2="125"/></g>
+<path d="M50.0,75.0 C100.0,75.0 100.0,25.0 150.0,25.0 C200.0,25.0 200.0,75.0 250.0,75.0 C300.0,75.0 300.0,125.0 350.0,125.0 C400.0,125.0 400.0,75.0 450.0,75.0 C500.0,75.0 500.0,75.0 550.0,75.0 C600.0,75.0 600.0,75.0 650.0,75.0" fill="none" stroke="#1f44ff" stroke-width="2.5"/>
+<rect id="jsel" x="0" y="0" width="100.0" height="150" fill="rgba(31,68,255,.06)" rx="10"/>
+<circle data-i="0" cx="50.0" cy="75.0" r="7" fill="#fff" stroke="#1f44ff" stroke-width="3"/><circle data-i="1" cx="150.0" cy="25.0" r="7" fill="#fff" stroke="#1f44ff" stroke-width="3"/><circle data-i="2" cx="250.0" cy="75.0" r="7" fill="#fff" stroke="#1f44ff" stroke-width="3"/><circle data-i="3" cx="350.0" cy="125.0" r="7" fill="#fff" stroke="#c2410c" stroke-width="3"/><circle data-i="4" cx="450.0" cy="75.0" r="7" fill="#fff" stroke="#1f44ff" stroke-width="3"/><circle data-i="5" cx="550.0" cy="75.0" r="7" fill="#fff" stroke="#1f44ff" stroke-width="3"/><circle data-i="6" cx="650.0" cy="75.0" r="7" fill="#fff" stroke="#1f44ff" stroke-width="3"/></svg><div class="steps" role="tablist"><button role="tab" aria-selected="false" data-i="0">Login</button><button role="tab" aria-selected="false" data-i="1">Dashboard</button><button role="tab" aria-selected="false" data-i="2">Prescription review</button><button role="tab" aria-selected="true" data-i="3">Process & dispense</button><button role="tab" aria-selected="false" data-i="4">Inventory</button><button role="tab" aria-selected="false" data-i="5">Patient comms</button><button role="tab" aria-selected="false" data-i="6">Report</button></div>
+        <p class="feel" id="jfeel"></p>
+        <div class="detail"><div><span>Actions</span><ul id="ja"></ul></div><div><span>Pain points</span><ul id="jp"></ul></div><div><span>Opportunities</span><ul id="jo"></ul></div></div>
+      </div>
+    </section>
+    <section id="initial">
+      <p class="eyebrow rv">Initial designs</p>
+      <h2 class="rv">Clean first, detail on demand.</h2>
+      <p class="lead rv">Our early wireframes and screens focused on cleanliness and an easy dashboard for spotting tasks. More complex patient data would show up as you go into a specific task or profile.</p>
+      <div class="wire rv"><img src="images/prescripta/cut/wire.jpg" alt="Six low-fidelity wireframes including dashboard, pill search and patient profile" loading="lazy"></div>
+      <div class="v1 rv">
+        <figure><div class="win"><div class="bar"><i></i><i></i><i></i></div><img src="images/prescripta/cut/init-login.jpg" alt="First login screen" loading="lazy"></div><figcaption>First login</figcaption></figure>
+        <figure><div class="win"><div class="bar"><i></i><i></i><i></i></div><img src="images/prescripta/cut/init-dashboard.jpg" alt="First dashboard" loading="lazy"></div><figcaption>First dashboard</figcaption></figure>
+        <figure><div class="win"><div class="bar"><i></i><i></i><i></i></div><img src="images/prescripta/cut/init-profile.jpg" alt="First patient profile" loading="lazy"></div><figcaption>First patient profile, with lab results up front</figcaption></figure>
+        <figure><div class="win"><div class="bar"><i></i><i></i><i></i></div><img src="images/prescripta/cut/init-drug.jpg" alt="First drug page" loading="lazy"></div><figcaption>First drug page, every detail open</figcaption></figure>
+      </div>
+    </section>
+    <section id="testing">
+      <p class="eyebrow rv">User testing</p>
+      <h2 class="rv">What testers told us.</h2>
+      <div class="quotes rv"><p class="hit">"I honestly don't need my lab results right when I log in. Quick actions would be way more helpful."</p><p class="hit">"I'd prefer a quick PIN login. Something fast, especially when I'm in a rush."</p><p class="hit">"It still feels overwhelming in some spots. I think sections I can expand would make this way easier to read."</p><p class="">"It'd be helpful to have a page that shows all the contact options in one spot."</p><p class="">"I don't think I would need a pill search, I studied this stuff and I should be able to just know."</p><p class="">"I think some automated notifications to send out to patients would be nice."</p></div>
+    </section>
+  </div>
+</div>
+
+<section id="changes" class="wide">
+  <div class="body" style="padding-top:0"><div></div><div>
+  <p class="eyebrow rv">Design changes</p>
+  <h2 class="rv">Four changes from feedback.</h2>
+  <div class="ba-tabs" role="tablist"><button role="tab" aria-selected="true" data-k="pin">PIN login</button><button role="tab" aria-selected="false" data-k="expand">Expandable sections</button><button role="tab" aria-selected="false" data-k="buttons">Softer buttons</button><button role="tab" aria-selected="false" data-k="quick">Quick actions</button></div>
+  <div class="ba rv"><div class="ba-pane on" data-k="pin"><div class="row"><div><img src="images/prescripta/cut/ch-pin-a.jpg" alt="Before: Username and password" loading="lazy"><span>Before · Username and password</span></div><div class="arrow" aria-hidden="true">→</div><div><img src="images/prescripta/cut/ch-pin-b.jpg" alt="After: Employee ID and PIN" loading="lazy"><span>After · Employee ID and PIN</span></div></div><blockquote>"My pharmacy uses a PIN login. Something fast, especially when we have a rush of patients."</blockquote></div><div class="ba-pane" data-k="expand"><div class="row"><div><img src="images/prescripta/cut/ch-expand-a.jpg" alt="Before: Every detail open at once" loading="lazy"><span>Before · Every detail open at once</span></div><div class="arrow" aria-hidden="true">→</div><div><img src="images/prescripta/cut/ch-expand-b.jpg" alt="After: Overview chart, details tucked into sections" loading="lazy"><span>After · Overview chart, details tucked into sections</span></div></div><blockquote>"It feels overwhelming. I think sections I can expand would make this way easier to read."</blockquote></div><div class="ba-pane" data-k="buttons"><div class="row"><div><img src="images/prescripta/cut/ch-buttons-a.jpg" alt="Before: Saturated action buttons" loading="lazy"><span>Before · Saturated action buttons</span></div><div class="arrow" aria-hidden="true">→</div><div><img src="images/prescripta/cut/ch-buttons-b.jpg" alt="After: Soft tints with readable labels" loading="lazy"><span>After · Soft tints with readable labels</span></div></div><blockquote>"The color vibrance makes it hard to read what the separate buttons say."</blockquote></div><div class="ba-pane" data-k="quick"><div class="row"><div><img src="images/prescripta/cut/ch-quick-a.jpg" alt="Before: Recent lab results" loading="lazy"><span>Before · Recent lab results</span></div><div class="arrow" aria-hidden="true">→</div><div><img src="images/prescripta/cut/ch-quick-b.jpg" alt="After: Quick actions" loading="lazy"><span>After · Quick actions</span></div></div><blockquote>"I honestly don't need to see lab results right when I log in. Quick actions would be way more helpful."</blockquote></div></div>
+  </div></div>
+</section>
+
+<section id="final" class="band" style="padding-bottom:120px">
+  <div class="wide">
+    <p class="eyebrow rv">Final designs</p>
+    <h2 class="rv">The finished portal.</h2>
+    <p class="lead rv">Click through the screens.</p>
+    <div class="tour rv"><div class="tour-nav" role="tablist"><button role="tab" aria-selected="false" data-i="0">Login</button><button role="tab" aria-selected="true" data-i="1">Dashboard</button><button role="tab" aria-selected="false" data-i="2">Patient profile</button><button role="tab" aria-selected="false" data-i="3">Medication</button><button role="tab" aria-selected="false" data-i="4">Messages</button><button role="tab" aria-selected="false" data-i="5">Safety alerts</button><button role="tab" aria-selected="false" data-i="6">Patient search</button><button role="tab" aria-selected="false" data-i="7">Prescription search</button><button role="tab" aria-selected="false" data-i="8">Inventory</button></div>
+      <div><div class="win"><div class="bar"><i></i><i></i><i></i></div><div class="screen"><img class="" src="images/prescripta/cut/final-login.jpg" alt="Prescripta Login screen" loading="eager"><img class="on" src="images/prescripta/cut/final-dashboard.jpg" alt="Prescripta Dashboard screen" loading="eager"><img class="" src="images/prescripta/cut/final-profile.jpg" alt="Prescripta Patient profile screen" loading="lazy"><img class="" src="images/prescripta/cut/final-medication.jpg" alt="Prescripta Medication screen" loading="lazy"><img class="" src="images/prescripta/cut/final-messages.jpg" alt="Prescripta Messages screen" loading="lazy"><img class="" src="images/prescripta/cut/final-alerts.jpg" alt="Prescripta Safety alerts screen" loading="lazy"><img class="" src="images/prescripta/cut/final-patients.jpg" alt="Prescripta Patient search screen" loading="lazy"><img class="" src="images/prescripta/cut/final-rxsearch.jpg" alt="Prescripta Prescription search screen" loading="lazy"><img class="" src="images/prescripta/cut/final-inventory.jpg" alt="Prescripta Inventory screen" loading="lazy"></div></div><p class="cap" id="tcap"></p></div></div>
+  </div>
+</section>
+
+<div class="body" style="padding-top:0"><div></div><div>
+    <section id="reflection">
+      <p class="eyebrow rv">Reflection</p>
+      <h2 class="rv">Testing early and often.</h2>
+      <p class="lead rv">Our group worked really well together and communicated consistently, which made the entire process smooth and productive. We each used our own connections to gather a wide range of user feedback, which helped us test early and often, identify real pain points, and make meaningful design changes with confidence.</p>
+      <p class="lead rv">Overall, our teamwork and ability to leverage our networks played a huge role in the success of this project.</p>
+    </section>
+</div></div>
+
+<a class="next" href="sandouk.html">
+  <div class="in"><div><small>Next project</small><h2>Sandouk</h2></div>
+    <div class="im"><img src="images/sandouk/s1.jpg" alt="Sandouk title screen" loading="lazy"></div></div>
+</a>
+</main>
+<footer><span>© 2026 Sajedah Andalsi · <a href="mailto:sandalsi@ku.edu">sandalsi@ku.edu</a></span><nav aria-label="Social"><a href="https://linkedin.com/in/sajedah-andalsi" target="_blank" rel="noopener">LinkedIn</a><a href="https://www.behance.net/sajedahandalsi" target="_blank" rel="noopener">Behance</a><a href="Sajedah_Andalsi_Resume.pdf" target="_blank" rel="noopener">Résumé</a><a href="#">Back to top</a></nav></footer>
+<script>
+(() => {
+  const J=[{"f": "Neutral", "a": ["Enter credentials", "2FA verification", "Access dashboard"], "p": ["Session timeouts"], "o": ["Biometrics", "Single sign-on"]}, {"f": "Mostly positive", "a": ["Review daily metrics", "Check pending tasks", "View notifications"], "p": ["Data overload", "Poor prioritization"], "o": ["Task highlighting", "Real-time analytics"]}, {"f": "Neutral", "a": ["View prescriptions", "Check patient info", "Verify insurance", "Review medication"], "p": ["Manual insurance", "Incomplete data"], "o": ["Real-time insurance", "Smart alerts"]}, {"f": "Negative", "a": ["Prepare medication", "Label verification", "Quality check", "Update status"], "p": ["Labeling mistakes", "Time consuming", "Preparation errors"], "o": ["Pre-printed labels", "Automated prep"]}, {"f": "Neutral", "a": ["Check stock", "Order low stock", "Track expirations"], "p": ["Inaccurate stock", "Manual process"], "o": ["Predictive inventory", "Automated reordering", "Expiration tracking"]}, {"f": "Neutral", "a": ["Pickup notifications", "Answer questions", "Scheduling"], "p": ["No follow-ups", "Scheduling difficulties"], "o": ["Automated reminders", "Adherence tracking", "Video consultation"]}, {"f": "Neutral", "a": ["Generate daily reports", "Review performance", "Analyze trends"], "p": ["Report generation", "Limited customization", "Manual data input", "Lagging analytics"], "o": ["Customizable reports", "Real-time analytics", "Data export integration"]}], T=["PIN login for quick sign-in during a rush.", "Counts for claimed, filled and pending prescriptions, today's tasks and new requests.", "Current prescription request with soft accept, decline and review actions, plus quick actions.", "Dosage overview as a chart, with details in expandable sections.", "Patient chat inside the profile.", "Recall notices with priority and the affected lots.", "Every patient with contact details in one list.", "Filter and act on prescriptions by status.", "Stock levels, expirations and reorder status."], W=100.00;
+  const sb=[...document.querySelectorAll('#jr .steps button')], dots=[...document.querySelectorAll('#jr circle')], sel=document.getElementById('jsel');
+  const li=a=>a.map(x=>'<li>'+x+'</li>').join('');
+  function js(i){const d=J[i];sb.forEach((b,k)=>b.setAttribute('aria-selected',k===i));sel.setAttribute('x',(i*W).toFixed(1));
+    dots.forEach((c,k)=>c.setAttribute('r',k===i?9:6));document.getElementById('jfeel').innerHTML=sb[i].textContent+'<small>Feeling: '+d.f.toLowerCase()+'</small>';
+    document.getElementById('ja').innerHTML=li(d.a);document.getElementById('jp').innerHTML=li(d.p);document.getElementById('jo').innerHTML=li(d.o);}
+  sb.forEach((b,i)=>b.onclick=()=>js(i));dots.forEach((c,i)=>{c.style.cursor='pointer';c.onclick=()=>js(i);});js(3);
+  const bt=[...document.querySelectorAll('.ba-tabs button')],bp=[...document.querySelectorAll('.ba-pane')];
+  bt.forEach(b=>b.onclick=()=>{bt.forEach(x=>x.setAttribute('aria-selected',x===b));bp.forEach(p=>p.classList.toggle('on',p.dataset.k===b.dataset.k));});
+  const tb=[...document.querySelectorAll('.tour-nav button')],ti=[...document.querySelectorAll('.tour .screen img')],cap=document.getElementById('tcap');
+  function ts(i){tb.forEach((b,k)=>b.setAttribute('aria-selected',k===i));ti.forEach((m,k)=>m.classList.toggle('on',k===i));cap.textContent=T[i];}
+  tb.forEach((b,i)=>b.onclick=()=>ts(i));ts(1);
+})();
+</script>
+<script>
+(() => {
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const bar = document.getElementById('progress'), cover = document.getElementById('coverImg');
+  const links = [...document.querySelectorAll('#toc a')];
+  const secs = links.map(a => document.querySelector(a.getAttribute('href')));
+  let tick = false;
+  function frame() {
+    tick = false;
+    const h = document.documentElement.scrollHeight - innerHeight;
+    bar.style.transform = `scaleX(${h > 0 ? scrollY / h : 0})`;
+    if (!reduce && cover) { const r = cover.parentElement.getBoundingClientRect(); const lim = r.height * 0.1, y = Math.max(-lim, Math.min(lim, (innerHeight / 2 - r.top - r.height / 2) * 0.12)); cover.style.transform = `translate3d(0, ${y.toFixed(1)}px, 0)`; }
+    let on = 0; secs.forEach((s, i) => { if (s.getBoundingClientRect().top < innerHeight * 0.4) on = i; });
+    links.forEach((a, i) => a.classList.toggle('on', i === on));
+  }
+  addEventListener('scroll', () => { if (!tick) { tick = true; requestAnimationFrame(frame); } }, { passive: true });
+  frame();
+  if (reduce || !('IntersectionObserver' in window)) return;
+  const items = [...document.querySelectorAll('.rv')].filter(el => el.getBoundingClientRect().top > innerHeight * 0.9);
+  document.documentElement.classList.add('anim');
+  document.querySelectorAll('.rv').forEach(el => { if (!items.includes(el)) el.classList.add('in'); });
+  items.forEach((el, i) => { el.style.transitionDelay = (i % 4) * 70 + 'ms'; });
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: 0.15 });
+  items.forEach(el => io.observe(el));
+})();
+</script>
+</body></html>

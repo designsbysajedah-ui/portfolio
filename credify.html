@@ -1,0 +1,468 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Credify · Sajedah Andalsi</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Funnel+Display:wght@500;600;700&family=Funnel+Sans:wght@400;500&display=swap">
+<style>
+/* Credify case study. All content comes from Sajedah's Figma file (credify). */
+:root {
+  --bg: #ffffff; --soft: #f4f4f5; --ink: #0e0e0e; --sec: #4a4a4a; --mut: #6b6b6b;
+  --line: rgba(14, 14, 14, 0.12); --accent: #1f44ff;
+  --display: "Funnel Display", "Helvetica Neue", system-ui, sans-serif;
+  --body: "Funnel Sans", "Helvetica Neue", system-ui, sans-serif;
+  --gut: max(40px, env(safe-area-inset-left, 0px)); --gutr: max(40px, env(safe-area-inset-right, 0px));
+  color-scheme: light;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 18px/1.65 var(--body); -webkit-font-smoothing: antialiased; overflow-x: clip; }
+img { display: block; max-width: 100%; }
+a { color: inherit; text-decoration: none; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
+h1, h2, h3, p, blockquote, figure { margin: 0; }
+h1, h2, h3 { font-family: var(--display); font-weight: 600; }
+@view-transition { navigation: auto; }
+
+/* Header + reading progress */
+header { position: fixed; top: 0; left: 0; right: 0; z-index: 20; height: 68px; display: flex; align-items: center; justify-content: space-between; padding: 0 var(--gutr) 0 var(--gut); background: rgba(255, 255, 255, .92); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); box-shadow: 0 1px 0 var(--line); }
+header .name { font: 600 18px var(--display); display: flex; gap: 10px; align-items: center; }
+header .dot { width: 10px; height: 10px; border-radius: 50%; background: var(--accent); }
+header nav { display: flex; gap: 24px; font-size: 15px; color: var(--sec); }
+header nav a:hover { color: var(--accent); }
+.progress { position: fixed; top: 68px; left: 0; height: 2px; width: 100%; background: var(--accent); transform-origin: 0 50%; transform: scaleX(0); z-index: 21; }
+
+/* Hero */
+.hero { padding: 140px var(--gutr) 0 var(--gut); max-width: 1400px; margin: 0 auto; }
+.back { font-size: 15px; color: var(--mut); display: inline-flex; gap: 8px; }
+.back:hover { color: var(--accent); }
+.meta { margin-top: 32px; font-size: 15px; color: var(--mut); display: flex; flex-wrap: wrap; gap: 4px 0; }
+.meta span + span::before { content: "·"; margin: 0 10px; }
+.hero h1 { font-size: clamp(64px, 11vw, 176px); line-height: .86; letter-spacing: -0.065em; font-weight: 700; margin-top: 16px; }
+.hero .sub { display: grid; grid-template-columns: 1fr auto; gap: 24px 48px; align-items: end; margin-top: 28px; }
+.hero .sub p { font-size: clamp(20px, 2vw, 26px); color: var(--sec); max-width: 36ch; line-height: 1.4; }
+.pill { display: inline-flex; align-items: center; height: 50px; padding: 0 24px; border-radius: 99px; background: var(--accent); color: #fff; font-weight: 500; font-size: 16px; white-space: nowrap; transition: background-color .25s; }
+.pill:hover { background: var(--ink); }
+.cover { margin: 56px auto 0; max-width: 1400px; padding: 0 var(--gutr) 0 var(--gut); }
+.cover .im { border-radius: 24px; overflow: hidden; aspect-ratio: 16 / 9; background: var(--soft); position: relative; }
+.cover .im img { position: absolute; left: 0; top: -10%; width: 100%; height: 120%; object-fit: cover; will-change: transform; }
+.stats { max-width: 1400px; margin: 0 auto; padding: 48px var(--gutr) 0 var(--gut); display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; }
+.stat { border-top: 2px solid var(--ink); padding-top: 16px; }
+.stat .n { font: 700 clamp(44px, 5vw, 72px)/1 var(--display); letter-spacing: -0.05em; font-variant-numeric: tabular-nums; }
+.stat .l { font-size: 15px; color: var(--sec); margin-top: 8px; }
+
+/* Body: sticky contents + sections */
+.body { max-width: 1400px; margin: 0 auto; padding: 120px var(--gutr) 0 var(--gut); display: grid; grid-template-columns: 220px 1fr; gap: 64px; }
+.toc { position: sticky; top: 108px; align-self: start; }
+.toc p { font-size: 14px; color: var(--mut); margin-bottom: 14px; }
+.toc ol { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; font-size: 15px; }
+.toc a { display: flex; align-items: center; gap: 12px; color: var(--mut); transition: color .25s; }
+.toc a i { width: 16px; height: 2px; background: var(--line); transition: width .35s cubic-bezier(.2, .7, .2, 1), background-color .25s; }
+.toc a.on { color: var(--ink); font-weight: 500; }
+.toc a.on i { width: 32px; background: var(--accent); }
+section { padding-bottom: 140px; scroll-margin-top: 100px; }
+.eyebrow { font-size: 15px; color: var(--accent); font-weight: 500; }
+section h2 { font-size: clamp(36px, 4.4vw, 64px); line-height: 1; letter-spacing: -0.045em; margin-top: 12px; max-width: 18ch; }
+.lead { font-size: 21px; color: var(--sec); max-width: 60ch; margin-top: 24px; line-height: 1.55; }
+.grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-top: 48px; }
+.grid3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin-top: 48px; }
+.item { border-top: 1px solid var(--line); padding-top: 18px; }
+.item b { display: block; font: 600 21px/1.25 var(--display); letter-spacing: -0.02em; }
+.item p { color: var(--sec); font-size: 16px; margin-top: 8px; }
+.item .num { font: 600 14px var(--display); color: var(--accent); display: block; margin-bottom: 8px; }
+figure { margin-top: 48px; }
+figure .im { border-radius: 18px; overflow: hidden; background: var(--soft); position: relative; }
+figure img { width: 100%; height: 100%; object-fit: cover; }
+figcaption { font-size: 15px; color: var(--mut); margin-top: 12px; }
+.figs2 { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+.figs2 figure { margin-top: 48px; }
+
+/* Placeholders */
+.todo { color: var(--accent); }
+.ph { display: flex; flex-direction: column; justify-content: flex-end; gap: 2px; padding: 18px; font-size: 14px; color: var(--mut); background: var(--soft); }
+.ph b { color: var(--accent); font-weight: 600; }
+
+/* Constraints: can vs can't */
+.split { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-top: 48px; }
+.split > div { border-radius: 20px; padding: 28px; }
+.split .yes { background: var(--soft); }
+.split .no { border: 1px solid var(--line); }
+.split h3 { font-size: 22px; letter-spacing: -0.02em; display: flex; align-items: center; gap: 10px; }
+.split h3 i { width: 10px; height: 10px; border-radius: 50%; background: var(--accent); }
+.split .no h3 i { background: transparent; border: 2px solid var(--mut); }
+.split ul { margin: 16px 0 0; padding: 0; list-style: none; display: grid; gap: 10px; font-size: 16px; color: var(--sec); }
+
+/* Survey bars */
+.bars { margin-top: 48px; display: grid; gap: 18px; max-width: 860px; }
+.bars h3 { font-size: 20px; letter-spacing: -0.02em; margin-top: 16px; }
+.bar { display: grid; grid-template-columns: 80px 1fr; gap: 20px; align-items: center; }
+.bar .f { font: 700 26px var(--display); letter-spacing: -0.03em; font-variant-numeric: tabular-nums; }
+.bar .t { font-size: 16px; color: var(--sec); }
+.bar .track { grid-column: 2; height: 8px; border-radius: 99px; background: var(--soft); overflow: hidden; margin-top: 8px; }
+.bar .track i { display: block; height: 100%; width: var(--w); background: var(--accent); border-radius: 99px; transform-origin: 0 50%; transition: transform 1.1s cubic-bezier(.2, .7, .2, 1); }
+.anim .bar .track i { transform: scaleX(0); }
+.anim .bars.in .bar .track i { transform: scaleX(1); }
+
+/* Quotes */
+blockquote { margin-top: 48px; font: 500 clamp(28px, 3.2vw, 44px)/1.18 var(--display); letter-spacing: -0.03em; max-width: 26ch; padding-left: 28px; border-left: 4px solid var(--accent); }
+blockquote cite { display: block; font: 400 15px var(--body); letter-spacing: 0; color: var(--mut); margin-top: 16px; font-style: normal; }
+.qpair { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-top: 48px; }
+.q { border-radius: 20px; padding: 28px; background: var(--soft); }
+.q.miss { background: var(--ink); color: #fff; }
+.q span { font: 600 14px var(--display); color: var(--accent); }
+.q.miss span { color: #8fa2ff; }
+.q p { font: 500 22px/1.35 var(--display); letter-spacing: -0.02em; margin-top: 12px; }
+
+/* Persona */
+.persona { display: grid; grid-template-columns: 280px 1fr; gap: 40px; margin-top: 48px; align-items: start; }
+.persona .im { aspect-ratio: 4 / 5; border-radius: 20px; overflow: hidden; }
+.persona blockquote { margin-top: 0; font-size: clamp(24px, 2.4vw, 32px); }
+.tags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 24px; }
+.tags span { border: 1px solid var(--line); border-radius: 99px; padding: 6px 14px; font-size: 14px; }
+
+/* Prototype versions */
+.versions { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 24px; }
+.v { border: 1px solid var(--line); border-radius: 18px; padding: 22px; transition: border-color .25s, transform .35s cubic-bezier(.2, .7, .2, 1); }
+.v:hover { border-color: var(--accent); transform: translateY(-4px); }
+.v span { font: 700 32px var(--display); color: var(--accent); letter-spacing: -0.04em; }
+.v b { display: block; font: 600 18px var(--display); margin-top: 8px; }
+.v p { font-size: 15px; color: var(--sec); margin-top: 6px; }
+
+/* Next project */
+.next { display: block; background: var(--ink); color: #fff; margin-top: 40px; position: relative; overflow: hidden; }
+.next .in { max-width: 1400px; margin: 0 auto; padding: 120px var(--gutr) 120px var(--gut); display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: center; }
+.next small { color: rgba(255, 255, 255, .6); font-size: 15px; }
+.next h2 { font-size: clamp(56px, 8vw, 128px); line-height: .9; letter-spacing: -0.06em; margin-top: 12px; transition: color .25s; }
+.next:hover h2 { color: #8fa2ff; }
+.next .im { border-radius: 20px; overflow: hidden; aspect-ratio: 1150 / 759; }
+.next .im img { width: 100%; height: 100%; object-fit: cover; transition: transform .8s cubic-bezier(.2, .7, .2, 1); }
+.next:hover .im img { transform: scale(1.04); }
+footer { background: var(--ink); color: rgba(255, 255, 255, .6); padding: 0 var(--gutr) 40px var(--gut); font-size: 15px; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 16px; }
+footer nav { display: flex; gap: 20px; flex-wrap: wrap; }
+footer a:hover { color: #fff; }
+
+/* Reveal */
+.rv { transition: opacity .9s cubic-bezier(.2, .7, .2, 1), transform .9s cubic-bezier(.2, .7, .2, 1); }
+.anim .rv:not(.in) { opacity: 0; transform: translateY(36px); }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .cover .im img { transform: none !important; }
+  .anim .bar .track i { transform: none; }
+  @view-transition { navigation: none; }
+}
+
+@media (max-width: 1024px) {
+  .body { grid-template-columns: 1fr; gap: 0; padding-top: 88px; }
+  .toc { display: none; }
+  .stats { grid-template-columns: 1fr 1fr; }
+  .next .in { grid-template-columns: 1fr; }
+}
+@media (max-width: 720px) {
+  :root { --gut: max(16px, env(safe-area-inset-left, 0px)); --gutr: max(16px, env(safe-area-inset-right, 0px)); }
+  body { font-size: 17px; }
+  header nav { gap: 16px; font-size: 14px; }
+  header nav a.opt { display: none; }
+  .hero { padding-top: 104px; }
+  .hero .sub { grid-template-columns: 1fr; }
+  .cover .im { aspect-ratio: 4 / 3; border-radius: 18px; }
+  .grid2, .grid3, .split, .figs2, .qpair, .versions { grid-template-columns: 1fr; }
+  .persona { grid-template-columns: 1fr; }
+  .persona .im { max-width: 240px; }
+  section { padding-bottom: 96px; }
+  .lead { font-size: 18px; }
+  .bar { grid-template-columns: 64px 1fr; gap: 14px; }
+  .bar .f { font-size: 22px; }
+}
+
+/* Caffeine Collectiv: one calm reading column */
+.cc .hero h1 { font-size: clamp(52px, 8.4vw, 132px); line-height: .9; }
+.cc .body { grid-template-columns: 200px minmax(0, 760px); justify-content: start; gap: 80px; }
+.cc section { padding-bottom: 120px; }
+.cc section h2 { font-size: clamp(32px, 3.6vw, 48px); line-height: 1.08; letter-spacing: -0.035em; max-width: 22ch; }
+.cc .lead { font-size: 19px; line-height: 1.7; color: var(--sec); max-width: 64ch; }
+.cc .note { margin-top: 28px; padding: 20px 24px; border-radius: 16px; background: var(--soft); font-size: 16px; color: var(--sec); max-width: 64ch; }
+.cc .note b { color: var(--ink); font-weight: 600; }
+.cc figure .im { border-radius: 16px; border: 1px solid var(--line); }
+.cc .bars h3 { font: 500 17px var(--body); color: var(--ink); letter-spacing: 0; margin-top: 28px; }
+.cc .bars h3 small { color: var(--mut); font-size: 15px; margin-left: 8px; }
+.cc .bar { grid-template-columns: 64px 1fr; row-gap: 4px; }
+.cc .bar .f { font-size: 20px; }
+.cc .bar .t { font-size: 16px; }
+.cc .stats { grid-template-columns: repeat(4, 1fr); }
+.cc .stat { border-top-width: 1px; }
+.cc .stat .n { font-size: clamp(40px, 4.4vw, 60px); }
+.feat { display: grid; grid-template-columns: 220px 1fr; gap: 40px; align-items: start; padding: 40px 0; border-top: 1px solid var(--line); }
+.feat:first-of-type { margin-top: 40px; }
+.feat .shot { border-radius: 22px; overflow: hidden; border: 1px solid var(--line); aspect-ratio: 390 / 844; background: var(--soft); }
+.feat .shot img { width: 100%; height: 100%; object-fit: cover; object-position: top; }
+.feat .num { font: 600 14px var(--display); color: var(--accent); }
+.feat h3 { font-size: 24px; letter-spacing: -0.02em; margin-top: 6px; }
+.feat p { color: var(--sec); font-size: 17px; margin-top: 10px; }
+.feat ul { margin: 14px 0 0; padding-left: 18px; color: var(--sec); font-size: 16px; display: grid; gap: 6px; }
+.shots3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 40px; }
+.shots3 figure { margin: 0; }
+.shots3 .im { aspect-ratio: 390 / 844; border-radius: 18px !important; }
+.shots3 img { object-position: top; }
+.before { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 40px; }
+.before > div { border: 1px solid var(--line); border-radius: 16px; padding: 22px 24px; }
+.before span { font: 600 13px var(--display); letter-spacing: .04em; text-transform: uppercase; color: var(--mut); }
+.before .after span { color: var(--accent); }
+.before p { margin-top: 8px; font-size: 17px; }
+.cc .cover .im { aspect-ratio: 2300 / 1518; border-radius: 20px; }
+@media (max-width: 1024px) { .cc .body { grid-template-columns: 1fr; } }
+@media (max-width: 720px) {
+  .cc .stats { grid-template-columns: 1fr 1fr; }
+  .feat { grid-template-columns: 1fr; gap: 20px; }
+  .feat .shot { max-width: 220px; }
+  .shots3 { grid-template-columns: repeat(3, 1fr); gap: 8px; }
+  .before { grid-template-columns: 1fr; }
+}
+
+/* Covers: show the whole image, no crop */
+.cover .im img { top: 0 !important; height: 100% !important; transform: none !important; }
+.next .im { aspect-ratio: 3 / 2 !important; }
+/* Credify */
+.cr { margin-top: 40px; border: 1px solid var(--line); border-radius: 24px; padding: 32px; font-family: "DM Sans", var(--body); color: #0b1446; }
+.cr-top { display: grid; grid-template-columns: auto 1fr; gap: 32px; align-items: end; }
+.cr-top small { display: block; font-size: 15px; color: var(--mut); }
+.cr-top b { display: block; font: 600 72px/1 "DM Sans", sans-serif; letter-spacing: -0.04em; font-variant-numeric: tabular-nums; margin-top: 4px; }
+.cr-top .up { display: inline-block; margin-top: 10px; font-size: 13px; color: #0b6b3a; background: #e3f6ea; border-radius: 99px; padding: 3px 10px; }
+.cr-top p { font-size: 16px; color: var(--sec); max-width: 40ch; }
+.cr-scale { position: relative; margin: 28px 14px 0; height: 112px; }
+.cr-band { position: absolute; left: 0; right: 0; top: 52px; height: 8px; border-radius: 99px; background: #eef0f6; overflow: hidden; }
+.cr-ctx { display: flex; align-items: center; gap: 10px; margin-top: 40px; font-size: 13px; color: var(--mut); }
+.cr-ctx div { position: relative; flex: 1; height: 4px; border-radius: 99px; background: #eef0f6; }
+.cr-ctx i { position: absolute; top: -3px; bottom: -3px; border-radius: 3px; background: #1a2b86; }
+.cr-band i { position: absolute; top: 0; bottom: 0; left: calc(var(--a) * 100%); width: calc((var(--b) - var(--a)) * 100%); opacity: .55; }
+.cr-band .poor { background: #f2b8b5; } .cr-band .fair { background: #f6dc8a; } .cr-band .good { background: #a6e3bd; }
+.cr-spread { position: absolute; top: 50px; height: 12px; border-radius: 99px; background: #1a2b86; opacity: .25; }
+.dot { position: absolute; top: 0; transform: translateX(-50%); border: 0; background: none; padding: 0; cursor: pointer; font: 600 17px "DM Sans", sans-serif; color: #0b1446; display: flex; flex-direction: column; align-items: center; gap: 2px; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.dot::after { content: ""; position: absolute; top: 46px; width: 20px; height: 20px; border-radius: 50%; background: #fff; border: 3px solid #1a2b86; transition: background-color .2s; }
+.dot span { order: -1; font: 500 13px "DM Sans", sans-serif; color: var(--mut); }
+.dot.on::after { background: #1a2b86; }
+.dot.on span { color: #0b1446; }
+.dot:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; border-radius: 8px; }
+.cr-ax { position: absolute; left: 0; right: 0; top: 80px; font-size: 13px; color: var(--mut); font-variant-numeric: tabular-nums; }
+.cr-ax span { position: absolute; transform: translateX(-50%); }
+.cr-note { margin-top: 20px; font-size: 16px; color: var(--sec); }
+.cr-bul { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; margin-top: 32px; padding-top: 24px; border-top: 1px solid var(--line); }
+.cr-bul .h { display: flex; justify-content: space-between; font-size: 16px; }
+.cr-bul .h b { font-weight: 500; } .cr-bul .h span { font-weight: 600; font-variant-numeric: tabular-nums; }
+.bar3 { position: relative; height: 8px; border-radius: 99px; background: #eef0f6; margin-top: 10px; }
+.bar3 i { position: absolute; left: 0; top: 0; bottom: 0; border-radius: 99px; background: #1a2b86; }
+.bar3 i.warn { background: #d9534f; }
+.bar3 em { position: absolute; top: -4px; bottom: -4px; width: 2px; background: #0b1446; }
+.cr-bul small { display: block; margin-top: 10px; font-size: 14px; color: var(--mut); }
+.cr-src { margin-top: 12px; font-size: 14px; color: var(--mut); }
+.persona .im img { width: 100%; height: 100%; object-fit: cover; }
+.cr-p .persona .im { aspect-ratio: 1; border-radius: 50%; max-width: 240px; }
+.persona .split { margin-top: 24px; }
+.feat .shot { aspect-ratio: 393 / 844; }
+.q p { font-size: 20px; }
+@media (max-width: 720px) {
+  .cr { padding: 20px; } .cr-top { grid-template-columns: 1fr; gap: 12px; } .cr-top b { font-size: 56px; }
+  .cr-bul { grid-template-columns: 1fr; }
+  .dot { font-size: 15px; } .dot span { font-size: 12px; }
+}
+
+header .name .logo { height: 30px; width: auto; display: block; }
+@media (max-width: 600px) { header .name .logo { height: 26px; } }
+</style></head><body class="cc">
+
+<header><a class="name" href="index.html"><img class="logo" src="images/logo-blue.svg" alt="Designs by Sajedah"></a><nav aria-label="Main"><a href="gallery.html">Gallery</a><a class="opt" href="index.html#community">Community</a><a href="index.html#about">About</a><a href="index.html#contact">Contact</a></nav></header>
+<div class="progress" id="progress" aria-hidden="true"></div>
+
+<main>
+<div class="hero">
+  <a class="back" href="index.html#work">← All projects</a>
+  <p class="meta"><span>Fintech app</span><span>UX/UI designer</span><span>Team of 3 with Leandra and Maya</span><span>Figma</span></p>
+  <h1>Credify</h1>
+  <div class="sub"><p>A credit app that helps young professionals build credit and reach their own financial goals.</p></div>
+</div>
+<div class="cover"><div class="im" style="aspect-ratio:3/2"><img id="coverImg" src="images/credify/cover.jpg" alt="Credify home screen with a 672 credit score and the Coach Credi chat, on navy"></div></div>
+<div class="body">
+  <aside class="toc" aria-label="Sections">
+    <p>On this page</p>
+    <ol id="toc">
+      <li><a href="#problem"><i></i>The problem</a></li>
+      <li><a href="#research"><i></i>Research</a></li>
+      <li><a href="#interviews"><i></i>Interviews</a></li>
+      <li><a href="#jason"><i></i>Meet Jason</a></li>
+      <li><a href="#wireframes"><i></i>Wireframes</a></li>
+      <li><a href="#score"><i></i>Three scores</a></li>
+      <li><a href="#app"><i></i>The app</a></li>
+      <li><a href="#testing"><i></i>User testing</a></li>
+      <li><a href="#reflection"><i></i>Reflection</a></li>
+    </ol>
+  </aside>
+  <div>
+    <section id="problem">
+      <p class="eyebrow rv">The problem</p>
+      <h2 class="rv">Credit feels like a barrier, not a tool.</h2>
+      <p class="lead rv">Young professionals don't have friendly tools to understand and manage their credit. Scattered apps and conflicting advice online leave them unsure how their actions change their score. That confusion leads to avoiding the score, tracking it on and off, and missing payments.</p>
+    </section>
+
+    <section id="research">
+      <p class="eyebrow rv">Secondary research</p>
+      <h2 class="rv">Recent grads know credit matters. They don't feel ready for it.</h2>
+      <div class="grid2">
+        <div class="item rv"><span class="num">Pressure</span><b>Debt hits first</b><p>Student loans restarting, thin credit histories and buy now, pay later all weigh on Gen Z's credit, while inflation makes repayment harder.</p></div>
+        <div class="item rv"><span class="num">Sources</span><b>They learn from social media</b><p>Grads learn about credit from online platforms, free monitoring apps and friends. Social media plays a big role but often leaves things out.</p></div>
+        <div class="item rv"><span class="num">Feeling</span><b>Important, but stressful</b><p>They know a score matters for renting and loans, but the system feels confusing, especially with student debt pulling scores down.</p></div>
+        <div class="item rv"><span class="num">Gaps</span><b>The basics, but not the details</b><p>Most know to pay on time and keep usage low. They're less sure which score counts, how BNPL affects it, or how rent can count.</p></div>
+      </div>
+    </section>
+
+    <section id="interviews">
+      <p class="eyebrow rv">Interviews</p>
+      <h2 class="rv">“I thought credit was only for people with money.”</h2>
+      <p class="lead rv">In interviews, people told us they learned about credit from TikTok and trial and error, not school or parents. They check Credit Karma every few weeks, but sometimes avoid it because it's stressful.</p>
+      <blockquote class="rv">“I wish I'd known earlier that opening one credit card young and just using it responsibly can make a huge difference later.”<cite>Interview participant</cite></blockquote>
+      <div class="grid3">
+        <div class="item rv"><b>Different apps, different numbers</b><p>Each monitoring app shows a different score, and nobody explains why.</p></div>
+        <div class="item rv"><b>Advice that conflicts</b><p>They want one simple app that explains score changes in plain English.</p></div>
+        <div class="item rv"><b>Make it feel like progress</b><p>A tracker that feels like a game, not a punishment, would keep them going.</p></div>
+      </div>
+    </section>
+
+    <section id="jason" class="cr-p">
+      <p class="eyebrow rv">Persona</p>
+      <h2 class="rv">Meet Jason, 24, marketing manager in Chicago.</h2>
+      <div class="persona">
+        <div class="im rv"><img src="images/credify/jason.jpg" alt="Portrait of Jason, the Credify persona" loading="lazy"></div>
+        <div>
+          <p class="lead rv" style="margin-top:0">Jason's life is fast and social. He wants apps that make adult tasks easy so he can focus on work and friends. He'd rather watch a short video than read a long article.</p>
+          <div class="split">
+            <div class="no rv"><h3><i></i>Pain points</h3><ul><li>Doesn't know how credit works</li><li>Opened a card in college and often forgets to pay it</li><li>Goes to TikTok and other places for advice</li></ul></div>
+            <div class="yes rv"><h3><i></i>Goals</h3><ul><li>Easy payments and due date reminders</li><li>Short videos that explain credit</li><li>Check his score without effort</li></ul></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="wireframes">
+      <p class="eyebrow rv">Wireframes</p>
+      <h2 class="rv">Home, Journey and Coach came first.</h2>
+      <figure class="rv"><div class="im" style="aspect-ratio:16/9"><img src="images/credify/slide-wireframes.jpg" alt="Lo-fi wireframes for the Home, Journey and Coach screens" loading="lazy"></div></figure>
+    </section>
+
+    <section id="score">
+      <p class="eyebrow rv">Key moment</p>
+      <h2 class="rv">Three apps, three scores. Credify shows why.</h2>
+      <p class="lead rv">Jason's score is different on every app he checks. The home screen puts them side by side so he can see how far apart they are and which one he is looking at. Tap a score to try it.</p>
+      <div class="cr rv" id="cr">
+        <div class="cr-top">
+          <div><small>Your credit score</small><b id="crN">672</b><span class="up">+15 this month</span></div>
+          <p id="crWhy">Each app uses a different credit bureau and scoring model, so the data isn't always the same.</p>
+        </div>
+        <div class="cr-ctx" aria-hidden="true"><span>300</span><div><i id="crWin"></i></div><span>850</span></div>
+        <div class="cr-scale" role="group" aria-label="Jason's three credit scores, zoomed to 640 to 700">
+          <div class="cr-band"></div>
+          <div class="cr-spread" id="crSpread"></div>
+          <button class="dot" data-v="653" data-n="TransUnion" aria-pressed="false">653<span>TransUnion</span></button>
+          <button class="dot on" data-v="672" data-n="Experian" aria-pressed="true">672<span>Experian</span></button>
+          <button class="dot" data-v="691" data-n="Credit Karma" aria-pressed="false">691<span>Credit Karma</span></button>
+          <div class="cr-ax" id="crAx"></div>
+        </div>
+        <p class="cr-note" id="crNote">38 points apart. Same person, same month.</p>
+        <div class="cr-bul">
+          <div><div class="h"><b>Credit utilization</b><span>32%</span></div><div class="bar3"><i style="width:32%" class="warn"></i><em style="left:30%"></em></div><small>Target is under 30%. Jason is 2 points over.</small></div>
+          <div><div class="h"><b>On-time payments</b><span>94%</span></div><div class="bar3"><i style="width:94%"></i></div><small>Shows he's reliable, the biggest part of a score.</small></div>
+        </div>
+      </div>
+      <p class="cr-src rv">Numbers are Jason's example data from the Credify home screen design.</p>
+    </section>
+
+    <section id="app">
+      <p class="eyebrow rv">The app</p>
+      <h2 class="rv">Four tabs that answer one question: what do I do next?</h2>
+      <div class="feat rv">
+        <div class="shot"><img src="images/credify/s-home.png" alt="Home screen with score gauge, payment due and streak" loading="lazy"></div>
+        <div><span class="num">01</span><h3>Home</h3><p>The score up top, then what needs him: a $450 payment due in 4 days and a 23-day streak. Below that, his goal of raising his score 50 points by March, broken into milestones.</p></div>
+      </div>
+      <div class="feat rv">
+        <div class="shot"><img src="images/credify/s-coach.png" alt="Coach Credi chat screen" loading="lazy"></div>
+        <div><span class="num">02</span><h3>Coach Credi</h3><p>An AI coach that starts by asking how he feels about his credit. Quick questions like “Explain credit” and “Payment strategies” help when he doesn't know what to ask.</p></div>
+      </div>
+      <div class="feat rv">
+        <div class="shot"><img src="images/credify/s-learn.png" alt="Learn screen with structured learning paths" loading="lazy"></div>
+        <div><span class="num">03</span><h3>Learn</h3><p>Short video lessons in structured paths, from Building Credit to Credit Myths Busted. Later paths unlock as he goes, so it's never overwhelming.</p></div>
+      </div>
+      <div class="feat rv">
+        <div class="shot"><img src="images/credify/s-pay.png" alt="Payments screen with upcoming card payments" loading="lazy"></div>
+        <div><span class="num">04</span><h3>Pay</h3><p>Every card in one place with what's due and when. Choosing an amount shows how it will affect his score before he confirms.</p></div>
+      </div>
+    </section>
+
+    <section id="testing">
+      <p class="eyebrow rv">User testing</p>
+      <h2 class="rv">“Finally! I could see why my score changed instead of guessing.”</h2>
+      <div class="qpair">
+        <div class="q rv"><p>“It looks fresh and not like a boring bank app. The layout feels inviting.”</p></div>
+        <div class="q rv"><p>“The gamified reminders would keep me consistent more than boring bank emails.”</p></div>
+        <div class="q rv"><p>“I actually feel less scared of credit now. It feels like something I can manage.”</p></div>
+        <div class="q rv"><p>“It reframed credit for me. It's not about being rich, it's about good habits.”</p></div>
+      </div>
+    </section>
+
+    <section id="reflection">
+      <p class="eyebrow rv">Reflection</p>
+      <h2 class="rv">Our first time designing for fintech.</h2>
+      <p class="lead rv">Neobanking was new to all three of us, and it was a challenge to learn such a complex industry. Going back to Jason at every stage kept us focused on designs that were useful, not just good looking, and showed us how much research matters at every step.</p>
+    </section>
+  </div>
+</div>
+<a class="next" href="checkup.html">
+  <div class="in">
+    <div><small>Next project</small><h2>CheckUp</h2></div>
+    <div class="im"><img src="images/checkup/card.jpg" alt="CheckUp veterinary dashboard" loading="lazy"></div>
+  </div>
+</a>
+</main>
+
+<footer><span>© 2026 Sajedah Andalsi · <a href="mailto:sandalsi@ku.edu">sandalsi@ku.edu</a></span><nav aria-label="Social"><a href="https://linkedin.com/in/sajedah-andalsi" target="_blank" rel="noopener">LinkedIn</a><a href="https://www.behance.net/sajedahandalsi" target="_blank" rel="noopener">Behance</a><a href="Sajedah_Andalsi_Resume.pdf" target="_blank" rel="noopener">Résumé</a><a href="#">Back to top</a></nav></footer>
+
+<script>
+(() => {
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const bar = document.getElementById('progress'), cover = document.getElementById('coverImg');
+  const links = [...document.querySelectorAll('#toc a')];
+  const secs = links.map(a => document.querySelector(a.getAttribute('href')));
+  let tick = false;
+  function frame() {
+    tick = false;
+    const h = document.documentElement.scrollHeight - innerHeight;
+    bar.style.transform = `scaleX(${h > 0 ? scrollY / h : 0})`;
+    if (!reduce) { const r = cover.parentElement.getBoundingClientRect(); const lim = r.height * 0.1, y = Math.max(-lim, Math.min(lim, (innerHeight / 2 - r.top - r.height / 2) * 0.12)); cover.style.transform = `translate3d(0, ${y.toFixed(1)}px, 0)`; }
+    let on = 0; secs.forEach((s, i) => { if (s.getBoundingClientRect().top < innerHeight * 0.4) on = i; });
+    links.forEach((a, i) => a.classList.toggle('on', i === on));
+  }
+  addEventListener('scroll', () => { if (!tick) { tick = true; requestAnimationFrame(frame); } }, { passive: true });
+  frame();
+  if (reduce || !('IntersectionObserver' in window)) return;
+  const items = [...document.querySelectorAll('.rv')].filter(el => el.getBoundingClientRect().top > innerHeight * 0.9);
+  document.documentElement.classList.add('anim');
+  document.querySelectorAll('.rv').forEach(el => { if (!items.includes(el)) el.classList.add('in'); });
+  items.forEach((el, i) => { el.style.transitionDelay = (i % 4) * 70 + 'ms'; });
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: 0.15 });
+  items.forEach(el => io.observe(el));
+})();
+</script>
+<script>
+(() => {
+  const lo = 640, hi = 700, pct = v => (v - lo) / (hi - lo) * 100;
+  const dots = [...document.querySelectorAll('.dot')], vals = dots.map(d => +d.dataset.v);
+  dots.forEach(d => d.style.left = pct(+d.dataset.v) + '%');
+  document.getElementById('crAx').innerHTML = [640, 650, 660, 670, 680, 690, 700].map(t => `<span style="left:${pct(t)}%">${t}</span>`).join('');
+  const w = document.getElementById('crWin'); w.style.left = (lo - 300) / 550 * 100 + '%'; w.style.width = (hi - lo) / 550 * 100 + '%';
+  const sp = document.getElementById('crSpread'), mn = Math.min(...vals), mx = Math.max(...vals);
+  sp.style.left = pct(mn) + '%'; sp.style.width = (pct(mx) - pct(mn)) + '%';
+  const why = { 'Experian': 'Experian is the bureau Credify shows by default.', 'Credit Karma': 'Credit Karma shows the highest of Jason\'s three scores.', 'TransUnion': 'TransUnion shows the lowest of Jason\'s three scores.' };
+  dots.forEach(d => d.addEventListener('click', () => {
+    dots.forEach(x => { x.classList.toggle('on', x === d); x.setAttribute('aria-pressed', x === d); });
+    document.getElementById('crN').textContent = d.dataset.v;
+    const diff = +d.dataset.v - 672;
+    document.getElementById('crNote').textContent = d.dataset.n === 'Experian' ? '38 points apart. Same person, same month.' : `${d.dataset.n}: ${diff > 0 ? '+' : ''}${diff} points from Experian. ${why[d.dataset.n]}`;
+  }));
+})();
+</script>
+</body></html>

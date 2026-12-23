@@ -1,0 +1,393 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Caffeine Collectiv prototype</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,400&display=swap" rel="stylesheet">
+<style>
+:root{--b:#0000ff;--ink:#0e0e0e;--sec:#6b6b6b;--line:#e4e4e7;--soft:#f4f4f5;--lav:#ececff;--ease:cubic-bezier(.2,.8,.2,1)}
+*{margin:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;background:transparent;overflow:hidden;font-family:'DM Sans',sans-serif;color:var(--ink)}
+button,input{font:inherit;color:inherit;border:0;background:none}
+button{cursor:pointer}
+.stage{position:absolute;left:50%;top:50%;width:390px;height:844px;transform:translate(-50%,-50%);transform-origin:center}
+.phone{position:absolute;inset:0;border-radius:54px;overflow:clip;background:#fff;box-shadow:0 0 0 12px #0e0e0e}
+.bb{font-family:'Bebas Neue',sans-serif;letter-spacing:.01em;font-weight:400}
+.it{font-style:italic;color:var(--sec)}
+.scr{position:absolute;inset:0;background:#fff;transform:translateX(100%);transition:transform .45s var(--ease);overflow:hidden;display:flex;flex-direction:column}
+.scr:not(.on){pointer-events:none}.scr.on{transform:none}.scr.left{transform:translateX(-30%)}
+.body{flex:1;overflow-y:auto;scrollbar-width:none}.body::-webkit-scrollbar{display:none}
+.status{height:47px;flex:none;display:flex;justify-content:space-between;align-items:flex-end;padding:0 30px 8px;font-size:15px;font-weight:600}
+.blue .status,.bluebar .status{color:#fff}
+.bluebar{background:var(--b)}
+.top{height:46px;display:flex;align-items:center;justify-content:center;position:relative;border-bottom:1px solid var(--line);flex:none}
+.top .bb{font-size:22px}.top .l{position:absolute;left:16px;color:var(--b);font-size:22px}.top .r{position:absolute;right:16px;color:var(--b);font-size:15px}
+.pad{padding:16px}
+.press{transition:transform .15s}.press:active{transform:scale(.97)}
+.cta{display:block;width:100%;height:52px;border-radius:12px;background:var(--b);color:#fff;font-family:'Bebas Neue';font-size:22px;letter-spacing:.03em}
+.cta[disabled]{opacity:.35}
+.ghost{display:block;width:100%;height:52px;border-radius:12px;border:1.5px solid var(--line);font-size:15px}
+.back{color:var(--b);font-size:15px;display:inline-block;margin-bottom:10px}
+h2.bb{font-size:30px;line-height:1}
+.toast{position:absolute;left:50%;bottom:110px;transform:translate(-50%,20px);background:var(--ink);color:#fff;border-radius:12px;padding:12px 16px;font-size:14px;opacity:0;transition:.35s var(--ease);pointer-events:none;z-index:9;white-space:nowrap}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+/* splash */
+#splash{background:radial-gradient(ellipse 85% 60% at 50% 42%,#7070ff 0%,#1a1aff 48%,#0000f2 100%);color:#fff}
+#splash .logo{width:240px;margin:250px auto 0;display:block}
+#splash p{text-align:center;font-style:italic;color:#dfe1ff;font-size:14px;line-height:1.55;margin:26px 40px 0}
+#splash .acts{position:absolute;left:16px;right:16px;bottom:70px;display:grid;gap:12px}
+#splash .join{height:52px;border-radius:12px;background:#fff;color:var(--b);font-family:'Bebas Neue';font-size:22px}
+#splash .have{height:52px;border-radius:12px;border:1.5px solid rgba(255,255,255,.55);color:#fff;font-size:15px}
+/* progress segs */
+.segs{display:flex;gap:5px;margin:8px 0 22px}.segs i{flex:1;height:4px;border-radius:2px;background:var(--line);transition:background .4s}.segs i.on{background:var(--b)}
+/* tune */
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:20px}
+.card{border:1.5px solid var(--line);border-radius:14px;padding:16px 10px 14px;text-align:center;position:relative;transition:border-color .25s,background .25s,transform .15s}
+.card img{width:46px;height:46px;display:block;margin:0 auto 10px}
+.card b{display:block;font-weight:600;font-size:15px}.card small{display:block;font-style:italic;color:var(--sec);font-size:12.5px;line-height:1.35;margin-top:5px}
+.card.on{border-color:var(--b);background:#f7f7ff}
+.card .tick{position:absolute;right:10px;top:10px;width:22px;height:22px;border-radius:50%;background:var(--b);color:#fff;font-size:13px;display:grid;place-items:center;transform:scale(0);transition:transform .3s var(--ease)}
+.card.on .tick{transform:scale(1)}
+/* passport */
+.hero{background:var(--b);color:#fff;padding:16px 16px 18px}
+.hero h3{font-family:'Bebas Neue';font-size:22px;font-weight:400}
+.hero p{font-size:13.5px;line-height:1.45;margin-top:6px;color:#e3e4ff}
+.prog{display:flex;align-items:center;gap:12px;margin-top:14px;font-size:13px}
+.prog .tr{flex:1;height:4px;border-radius:2px;background:rgba(255,255,255,.3);overflow:hidden}.prog .tr i{display:block;height:100%;background:#fff;width:0;transition:width .9s var(--ease)}
+.sec{background:var(--soft);font-size:11.5px;letter-spacing:.06em;color:var(--sec);padding:9px 16px;font-weight:500}
+.row{display:flex;align-items:center;gap:12px;padding:11px 16px;border-bottom:1px solid var(--line);width:100%;text-align:left}
+.row .n{width:30px;height:30px;border-radius:50%;border:1.5px solid #cfcfd6;display:grid;place-items:center;font-size:12.5px;color:var(--sec);flex:none;transition:.35s var(--ease)}
+.row.st .n{background:var(--b);border-color:var(--b);color:#fff}
+.row b{display:block;font-weight:600;font-size:15px}.row small{display:block;color:var(--sec);font-size:12.5px;margin-top:2px}
+.row .tag{margin-left:auto;font-size:12px;padding:3px 9px;border-radius:999px;background:var(--soft);color:var(--sec);flex:none}
+.row.st .tag{background:var(--lav);color:var(--b);font-weight:600}
+.row .chev{color:#b5b5bd}
+.tabs{height:84px;flex:none;border-top:1px solid var(--line);display:flex;justify-content:space-around;padding-top:10px;background:#fff}
+.tabs button{display:flex;flex-direction:column;align-items:center;gap:5px;font-size:11.5px;color:var(--sec);width:90px}
+.tabs i{width:20px;height:20px;border-radius:50%;border:1.5px solid #9a9aa3;display:block}
+.tabs .on{color:var(--b)}.tabs .on i{background:var(--b);border-color:var(--b)}
+/* detail */
+.dhero{background:var(--b);color:#fff;padding:14px 16px 18px}
+.pill{display:inline-block;font-size:12px;padding:3px 10px;border-radius:999px;background:rgba(255,255,255,.18)}
+.dhero h3{font-family:'Bebas Neue';font-size:30px;font-weight:400;margin-top:8px}
+.dhero small{display:block;color:#e3e4ff;font-size:13px}
+.open{display:inline-block;background:#1fb35b;color:#fff;font-size:11.5px;border-radius:6px;padding:2px 7px;margin-right:8px}
+.maps{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 16px}
+.maps button{border:1.5px solid var(--line);border-radius:12px;padding:10px;text-align:left;font-size:14px;font-weight:600}
+.maps small{display:block;font-weight:400;color:var(--sec);font-size:12px}
+.info{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:0 16px}
+.info div{background:var(--soft);border-radius:10px;padding:10px 12px}.info small{display:block;color:var(--sec);font-size:12px}.info b{font-weight:600;font-size:14.5px}
+.how{margin:16px;background:#f3f3ff;border:1px solid #dcdcff;border-radius:12px;padding:14px 16px}
+.how b{font-weight:600;font-size:15px}.how ol{margin:8px 0 0 18px;font-size:14px;line-height:1.5}
+.note{text-align:center;color:var(--sec);font-size:12.5px;margin:10px 26px 24px}
+/* scan */
+#scan{background:#0b0b14;color:#fff}
+#scan .top{border-color:#222}#scan .top .bb{color:#fff}
+.view{position:relative;width:260px;height:260px;margin:60px auto 0}
+.view i{position:absolute;width:44px;height:44px;border:4px solid #fff}
+.view i:nth-child(1){left:0;top:0;border-right:0;border-bottom:0;border-radius:14px 0 0 0}.view i:nth-child(2){right:0;top:0;border-left:0;border-bottom:0;border-radius:0 14px 0 0}
+.view i:nth-child(3){left:0;bottom:0;border-right:0;border-top:0;border-radius:0 0 0 14px}.view i:nth-child(4){right:0;bottom:0;border-left:0;border-top:0;border-radius:0 0 14px 0}
+.view .qr{position:absolute;inset:50px;background:repeating-conic-gradient(#fff 0 25%,#0b0b14 0 50%) 0 0/26px 26px;opacity:.85;border-radius:6px}
+.view .ln{position:absolute;left:14px;right:14px;height:3px;background:#5a5aff;box-shadow:0 0 18px 4px rgba(90,90,255,.8);top:20px;animation:scanln 1.8s ease-in-out infinite alternate}
+@keyframes scanln{to{top:236px}}
+#scan h3{font-family:'Bebas Neue';font-size:28px;font-weight:400;text-align:center;margin-top:34px}
+#scan p{color:#b9b9c9;text-align:center;font-size:14px;line-height:1.5;margin:8px 36px 0}
+#scan .nfc{display:block;margin:26px auto 0;border:1.5px solid #3a3a55;border-radius:12px;padding:12px 18px;color:#fff;font-size:14px}
+/* success */
+.ok{width:76px;height:76px;border-radius:50%;background:var(--b);color:#fff;display:grid;place-items:center;font-size:38px;margin:70px auto 0;transform:scale(0)}
+.scr.on .ok{animation:pop .6s .25s var(--ease) forwards}
+@keyframes pop{0%{transform:scale(0)}60%{transform:scale(1.15)}100%{transform:scale(1)}}
+.succ h3{font-family:'Bebas Neue';font-size:30px;font-weight:400;text-align:center;margin-top:22px}
+.succ p{text-align:center;color:var(--sec);font-size:14.5px;line-height:1.5;margin:8px 28px 0}
+.tbl{margin:24px 16px 0;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.tbl div{display:flex;justify-content:space-between;padding:12px 14px;font-size:14px;border-bottom:1px solid var(--line)}.tbl div:last-child{border:0}.tbl b{font-weight:600}
+.succ .acts{margin:24px 16px 0;display:grid;gap:10px}
+.link{color:var(--sec);font-size:14px;text-align:center;padding:10px}
+.big{font-family:'Bebas Neue';font-size:64px;color:var(--b);text-align:center;margin-top:26px;line-height:1}
+/* review */
+.lbl{font-size:11.5px;letter-spacing:.06em;color:var(--sec);font-weight:500;margin:22px 0 8px}
+.chips{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.chips button{border:1.5px solid var(--line);border-radius:10px;height:42px;font-size:14px;transition:.2s}
+.chips button.on{border-color:var(--b);background:var(--b);color:#fff}
+.inp{width:100%;height:48px;border:1.5px solid var(--line);border-radius:12px;padding:0 14px;font-size:15px;outline:none}
+.inp:focus{border-color:var(--b)}
+.photo{margin-top:12px;width:100%;height:56px;border:1.5px dashed #c8c8ff;border-radius:12px;color:var(--b);font-size:14px;background:#fafaff}
+.rate{display:flex;align-items:center;gap:14px;margin-top:12px}
+.rate .v{font-family:'Bebas Neue';font-size:34px;color:var(--b);width:54px}
+.rate b{display:block;font-weight:600;font-size:15px}.rate small{color:var(--sec);font-size:12.5px}
+.rng{-webkit-appearance:none;appearance:none;width:100%;height:4px;border-radius:2px;background:var(--line);margin:12px 0 4px;outline:none}
+.rng::-webkit-slider-thumb{-webkit-appearance:none;width:24px;height:24px;border-radius:50%;background:var(--b);box-shadow:0 2px 8px rgba(0,0,255,.35)}
+.again{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.again button{border:1.5px solid var(--line);border-radius:12px;padding:10px 2px;font-size:12px;transition:.2s}
+.again button span{display:block;font-size:24px;margin-bottom:3px}
+.again button.on{border-color:var(--b);background:#f3f3ff;color:var(--b)}
+.duo{display:grid;grid-template-columns:110px 1fr;gap:10px;margin-top:22px}
+.foot{flex:none;padding:12px 16px 30px;border-top:1px solid var(--line);display:flex;gap:10px;background:#fff}
+.foot .ghost{width:110px}
+/* rank */
+.rk{margin:14px 16px 0;background:var(--b);color:#fff;border-radius:16px;padding:16px}
+.rk .h{display:flex;align-items:center;gap:12px}
+.av{width:52px;height:52px;border-radius:50%;border:2px solid rgba(255,255,255,.6);display:grid;place-items:center;font-size:18px;background:rgba(255,255,255,.12)}
+.rk .nm{font-family:'Bebas Neue';font-size:22px}.rk small{color:#dfe1ff;font-size:12px;display:block}
+.rk .num{margin-left:auto;text-align:right}.rk .num small{font-size:10px;letter-spacing:.08em}.rk .num b{font-family:'Bebas Neue';font-size:46px;font-weight:400;line-height:.9;display:block}
+.rk .heat{margin-top:12px;border-top:1px solid rgba(255,255,255,.25);padding-top:9px;font-size:12px;color:#dfe1ff;font-style:italic}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:12px 16px 0}
+.stats div{background:var(--soft);border-radius:12px;padding:10px;text-align:center}.stats b{font-family:'Bebas Neue';font-size:28px;font-weight:400;display:block}.stats small{color:var(--sec);font-size:11.5px;font-style:italic}
+.box{margin:12px 16px 0;border:1px solid var(--line);border-radius:14px;padding:14px}
+.box h4{font-family:'Bebas Neue';font-weight:400;font-size:19px;margin-bottom:8px}
+.bar{display:grid;grid-template-columns:70px 1fr 36px;align-items:center;gap:8px;font-size:13px;margin-top:6px}
+.bar .t{height:6px;border-radius:3px;background:var(--soft);overflow:hidden}.bar .t i{display:block;height:100%;background:var(--b);width:0;transition:width 1s var(--ease)}
+.bar span:last-child{text-align:right;font-weight:600}
+.badges{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.badge{border:1.5px solid var(--line);border-radius:12px;padding:10px 4px;text-align:center;font-size:12px}
+.badge.got{border-color:var(--b);background:#f3f3ff}
+.badge span{display:block;font-size:22px}.badge b{display:block;font-weight:600;margin-top:4px}.badge small{color:var(--sec);font-size:11px}
+.badge.lock{opacity:.5}
+.ask{display:block;text-align:center;margin:16px auto 22px;color:var(--b)}
+.ask b{font-family:'Bebas Neue';font-size:20px;font-weight:400;display:block}.ask small{font-style:italic;font-size:12.5px}
+/* barista */
+.field small{display:block;color:var(--sec);font-size:12.5px;margin:-4px 0 8px}
+.ta{height:96px;padding-top:12px;resize:none}
+.perk{display:flex;gap:14px;background:var(--soft);border-radius:14px;padding:16px;margin-top:12px;opacity:0;transform:translateY(14px);transition:.5s var(--ease)}
+.scr.on .perk{opacity:1;transform:none}
+.scr.on .perk:nth-child(3){transition-delay:.12s}.scr.on .perk:nth-child(4){transition-delay:.24s}
+.perk i{width:20px;height:20px;border-radius:50%;background:var(--b);flex:none;margin-top:2px}
+.perk b{font-weight:600;font-size:15px}.perk small{display:block;color:var(--sec);font-style:italic;font-size:13px;margin-top:3px;line-height:1.4}
+</style></head><body>
+<div class="stage" id="stage"><div class="phone">
+
+<!-- splash -->
+<section class="scr on" id="splash">
+ <div class="status"><span>9:41</span><span>●●● ▮</span></div>
+ <svg class="logo" viewBox="-6 -2 200 122" id="logo"></svg>
+ <p>The Arab world's community for coffee lovers, baristas &amp; caffeine hunters. Where the best reviews rise to the top.</p>
+ <div class="acts"><button class="join press" data-go="tune">JOIN THE COLLECTIV</button><button class="have press" data-go="passport">I already have an account</button></div>
+</section>
+
+<!-- tune -->
+<section class="scr" id="tune">
+ <div class="status bluebar" style="height:47px"></div>
+ <div class="body pad">
+  <div class="segs"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i id="seg5"></i></div>
+  <button class="back" data-go="splash" data-dir="back">← Back</button>
+  <h2 class="bb">Tune your feed</h2>
+  <p class="it" style="font-size:13.5px;margin-top:6px">Tell us what you care about most. Pick as many as you like.</p>
+  <p class="it" style="font-size:14.5px;margin-top:14px;line-height:1.5">Pick what matters most to you. We'll tune your feed so you see what you actually care about first.</p>
+  <div class="grid" id="cards"></div>
+  <p class="it" style="font-size:12.5px;text-align:center;margin:18px 0 20px">Pick as many as you like — you can change this anytime.</p>
+ </div>
+ <div class="foot"><button class="cta press" id="tuneGo" disabled data-go="passport">CONTINUE →</button></div>
+</section>
+
+<!-- passport -->
+<section class="scr" id="passport">
+ <div class="status"><span>9:41</span><span>●●● ▮</span></div>
+ <div class="top"><span class="bb">KC PASSPORT</span></div>
+ <div class="body">
+  <div class="hero"><h3>Caffeine Collectiv KC Passport</h3><p>Visit all 10 of our top picks across KC. Get directions, pay your visit, then scan the QR or tap NFC to stamp.</p>
+   <div class="prog"><div class="tr"><i id="pbar"></i></div><span id="pcount">2 / 10 stamped</span></div></div>
+  <div class="sec">TOP COFFEE PICKS</div><div id="coffee"></div>
+  <div class="sec">TOP MATCHA PICKS</div><div id="matcha"></div>
+ </div>
+ <nav class="tabs"><button class="on" data-go="passport"><i></i>Feed</button><button data-go="review1"><i></i>Review</button><button data-go="rank"><i></i>My Rank</button></nav>
+</section>
+
+<!-- detail -->
+<section class="scr" id="detail">
+ <div class="status bluebar"><span>9:41</span><span>●●● ▮</span></div>
+ <div class="top bluebar" style="border:0;color:#fff"><button class="l" style="color:#fff" data-go="passport" data-dir="back">‹ Passport</button><span class="bb">CAFE DETAIL</span></div>
+ <div class="body">
+  <div class="dhero"><span class="pill" id="dTag">Coffee</span><h3 id="dName">Broadway Cafe</h3><small id="dAddr">4106 Broadway Blvd, Old Westport, KC</small><small id="dHours" style="margin-top:8px"><span class="open">Open now</span>Mon – Sun: 7:00 AM – 8:00 PM</small></div>
+  <div class="maps"><button class="press" data-toast="Opens Apple Maps">Apple Maps<small>Get directions</small></button><button class="press" data-toast="Opens Google Maps">Google Maps<small>Get directions</small></button></div>
+  <div id="dInfo"><p class="lbl" style="margin:6px 16px 8px">CAFE INFO</p>
+  <div class="info"><div><small>Passport stamp</small><b>Not yet stamped</b></div><div><small>Reviews on app</small><b>24 reviews</b></div><div><small>Community rating</small><b>9.2 / 10</b></div><div><small>Price range</small><b>$5 – $9</b></div></div></div>
+  <div class="how"><b>How to get your stamp</b><ol><li>Get directions and head to the café</li><li>Order and pay for your drink</li><li>Scan the QR code or tap the NFC tag at the counter</li></ol></div>
+  <div style="margin:0 16px"><button class="cta press" data-go="scan">SCAN QR / TAP NFC TO STAMP</button></div>
+  <p class="note">Visit the café first — you'll need to be there in person to stamp your passport.</p>
+ </div>
+</section>
+
+<!-- scan -->
+<section class="scr" id="scan">
+ <div class="status"><span>9:41</span><span>●●● ▮</span></div>
+ <div class="top"><button class="l" data-go="detail" data-dir="back">‹</button><span class="bb">SCAN TO STAMP</span></div>
+ <div class="view" id="view"><div class="qr"></div><i></i><i></i><i></i><i></i><div class="ln"></div></div>
+ <h3>Scan the QR code</h3>
+ <p>Hold your camera up to the QR code at the counter. Make sure you've paid for your drink first.</p>
+ <button class="nfc press" id="nfc">or tap NFC tag instead</button>
+ <button class="link" data-go="passport" data-dir="back" style="display:block;margin:12px auto 0;color:#8a8aa0">Back to passport</button>
+</section>
+
+<!-- stamped -->
+<section class="scr succ" id="stamped">
+ <div class="status"><span>9:41</span><span>●●● ▮</span></div>
+ <div class="body"><div class="ok">✓</div>
+  <h3 id="sName">Broadway Cafe — stamped.</h3>
+  <p>Your passport is updated. Leave a review to earn Roast Rank points for this visit.</p>
+  <div class="tbl"><div><span>Passport progress</span><b id="sCount">3 / 10 stamped</b></div><div><span>Roast Rank earned</span><b>+5 for visiting</b></div><div><span>Review bonus available</span><b>+10 if you review now</b></div></div>
+  <div class="acts"><button class="cta press" data-go="review1">LEAVE A REVIEW</button><button class="link" data-go="passport" data-dir="back">Back to passport</button></div></div>
+</section>
+
+<!-- review 1 -->
+<section class="scr" id="review1">
+ <div class="status"><span>9:41</span><span>●●● ▮</span></div>
+ <div class="top"><button class="l" style="font-size:15px" data-go="passport" data-dir="back">Cancel</button><span class="bb">NEW REVIEW</span></div>
+ <div class="body pad">
+  <div class="segs" style="margin-top:0"><i class="on"></i><i></i></div>
+  <h2 class="bb">What did you have?</h2><p class="it" style="font-size:13.5px;margin-top:6px">The drink, a photo, and your hot take.</p>
+  <p class="lbl">DRINK TYPE</p><div class="chips" id="drinks"></div>
+  <p class="lbl">DRINK NAME</p><input class="inp" placeholder="e.g. Saffron Qahwa...">
+  <button class="photo press" data-toast="Photo picker opens here">+ Add a photo — gets more upvotes</button>
+  <p class="lbl">RATE THE DRINK</p><p class="it" style="font-size:12.5px;margin-top:-4px">Just the drink — the café comes next.</p>
+  <div class="rate"><span class="v" id="vTaste">7.0</span><div><b>Taste</b><small>Balance, depth, finish</small></div></div>
+  <input type="range" class="rng" min="0" max="10" step=".5" value="7" data-out="vTaste">
+ </div>
+ <div class="foot"><button class="cta press" data-go="review2">NEXT →</button></div>
+</section>
+
+<!-- review 2 -->
+<section class="scr" id="review2">
+ <div class="status"><span>9:41</span><span>●●● ▮</span></div>
+ <div class="top"><button class="l" style="font-size:15px" data-go="passport" data-dir="back">Cancel</button><span class="bb">NEW REVIEW</span></div>
+ <div class="body pad">
+  <div class="segs" style="margin-top:0"><i class="on"></i><i class="on"></i></div>
+  <h2 class="bb">How was the café?</h2><p class="it" style="font-size:13.5px;margin-top:6px">Vibes, service, and whether you'd go back.</p>
+  <p class="lbl">CAFÉ / SPOT NAME</p><input class="inp" id="rCafe" placeholder="e.g. Bin Mahfouz Heritage Café">
+  <div class="duo"><div><p class="lbl" style="margin-top:0">CITY</p><input class="inp" placeholder="Riyadh"></div><div><p class="lbl" style="margin-top:0">COUNTRY</p><input class="inp" placeholder="Saudi Arabia ›"></div></div>
+  <p class="lbl">RATE THE PLACE</p><p class="it" style="font-size:12.5px;margin-top:-4px">Vibe and service matter just as much.</p>
+  <div class="rate"><span class="v" id="vVibe">8.0</span><div><b>Vibes</b><small>Atmosphere &amp; setting</small></div></div>
+  <input type="range" class="rng" min="0" max="10" step=".5" value="8" data-out="vVibe">
+  <div class="rate"><span class="v" id="vServ">7.5</span><div><b>Customer service</b><small>Warm? Knowledgeable?</small></div></div>
+  <input type="range" class="rng" min="0" max="10" step=".5" value="7.5" data-out="vServ">
+  <p class="lbl">WOULD YOU GET IT AGAIN? 🔁</p><p class="it" style="font-size:12.5px;margin:-4px 0 10px">Be honest — the community is counting on it.</p>
+  <div class="again" id="again"><button><span>😤</span>Hard pass</button><button><span>🤷</span>Maybe</button><button><span>👍</span>Yeah sure</button><button><span>🔁</span>Every time</button></div>
+  <div style="height:20px"></div>
+ </div>
+ <div class="foot"><button class="ghost press" data-go="review1" data-dir="back">← Back</button><button class="cta press" data-go="posted">POST REVIEW →</button></div>
+</section>
+
+<!-- posted -->
+<section class="scr succ" id="posted">
+ <div class="status"><span>9:41</span><span>●●● ▮</span></div>
+ <div class="top"><span class="bb">POSTED</span></div>
+ <div class="body"><div class="ok">✓</div>
+  <h3>Review's up!</h3><p>The Collectiv will decide if it rises. Every honest review builds your Roast Rank.</p>
+  <div class="big">+12 Roast Rank</div><p style="margin-top:4px">added for posting this review</p>
+  <div class="acts"><button class="cta press" data-go="review1" data-dir="back">REVIEW ANOTHER</button><button class="link" data-go="passport" data-dir="back">Back to feed</button></div></div>
+</section>
+
+<!-- rank -->
+<section class="scr" id="rank">
+ <div class="status"><span>9:41</span><span>●●● ▮</span></div>
+ <div class="top"><span class="bb">MY RANK</span><span class="r">Edit</span></div>
+ <div class="body">
+  <div class="rk"><div class="h"><div class="av">خم</div><div><span class="nm">Khalid M. <span style="font-family:'DM Sans';font-size:14px">✓</span></span><small>@khalid.cc · Riyadh · 2023</small></div>
+   <div class="num"><small>ROAST RANK</small><b id="rnum">0</b><small style="font-style:italic;letter-spacing:0">Trusted Critic</small></div></div>
+   <div class="heat">Keep reviewing to turn up the heat</div></div>
+  <div class="stats"><div><b>138</b><small>reviews</small></div><div><b>9.1</b><small>avg upvotes</small></div><div><b>31</b><small>helpful votes</small></div></div>
+  <div class="box"><h4>What you review most</h4>
+   <div class="bar"><span>Qahwa</span><span class="t"><i data-w="58"></i></span><span>58%</span></div>
+   <div class="bar"><span>Chai</span><span class="t"><i data-w="24"></i></span><span>24%</span></div>
+   <div class="bar"><span>Espresso</span><span class="t"><i data-w="18"></i></span><span>18%</span></div></div>
+  <div class="box"><h4>Your badges</h4><div class="badges">
+   <div class="badge got"><span>☕</span><b>Qahwa Elder</b><small>50+ reviews</small></div><div class="badge got"><span>🫖</span><b>Chai Critic</b><small>25+ reviews</small></div><div class="badge got"><span>✦</span><b>Verified</b><small>Pro barista</small></div>
+   <div class="badge lock"><span>🌙</span><b>Ramadan</b><small>6/10</small></div><div class="badge lock"><span>🗺</span><b>Gulf Traveler</b><small>3/5</small></div><div class="badge lock"><span>🏺</span><b>Dallah Keeper</b><small>54/100</small></div></div></div>
+  <button class="ask press" data-go="bform"><b>Are you a barista?</b><small>Click here to fill out the application</small></button>
+ </div>
+ <nav class="tabs"><button data-go="passport" data-dir="back"><i></i>Feed</button><button data-go="review1"><i></i>Review</button><button class="on"><i></i>My Rank</button></nav>
+</section>
+
+<!-- barista form -->
+<section class="scr" id="bform">
+ <div class="status bluebar" style="height:47px"></div>
+ <div class="body pad">
+  <div class="segs"><i class="on"></i><i></i><i></i></div>
+  <button class="back" data-go="rank" data-dir="back">← Back</button>
+  <h2 class="bb">Your details</h2><p class="it" style="font-size:13.5px;margin-top:6px">Tell us a bit about your barista background.</p>
+  <div class="field"><p class="lbl">FULL NAME</p><input class="inp" placeholder="As it appears on your name tag"></div>
+  <div class="field"><p class="lbl">WHERE DO YOU WORK?</p><small>Current or most recent café.</small><input class="inp" placeholder="e.g. Oddly Correct, Blip Coffee Roasters"></div>
+  <div class="field"><p class="lbl">HOW LONG HAVE YOU BEEN A BARISTA?</p><input class="inp" placeholder="e.g. 2 years, 6 months"></div>
+  <div class="field"><p class="lbl">ANYTHING ELSE YOU WANT US TO KNOW?</p><small>Optional — training, certifications, specialties.</small><textarea class="inp ta" placeholder="e.g. SCA certified, specialize in latte art, worked in specialty coffee for 3 years..."></textarea></div>
+  <div style="height:16px"></div>
+ </div>
+ <div class="foot"><button class="cta press" data-go="bperks">NEXT →</button></div>
+</section>
+
+<!-- barista perks -->
+<section class="scr" id="bperks">
+ <div class="status"><span>9:41</span><span>●●● ▮</span></div>
+ <div class="body pad">
+  <h2 class="bb" style="text-align:center;color:var(--b);font-size:34px;margin:40px 0 18px">What you get</h2>
+  <div class="perk"><i></i><div><b>Verified Barista badge on every review</b><small>Shows up next to your name so the community knows your background.</small></div></div>
+  <div class="perk"><i></i><div><b>Your café tagged on your profile</b><small>Links your work to your reviews — adds real-world credibility.</small></div></div>
+  <div class="perk"><i></i><div><b>Community trust from day one</b><small>Your reviews carry more weight in the collective — not more reach, just more context.</small></div></div>
+ </div>
+ <div class="foot"><button class="ghost press" data-go="bform" data-dir="back">← Back</button><button class="cta press" data-go="bsent">CONTINUE →</button></div>
+</section>
+
+<!-- barista sent -->
+<section class="scr succ" id="bsent">
+ <div class="status"><span>9:41</span><span>●●● ▮</span></div>
+ <div class="top"><span class="bb">APPLICATION SENT</span></div>
+ <div class="body"><div class="ok">✓</div>
+  <h3>Application submitted.</h3><p>The Caffeine Collectiv team will review your application personally — real people, no bots. Give us up to 48 hours.</p>
+  <div class="tbl"><div><span>Badge applied for</span><b>Verified Barista</b></div><div><span>Status</span><b>Under review</b></div><div><span>Response time</span><b>Within 48 hours</b></div><div><span>How you'll hear back</span><b>Push notification</b></div></div>
+  <p style="margin-top:18px">In the meantime, start reviewing. Every review builds your Roast Rank — verified or not.</p>
+  <div class="acts"><button class="cta press" data-go="passport" data-dir="back">BACK TO FEED</button></div></div>
+</section>
+
+<div class="toast" id="toast"></div>
+</div></div>
+<script src="logo.js"></script>
+<script>
+(() => {
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+// fit
+function fit(){const k=Math.min(1,innerWidth/(390+40),innerHeight/(844+40));$('#stage').style.transform=`translate(-50%,-50%) scale(${k})`}
+addEventListener('resize',fit);fit();
+// logo
+$('#logo').innerHTML=LOGO.map(d=>`<path d="${d}" fill="#fff"/>`).join('');
+// toast
+let tt;function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('on'),1600)}
+// nav
+let cur='splash';
+function go(id,back){if(id===cur)return;const a=$('#'+cur),b=$('#'+id);
+ b.style.transition='none';b.classList.remove('on','left');if(back){b.classList.add('left')}b.offsetWidth;b.style.transition='';
+ b.classList.add('on');b.classList.remove('left');a.classList.remove('on');if(!back)a.classList.add('left');else a.classList.remove('left');
+ setTimeout(()=>{a.classList.remove('left')},460);cur=id;enter(id);}
+document.addEventListener('click',e=>{const t=e.target.closest('[data-toast]');if(t){toast(t.dataset.toast);return}
+ const g=e.target.closest('[data-go]');if(g&&!g.disabled)go(g.dataset.go,!!g.dataset.dir)});
+// tune cards
+const C=[['Drink quality','Taste, roast, caffeine kick, bean profiles'],['Vibe & atmosphere','Study spot, social, aesthetic, seating'],['Hidden gems','Under-the-radar spots worth knowing about'],['Trending & new',"What's hot right now in the KC scene"],['Value & practical','Price, Wi-Fi, hours, allergy-friendly'],['Matcha-first','Dedicated matcha spots and ceremonial grade']];
+$('#cards').innerHTML=C.map((c,i)=>`<button class="card press"><span class="tick">✓</span><img src="ic${i}.png" alt=""><b>${c[0]}</b><small>${c[1]}</small></button>`).join('');
+$$('#cards .card').forEach(c=>c.addEventListener('click',()=>{c.classList.toggle('on');const n=$$('#cards .card.on').length;$('#tuneGo').disabled=!n;$('#seg5').classList.toggle('on',n>0)}));
+// passport
+const P=[['Broadway Cafe','4106 Broadway Blvd · Old Westport','Coffee',0],['Oddly Correct','4141 Troost Ave · Kansas City','Coffee',0],['Blip Coffee Roasters','1301 Woodswether Rd · West Bottoms','Coffee',0],['Origin','7711 N Oak Trafficway · Gladstone','Coffee',0],['Novella','8581 N Green Hills Rd · Kansas City','Coffee',1],
+ ['Dear Society Matcha Bar','114 Southwest Blvd · Crossroads','Matcha',0],['Selah Lounge','1400 W 13th St · West Bottoms','Matcha',0],['Neighbors Coffee','8135 The Paseo · Kansas City','Matcha',0],['HerCafe','Mobile Pop-Up · Kansas City','Matcha',0],['Origin (Matcha)','7711 N Oak Trafficway · Gladstone','Matcha',0]];
+let count=2, sel=0;
+function list(){const row=(p,i)=>`<button class="row press ${p[3]?'st':''}" data-i="${i}"><span class="n">${p[3]?'✓':i+1}</span><span><b>${p[0]}</b><small>${p[1]}</small></span><span class="tag">${p[3]?'Stamped':p[2]}</span><span class="chev">›</span></button>`;
+ $('#coffee').innerHTML=P.slice(0,5).map((p,i)=>row(p,i)).join('');$('#matcha').innerHTML=P.slice(5).map((p,i)=>row(p,i+5)).join('');
+ $('#pcount').textContent=count+' / 10 stamped';}
+list();
+document.addEventListener('click',e=>{const r=e.target.closest('.row[data-i]');if(!r)return;const i=+r.dataset.i,p=P[i];
+ if(p[3]){toast(p[0]+' is already stamped');return}
+ sel=i;$('#dName').textContent=p[0];$('#dTag').textContent=p[2];$('#dAddr').textContent=i===0?'4106 Broadway Blvd, Old Westport, KC':p[1].replace(' · ',', ');
+ $('#dInfo').style.display=i===0?'':'none';$('#dHours').style.display=i===0?'':'none';go('detail')});
+// scan
+let st;function stamp(){clearTimeout(st);if(cur!=='scan')return;P[sel][3]=1;count++;list();$('#sName').textContent=P[sel][0]+' — stamped.';$('#sCount').textContent=count+' / 10 stamped';$('#rCafe').value=P[sel][0];go('stamped')}
+$('#nfc').addEventListener('click',()=>{$('#nfc').textContent='Hold phone near NFC tag';st=setTimeout(stamp,900)});
+$('#view').addEventListener('click',stamp);
+// chips & choices
+$('#drinks').innerHTML=['Coffee','Chai','Espresso','Matcha','Cold brew','Seasonal'].map((d,i)=>`<button class="${i?'':'on'}">${d}</button>`).join('');
+$$('#drinks button').forEach(b=>b.addEventListener('click',()=>{$$('#drinks button').forEach(x=>x.classList.remove('on'));b.classList.add('on')}));
+$$('#again button').forEach(b=>b.addEventListener('click',()=>{$$('#again button').forEach(x=>x.classList.remove('on'));b.classList.add('on')}));
+$$('.rng').forEach(r=>{const f=()=>{$('#'+r.dataset.out).textContent=(+r.value).toFixed(1);r.style.background=`linear-gradient(90deg,#0000ff ${r.value*10}%,#e4e4e7 ${r.value*10}%)`};r.addEventListener('input',f);f()});
+// counters
+function countTo(el,n,ms){const t0=performance.now();(function f(t){const k=Math.min(1,(t-t0)/ms),e=1-Math.pow(1-k,3);el.textContent=Math.round(n*e);if(k<1)requestAnimationFrame(f)})(t0)}
+function enter(id){
+ if(id==='passport'){$('#pbar').style.width='0';setTimeout(()=>$('#pbar').style.width=count*10+'%',150)}
+ if(id==='scan'){$('#nfc').textContent='or tap NFC tag instead';clearTimeout(st);st=setTimeout(stamp,2600)}
+  if(id==='rank'){countTo($('#rnum'),347,1200);$$('.bar i').forEach(i=>{i.style.width='0';setTimeout(()=>i.style.width=i.dataset.w+'%',200)})}
+}
+})();
+</script>
+<a id="fsExit" href="../caffeine-collectiv.html#prototype" aria-label="Exit full screen and go back to the case study" style="display:none;position:fixed;top:16px;left:16px;z-index:2147483647;align-items:center;gap:8px;height:40px;padding:0 16px 0 12px;border-radius:99px;background:rgba(14,14,14,.82);color:#fff;font:500 14px/1 -apple-system,'Helvetica Neue',system-ui,sans-serif;text-decoration:none;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);box-shadow:0 8px 24px -8px rgba(0,0,0,.5)"><span aria-hidden="true" style="font-size:18px;line-height:1">×</span>Exit full screen</a>
+<script>(()=>{if(!/[?&]fs=1/.test(location.search))return;const a=document.getElementById('fsExit');a.style.display='inline-flex';addEventListener('keydown',e=>{if(e.key==='Escape')location.href=a.href;});})();</script>
+</body></html>

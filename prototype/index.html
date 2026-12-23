@@ -1,0 +1,1531 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Picmates · Onboarding</title>
+<meta name="claude:search" content="An interactive phone prototype of the How it works onboarding for a trip photo sharing app. Swipe or tap Next through three animated cards: photos grouping into a trip, naming friends' faces, and each friend's album being sent. Warm cream screen with rounded photo cards and pill buttons.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Outfit:wght@500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE calm, product-real. IDEA the app's own onboarding, running.
+   PICTURE three looping motion scenes made of the app's photo cards, face circles and pills.
+   COLOUR cream #f5f2eb, espresso #2b211c, sand pills. TYPE Outfit titles, Geist body.
+   LAYOUT one phone, centred on the Figma canvas colour. */
+:root{--bg:#f5f2eb;--br:#2b211c;--em:#e5dfd5;--gr:#857a70;--cv:#d6cdc1;color-scheme:light}
+*{box-sizing:border-box;margin:0;padding:0;min-width:0}
+html,body{height:100%}
+body{background:var(--cv);font-family:Geist,system-ui,sans-serif;color:var(--br);display:grid;place-items:center;overflow:hidden;-webkit-font-smoothing:antialiased}
+.wrap{width:calc(390px*var(--s,1));height:calc(844px*var(--s,1))}
+.phone{width:390px;height:844px;background:var(--bg);border-radius:48px;position:relative;overflow:hidden;transform:scale(var(--s,1));transform-origin:0 0;box-shadow:0 30px 80px -24px rgba(43,33,28,.4),0 0 0 1px rgba(43,33,28,.06)}
+img{-webkit-user-drag:none;user-select:none;pointer-events:none;display:block}
+.full body{place-items:start center}.full .phone{border-radius:0;box-shadow:none}
+.scr{position:absolute;inset:0;background:var(--bg)}
+.scr[hidden]{display:none}
+.cta:disabled{background:var(--em);color:var(--gr);cursor:default}
+
+/* finding trips */
+.back{position:absolute;top:54px;left:8px;width:44px;height:44px;border:0;border-radius:22px;background:none;color:var(--br);display:grid;place-items:center;cursor:pointer}
+.ft{position:absolute;top:104px;left:20px;font:500 28px/34px Outfit;letter-spacing:-.01em}
+.fs{position:absolute;top:142px;left:20px;font:15px/22px Geist;color:var(--gr);font-variant-numeric:tabular-nums}
+.wall{position:absolute;top:184px;left:0;width:390px;height:188px;display:flex;flex-direction:column;gap:10px;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 28px,#000 362px,transparent);mask-image:linear-gradient(90deg,transparent,#000 28px,#000 362px,transparent)}
+.wr{display:flex;width:max-content;animation:mq var(--d) linear infinite}
+.wr.rev{animation-direction:reverse}
+.wr>div{display:flex;gap:8px;padding-right:8px}
+@keyframes mq{to{transform:translateX(-50%)}}
+.wp{width:24px;height:56px;border-radius:12px;background:var(--em);flex:none}
+.wp.dk{background:var(--br)}
+.wx{width:120px;height:56px;border-radius:28px;overflow:hidden;flex:none;background:var(--em)}
+.wx img{width:100%;height:100%;object-fit:cover;opacity:0}
+.fl{position:absolute;top:392px;left:20px;font:500 13px Geist;color:var(--gr)}
+.list{position:absolute;top:418px;left:20px;width:350px;display:flex;flex-direction:column;gap:8px}
+.trip{display:flex;align-items:center;gap:12px;height:72px;padding:0 14px 0 10px;border:0;border-radius:24px;background:#fff;text-align:left;font:inherit;color:inherit;cursor:pointer;transition:box-shadow .25s;box-shadow:0 1px 2px rgba(43,33,28,.06)}
+.trip[aria-pressed=true]{box-shadow:0 0 0 2px var(--br)}
+.th{width:52px;height:52px;border-radius:16px;object-fit:cover;flex:none}
+.tt{flex:1}
+.tt b{display:block;font:500 16px/20px Outfit}
+.tt small{display:block;font:13px/18px Geist;color:var(--gr);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.fc{display:flex;padding-left:6px}
+.fc img{width:24px;height:24px;border-radius:50%;object-fit:cover;border:2px solid #fff;margin-left:-6px}
+.rd{width:24px;height:24px;border-radius:50%;border:1.5px solid #cfc6b9;display:grid;place-items:center;color:#fff;flex:none;transition:background .2s,border-color .2s}
+.rd svg{width:12px;height:12px;opacity:0;transition:opacity .2s}
+.trip[aria-pressed=true] .rd{background:var(--br);border-color:var(--br)}
+.trip[aria-pressed=true] .rd svg{opacity:1}
+.trip:focus-visible,.dd:focus-visible,.alt:focus-visible,.back:focus-visible{outline:2px solid var(--br);outline-offset:2px}
+.alt{position:absolute;top:698px;left:20px;right:20px;height:44px;border:0;background:none;font:500 15px Geist;color:var(--br);cursor:pointer;border-radius:22px}
+
+/* type-in-dates sheet */
+.scrim{position:absolute;inset:0;background:rgba(43,33,28,.32);opacity:0;pointer-events:none;z-index:6}
+.sheet{position:absolute;left:0;right:0;bottom:0;background:var(--bg);border-radius:32px 32px 0 0;padding:8px 20px 42px;z-index:7;transform:translateY(100%)}
+.sheet:focus{outline:none}
+.grab{width:36px;height:5px;border-radius:3px;background:rgba(43,33,28,.2);margin:0 auto 20px}
+.sheet h3{font:500 24px/30px Outfit}
+.sheet p{font:15px/22px Geist;color:var(--gr);margin:4px 0 20px}
+.mo{font:500 16px/20px Outfit;margin-bottom:10px}
+.wk,.cal{display:grid;grid-template-columns:repeat(7,50px)}
+.wk span{font:500 12px/18px Geist;color:var(--gr);text-align:center}
+.cal{row-gap:4px;margin:8px 0 16px}
+.dd{height:44px;border:0;background:none;font:500 15px Geist;color:var(--br);cursor:pointer;display:grid;place-items:center;font-variant-numeric:tabular-nums}
+.dd span{width:40px;height:40px;border-radius:20px;display:grid;place-items:center;transition:background .2s,color .2s}
+.dd.rg{background:var(--em)}
+.dd.l{border-radius:22px 0 0 22px}.dd.r{border-radius:0 22px 22px 0}.dd.l.r{border-radius:22px}
+.dd.s span,.dd.e span{background:var(--br);color:#fff}
+.rng{font:500 14px Geist;color:var(--gr);text-align:center;margin-bottom:12px}
+.sbtn{width:100%;height:52px;border:0;border-radius:26px;background:var(--br);color:#fff;font:600 16px Geist;cursor:pointer}
+
+/* photo access + iOS permission alert (system UI, so system font and blue) */
+.fs.as{width:350px}
+.vis{position:absolute;top:214px;left:20px;width:350px;height:250px;-webkit-mask-image:linear-gradient(#000 70%,transparent);mask-image:linear-gradient(#000 70%,transparent)}
+.at{position:absolute;width:110px;border-radius:24px;overflow:hidden;background:var(--em)}
+.at img{width:100%;height:100%;object-fit:cover}
+.prom{position:absolute;top:488px;left:20px;width:350px;background:#fff;border-radius:24px;list-style:none;padding:0 16px;box-shadow:0 1px 2px rgba(43,33,28,.06)}
+.prom li{display:flex;align-items:center;gap:12px;padding:14px 0;font:15px/20px Geist;border-top:1px solid #efeae2}
+.prom li:first-child{border-top:0}
+.pk{width:24px;height:24px;border-radius:50%;background:var(--em);display:grid;place-items:center;flex:none;color:var(--br)}
+.pk svg{width:12px;height:12px}
+.ascrim{position:absolute;inset:0;background:rgba(0,0,0,.28);display:grid;place-items:center;z-index:6}
+.ascrim[hidden]{display:none}
+.alert{width:270px;border-radius:14px;background:#f2f2f7;overflow:hidden;text-align:center;color:#000;font-family:-apple-system,system-ui,sans-serif}
+.ab{padding:19px 16px 15px}
+.ab b{display:block;font:600 17px/22px -apple-system,system-ui,sans-serif}
+.ab p{font:13px/16px -apple-system,system-ui,sans-serif;margin-top:4px}
+.alert button{display:block;width:100%;height:44px;border:0;border-top:.5px solid rgba(60,60,67,.29);background:none;color:#007aff;font:17px -apple-system,system-ui,sans-serif;cursor:pointer}
+.alert button b{font-weight:600}
+.alert:focus{outline:none}
+.alert button:focus-visible{outline:none;background:rgba(0,0,0,.07)}
+
+/* going through a trip: pill wall fills in, faces lift out of their photos */
+.pw{position:absolute;top:192px;left:20px;width:350px;display:flex;flex-direction:column;gap:8px}
+.pr{display:flex;gap:8px}
+.pp{height:48px;border-radius:24px;background:var(--em);overflow:hidden;flex:var(--g) 1 0}
+.pp img{width:100%;height:100%;object-fit:cover;opacity:0}
+.pl{position:absolute;top:546px;left:20px;font:500 13px Geist;color:var(--gr)}
+.ppl{position:absolute;top:572px;left:20px;display:flex;gap:16px}
+.pf{width:56px;height:56px;border-radius:50%;overflow:hidden;opacity:0;box-shadow:0 0 0 2px #fff}
+.pf img{width:100%;height:100%;object-fit:cover}
+
+/* name your friends: same faces, ring and name pill as How it works scene 2 */
+.nm-s{width:350px}
+.nm-row{position:absolute;top:212px;left:20px;width:350px;display:flex;justify-content:space-between}
+.nm-f{width:64px;border:0;background:none;padding:0;font:inherit;color:inherit;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:10px}
+.nm-f:disabled{cursor:default}
+.nm-c{position:relative;width:64px;height:64px;border-radius:50%;transition:box-shadow .25s}
+.nm-c>img{width:64px;height:64px;border-radius:50%;object-fit:cover}
+.nm-f[aria-pressed=true] .nm-c{box-shadow:0 0 0 3px var(--bg),0 0 0 5px var(--br)}
+.nm-f:focus-visible{outline:none}.nm-f:focus-visible .nm-c{box-shadow:0 0 0 3px var(--bg),0 0 0 5px var(--gr)}
+.nm-k{position:absolute;right:-4px;bottom:-4px;width:24px;height:24px;border-radius:50%;background:var(--br);border:2px solid var(--bg);display:grid;place-items:center;color:#fff}
+.nm-k svg{width:12px;height:12px}
+.nm-k[hidden]{display:none}
+.nm-l{font:500 12px/18px Geist;color:var(--gr);white-space:nowrap}
+.nm-l.set{font:500 14px/18px Outfit;color:var(--br)}
+.nm-in{position:absolute;left:20px;top:330px;width:350px;height:56px;border-radius:28px;background:#fff;display:flex;align-items:center;gap:12px;padding:0 8px;box-shadow:0 1px 2px rgba(43,33,28,.08);transition:box-shadow .2s}
+.nm-in:focus-within{box-shadow:0 0 0 2px var(--br)}
+.nm-in>img{width:40px;height:40px;border-radius:50%;object-fit:cover}
+.nm-in input{flex:1;height:40px;border:0;background:none;outline:none;font:500 16px Geist;color:var(--br)}
+.nm-in input::placeholder{color:var(--gr);font-weight:400}
+.nm-ok{width:40px;height:40px;border-radius:50%;border:0;background:var(--br);color:#fff;display:grid;place-items:center;cursor:pointer;transition:opacity .2s}
+.nm-ok:disabled{opacity:.2;cursor:default}
+.nm-ok svg{width:16px;height:16px}
+.nm-in.all{opacity:.55;pointer-events:none}
+.nm-h{position:absolute;top:398px;left:28px;font:13px/18px Geist;color:var(--gr)}
+
+.nm-x{position:absolute;top:424px;left:16px;height:44px;padding:0 12px;border:0;border-radius:22px;background:none;font:500 14px Geist;color:var(--br);cursor:pointer}
+.nm-x[hidden]{display:none}
+.nm-f[data-skip] .nm-c{opacity:.35}
+/* send albums: one row per friend, each flips to Sent */
+.sd-s{width:350px}
+.sd-l{position:absolute;top:212px;left:20px;width:350px;display:flex;flex-direction:column;gap:8px}
+.sd-r{height:72px;border-radius:24px;background:#fff;display:flex;align-items:center;gap:12px;padding:0 14px 0 12px;box-shadow:0 1px 2px rgba(43,33,28,.06)}
+.sd-r>img{width:48px;height:48px;border-radius:50%;object-fit:cover}
+.sd-t{flex:1}
+.sd-t b{display:block;font:500 16px/22px Outfit}
+.sd-t small{display:block;font:13px/18px Geist;color:var(--gr);font-variant-numeric:tabular-nums}
+.sd-c{position:relative;width:84px;height:32px}
+.sd-c span{position:absolute;inset:0;border-radius:16px;display:flex;align-items:center;justify-content:center;gap:4px;font:500 13px Geist}
+.sd-c .n{background:var(--em)}
+.sd-c .y{background:var(--br);color:#fff;opacity:0}
+.sd-c .y svg{width:12px;height:12px}
+.sb{position:absolute;top:0;left:0;right:0;height:54px;display:flex;align-items:center;justify-content:space-between;padding:8px 30px 0 48px;font:600 16px Geist;z-index:5}
+.sb svg{display:block}
+.hd{position:absolute;top:54px;left:20px;right:8px;height:44px;display:flex;align-items:center;justify-content:space-between}
+.hd span{font:500 15px Geist;color:var(--gr)}
+.skip{height:44px;padding:0 12px;border:0;background:none;font:500 15px Geist;color:var(--br);cursor:pointer;border-radius:22px}
+.pager{position:absolute;top:98px;left:0;width:390px;height:612px;display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain;user-select:none;cursor:grab}
+.pager::-webkit-scrollbar{display:none}
+.pg{flex:0 0 390px;scroll-snap-align:start;scroll-snap-stop:always;padding:8px 20px 0}
+.stage{position:relative;width:350px;height:400px}
+.s1{-webkit-mask-image:linear-gradient(#000 330px,transparent 400px);mask-image:linear-gradient(#000 330px,transparent 400px)}
+.copy{padding-top:32px}
+h2{font:500 28px/34px Outfit;letter-spacing:-.01em;margin-bottom:8px}
+.copy p{font:15px/22px Geist;color:var(--gr);max-width:330px}
+.dots{position:absolute;top:722px;left:0;right:0;display:flex;justify-content:center;gap:6px}
+.dots i{width:6px;height:6px;border-radius:3px;background:rgba(43,33,28,.18);transition:width .45s var(--out),background .45s}
+.dots i.on{width:20px;background:var(--br)}
+.cta{position:absolute;left:20px;right:20px;top:750px;height:52px;border:0;border-radius:26px;background:var(--br);color:#fff;font:600 16px Geist;cursor:pointer}
+.cta:focus-visible,.skip:focus-visible{outline:2px solid var(--br);outline-offset:3px}
+.home{z-index:8;position:absolute;bottom:8px;left:128px;width:134px;height:5px;border-radius:3px;background:var(--br)}
+.toast{position:absolute;left:50%;top:680px;transform:translateX(-50%);height:32px;padding:0 14px;border-radius:16px;background:var(--br);color:#fff;font:500 13px/32px Geist;white-space:nowrap;opacity:0;pointer-events:none}
+:root{--out:cubic-bezier(.22,1,.36,1)}
+
+/* scene 1: camera roll -> trip */
+.t{position:absolute;width:110px;border-radius:24px;overflow:hidden;background:var(--em);transition:box-shadow .6s}
+.t img,.card img,.al img{width:100%;height:100%;object-fit:cover}
+.t span{position:absolute;inset:0;display:grid;place-items:center;font:500 12px Geist;color:var(--gr);opacity:0}
+.t.lift{box-shadow:0 10px 24px -12px rgba(43,33,28,.5)}
+.scan{position:absolute;left:0;right:0;top:0;height:2px;background:var(--br);border-radius:1px;opacity:0;z-index:30}
+.scan b{position:absolute;right:0;top:-12px;height:24px;padding:0 10px;border-radius:12px;background:var(--br);color:#fff;font:500 12px/24px Geist}
+.cap{position:absolute;left:0;right:0;top:262px;display:flex;flex-direction:column;align-items:center;gap:12px;z-index:20}
+.pill{display:inline-flex;align-items:center;gap:6px;height:32px;padding:0 14px 0 12px;border-radius:16px;background:#fff;font:500 14px Geist;box-shadow:0 1px 2px rgba(43,33,28,.08)}
+.who{display:flex;align-items:center;padding-left:8px}
+.av{width:28px;height:28px;border-radius:50%;object-fit:cover;border:2px solid var(--bg);margin-left:-8px}
+.who em{font:13px Geist;font-style:normal;color:var(--gr);margin-left:10px}
+.cap .pill,.cap .av,.cap em{opacity:0}
+
+/* scene 2: name the faces */
+.ph{position:absolute;left:0;top:0;width:350px;height:232px;border-radius:24px;overflow:hidden;opacity:0}
+.ph img{width:100%;height:100%;object-fit:cover;object-position:50% 32%}
+.pcap{position:absolute;left:16px;top:16px;height:28px;padding:0 12px;border-radius:14px;background:var(--bg);font:500 13px/28px Geist}
+.f{position:absolute;top:246px;width:64px;height:64px;border-radius:50%;transition:box-shadow .25s;opacity:0}
+.f>img{width:64px;height:64px;border-radius:50%;object-fit:cover}
+.f.sel{box-shadow:0 0 0 3px var(--bg),0 0 0 5px var(--br)}
+.ok{position:absolute;right:-4px;bottom:-4px;width:24px;height:24px;border-radius:50%;background:var(--br);border:2px solid var(--bg);display:grid;place-items:center;opacity:0;color:#fff}
+.ok svg{width:12px;height:12px}
+.lb{position:absolute;top:318px;width:90px;height:18px}
+.lb span{position:absolute;inset:0;text-align:center;font:500 12px/18px Geist;color:var(--gr);opacity:0}
+.lb span+span{font:500 14px/18px Outfit;color:var(--br)}
+.in{position:absolute;left:0;top:344px;width:350px;height:56px;border-radius:28px;background:#fff;display:flex;align-items:center;gap:12px;padding:0 8px;opacity:0;box-shadow:0 1px 2px rgba(43,33,28,.08)}
+.in>img{width:40px;height:40px;border-radius:50%;object-fit:cover}
+.tx{flex:1;position:relative;display:flex;align-items:center;height:24px;font:500 16px Geist}
+.ph2{position:absolute;left:4px;color:var(--gr);font-weight:400}.ty:not(:empty)~.ph2{opacity:0}
+.caret{width:2px;height:20px;background:var(--br);border-radius:1px;margin-left:1px;animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.done{width:40px;height:40px;border-radius:50%;background:var(--br);display:grid;place-items:center;opacity:.2;transition:opacity .2s;color:#fff}
+.done.on{opacity:1}
+.done svg{width:16px;height:16px}
+
+/* scene 3: albums go out */
+.card{position:absolute;left:127px;top:4px;width:96px;height:124px;border-radius:20px;overflow:hidden;background:var(--em);box-shadow:0 8px 20px -10px rgba(43,33,28,.45);opacity:0}
+.fly{opacity:1;z-index:10}
+.row{position:absolute;left:0;width:350px;height:56px;border-radius:28px;background:#fff;display:flex;align-items:center;gap:12px;padding:0 8px;opacity:0;box-shadow:0 1px 2px rgba(43,33,28,.06)}
+.ra{width:40px;height:40px;border-radius:50%;object-fit:cover}
+.row b{display:block;font:500 15px/18px Outfit}
+.row small{display:block;font:12px/16px Geist;color:var(--gr)}
+.sent{margin-left:auto;display:inline-flex;align-items:center;gap:4px;height:24px;padding:0 10px 0 8px;border-radius:12px;background:var(--br);color:#fff;font:500 12px Geist;opacity:0}
+.sent svg{width:12px;height:12px}
+.al{width:40px;height:40px;border-radius:12px;background:var(--em);overflow:hidden;flex:none}
+
+/* home hub and group vote */
+#hub img,#vote img,#voted img{object-fit:cover}
+.h-body{position:absolute;top:104px;left:20px;right:20px}
+h1{font:500 28px/34px Outfit;letter-spacing:-.01em}
+.h-sub{font:15px/22px Geist;color:var(--gr);margin-top:8px}
+.h-big{position:absolute;top:62px;left:20px;font:500 32px/38px Outfit;letter-spacing:-.015em}
+.h-hi{position:absolute;top:62px;left:20px;font:15px/20px Geist;color:var(--gr)}
+.h-me{position:absolute;top:62px;right:20px;width:40px;height:40px;border-radius:50%;overflow:hidden}
+.h-me img{width:100%;height:100%}
+.h-iconb{position:absolute;top:62px;right:20px;width:44px;height:44px;border-radius:50%;border:0;background:var(--em);display:grid;place-items:center}
+.h-lbl{position:absolute;left:20px;font:500 13px Geist;color:var(--gr)}
+.h-avs{display:flex;padding-left:6px;flex:none}
+.h-avs img{width:24px;height:24px;border-radius:50%;border:2px solid #fff;margin-left:-6px}
+.h-chip{flex:none;display:inline-flex;align-items:center;gap:4px;height:32px;padding:0 12px;border-radius:16px;background:var(--em);font:500 13px Geist;color:var(--br)}
+.h-chip.h-d{background:var(--br);color:#fff}
+.h-chip.h-w{background:#fff;color:var(--br)}
+.h-tt{flex:1;min-width:0}
+.h-tt b{display:block;font:500 16px/22px Outfit;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.h-tt small{display:block;font:13px/18px Geist;color:var(--gr);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.h-row{height:72px;border-radius:24px;background:#fff;display:flex;align-items:center;gap:12px;padding:0 14px 0 10px;box-shadow:0 1px 2px rgba(43,33,28,.06)}
+.h-th{width:52px;height:52px;border-radius:16px;flex:none}
+.h-stack{position:absolute;left:20px;width:350px;display:flex;flex-direction:column;gap:8px}
+.h-pcap{position:absolute;left:12px;top:12px;display:inline-flex;align-items:center;gap:4px;height:28px;padding:0 12px;border-radius:14px;background:var(--bg);font:500 13px/28px Geist}
+.h-pcap.h-dk{background:var(--br);color:#fff}
+.h-alt{position:absolute;top:698px;left:20px;right:20px;height:44px;border:0;background:none;font:500 15px Geist}
+/* B */
+.h-car{position:absolute;top:140px;left:0;width:390px;display:flex;gap:12px;padding-left:20px;overflow:hidden}
+.h-tile{position:relative;flex:none;width:220px;height:268px;border-radius:32px;overflow:hidden}
+.h-tile img{width:100%;height:100%}
+.h-tcap{position:absolute;left:10px;right:10px;bottom:10px;border-radius:20px;background:rgba(245,242,235,.94);padding:8px 14px}
+.h-tcap b{display:block;font:500 16px/20px Outfit}
+.h-tcap small{font:12px/16px Geist;color:var(--gr)}
+.h-fade{position:absolute;left:0;right:0;bottom:0;height:130px;background:linear-gradient(rgba(245,242,235,0),var(--bg) 55%);z-index:4}
+.h-fab{position:absolute;left:50%;transform:translateX(-50%);top:760px;height:52px;padding:0 22px 0 18px;border:0;border-radius:26px;background:var(--br);color:#fff;font:600 16px Geist;display:flex;align-items:center;gap:8px;z-index:5;box-shadow:0 10px 24px -10px rgba(43,33,28,.6)}
+/* vote */
+.h-hero{position:absolute;top:206px;left:20px;width:350px;height:262px;border-radius:24px;overflow:hidden}
+.h-hero>img{width:100%;height:100%}
+.h-s1{object-position:42% 55%;transform:scale(1.06)}
+.h-s2{object-position:50% 58%}
+.h-s3{object-position:58% 62%;transform:scale(1.12);filter:brightness(.96)}
+.h-hav{position:absolute;right:12px;top:12px;height:28px;padding:0 8px 0 4px;border-radius:14px;background:var(--bg);display:flex;align-items:center}
+.h-hav .h-avs img{border-color:var(--bg)}
+.h-shots{position:absolute;top:484px;left:20px;width:350px;display:flex;gap:10px}
+.h-shot{position:relative;flex:1;height:84px;border-radius:16px;overflow:hidden;transition:none}
+.h-shot img{width:100%;height:100%}
+.h-shot.h-on{box-shadow:0 0 0 3px var(--bg),0 0 0 5px var(--br);overflow:visible}
+.h-shot.h-on>img{border-radius:16px}
+.h-shot .h-avs{position:absolute;left:8px;bottom:6px}
+.h-shot .h-avs img{width:22px;height:22px;border-color:#fff}
+.h-who{position:absolute;top:592px;left:20px;width:350px;display:flex;align-items:center;gap:8px}
+.h-vf{position:relative;width:32px;height:32px;margin-right:-2px}
+.h-vf img{width:32px;height:32px;border-radius:50%;opacity:.45}
+.h-vf.h-ok img{opacity:1}
+.h-vf i{position:absolute;right:-3px;bottom:-3px;width:16px;height:16px;border-radius:50%;background:var(--br);color:#fff;display:grid;place-items:center;border:2px solid var(--bg)}
+.h-vf i svg{width:9px;height:9px}
+.h-who small{margin-left:8px;font:500 13px Geist;color:var(--gr)}
+.h-note{position:absolute;top:640px;left:20px;width:350px;font:13px/18px Geist;color:var(--gr)}
+.h-lost{position:absolute;top:484px;left:20px;width:350px;display:flex;flex-wrap:wrap;gap:10px}
+.h-lost .h-shot{flex:0 0 170px;height:100px}
+.h-gone img{opacity:.45;filter:grayscale(.6)}
+.h-tag{position:absolute;left:8px;bottom:8px;height:24px;padding:0 10px;border-radius:12px;background:var(--bg);font:500 12px/24px Geist}
+.h-lost p{width:100%;font:13px Geist;color:var(--gr)}
+.h-scrim{position:absolute;inset:0;background:rgba(43,33,28,.4);z-index:6}
+.h-sheet{position:absolute;left:0;right:0;bottom:0;background:var(--bg);border-radius:32px 32px 0 0;padding:10px 20px 40px;z-index:7;text-align:center}
+.h-grab{display:block;width:40px;height:5px;border-radius:3px;background:#d4ccc0;margin:0 auto 18px}
+.h-sth{width:120px;height:90px;border-radius:16px;margin:0 auto 16px}
+.h-sheet h3{font:500 22px/28px Outfit}
+.h-sheet p{font:15px/22px Geist;color:var(--gr);margin:6px 10px 22px}
+.h-sb1,.h-sb2{display:block;width:100%;height:52px;border-radius:26px;border:0;font:600 16px Geist}
+.h-sb1{background:var(--br);color:#fff}.h-sb2{background:none;margin-top:6px}
+.h-row{border:0;width:100%;text-align:left;font:inherit;color:inherit;cursor:pointer}
+.h-row:focus-visible,.h-shot:focus-visible,.h-fab:focus-visible,.h-sb1:focus-visible,.h-sb2:focus-visible{outline:2px solid var(--br);outline-offset:3px}
+.h-car{overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-left:20px;scrollbar-width:none}
+.h-car::-webkit-scrollbar{display:none}
+.h-car::after{content:'';flex:none;width:8px}
+.h-tile{scroll-snap-align:start}
+.h-shot{border:0;padding:0;background:none;cursor:pointer}
+.h-fab,.h-sb1,.h-sb2{cursor:pointer}
+.h-scrim[hidden],.h-sheet[hidden]{display:none}
+.h-scrim{opacity:1}
+
+/* profile */
+#profile img{object-fit:cover}
+button.h-me{border:0;padding:0;background:none;cursor:pointer;top:60px;right:18px;width:44px;height:44px}
+button.h-me img{width:100%;height:100%;object-fit:cover}
+button.h-me:focus-visible,.p-seg button:focus-visible{outline:2px solid var(--br);outline-offset:3px}
+.p-av{position:absolute;top:104px;left:20px;width:72px;height:72px;border-radius:50%}
+.p-n{position:absolute;top:110px;left:108px;font:500 28px/34px Outfit;letter-spacing:-.01em}
+.p-p{position:absolute;top:146px;left:108px;font:15px/22px Geist;color:var(--gr)}
+.p-face{border-radius:50%}
+.p-ic{width:52px;height:52px;border-radius:16px;background:var(--em);display:grid;place-items:center;flex:none;color:var(--br)}
+.p-v{font:13px Geist;color:var(--gr);margin-right:-4px}
+.h-row:disabled{cursor:default}
+.h-chip[hidden]{display:none}
+.p-seg{position:absolute;top:460px;left:20px;width:350px;height:44px;border-radius:22px;background:var(--em);display:flex;padding:3px}
+.p-seg button{flex:1;border:0;border-radius:19px;background:none;font:500 14px Geist;color:var(--gr);cursor:pointer}
+.p-seg [aria-pressed="true"]{background:#fff;color:var(--br);box-shadow:0 1px 2px rgba(43,33,28,.1)}
+
+/* sign up */
+.u-col{position:absolute;top:64px;left:20px;width:350px;height:372px;-webkit-mask-image:linear-gradient(transparent,#000 36px,#000 62%,transparent);mask-image:linear-gradient(transparent,#000 36px,#000 62%,transparent)}
+.u-col{display:flex;gap:10px;overflow:hidden}
+.u-c{width:110px;flex:none}
+.u-c:nth-child(2){margin-top:-70px}
+.u-tr{display:flex;flex-direction:column;gap:10px;animation:u-pan var(--d) linear infinite}
+.u-c:nth-child(2) .u-tr{animation-direction:reverse}
+@keyframes u-pan{to{transform:translateY(calc(-50% - 5px))}}
+@media (prefers-reduced-motion:reduce){.u-tr{animation:none}}
+.u-t{display:block;width:110px;flex:none;border-radius:24px;overflow:hidden;background:var(--em)}
+.u-t img{width:100%;height:100%;object-fit:cover}
+.u-wt{position:absolute;top:436px;left:20px;right:20px}
+.u-brand{display:flex;align-items:center;gap:8px;margin:0 0 14px;font:600 20px/28px Outfit;letter-spacing:-.01em;color:var(--br)}
+.u-brand img{width:24px;height:auto}
+.u-wt h1{font:500 34px/40px Outfit;letter-spacing:-.01em}
+.u-body{position:absolute;top:104px;left:20px;right:20px}
+.u-body h1{font:500 28px/34px Outfit;letter-spacing:-.01em}
+.u-sub{font:15px/22px Geist;color:var(--gr);margin-top:8px}
+.u-sub b{font-weight:500;color:var(--br)}
+.u-btn{position:absolute;left:20px;right:20px;height:52px;border:0;border-radius:26px;font:600 16px Geist;display:flex;align-items:center;justify-content:center;gap:8px;cursor:pointer}
+.u-a{top:654px;background:var(--br);color:#fff}
+.u-p{top:716px;background:#fff;color:var(--br);box-shadow:0 1px 2px rgba(43,33,28,.06)}
+.u-btn:focus-visible{outline:2px solid var(--br);outline-offset:3px}
+.u-legal{position:absolute;top:784px;left:20px;right:20px;text-align:center;font:12px/16px Geist;color:var(--gr)}
+.u-legal u{text-decoration:none;color:var(--br);font-weight:500}
+.u-field{margin-top:28px;height:56px;border-radius:28px;background:#fff;display:flex;align-items:center;font:17px Geist;box-shadow:0 0 0 1px var(--em)}
+.u-field:focus-within{box-shadow:0 0 0 2px var(--br)}
+.u-field input{flex:1;height:100%;border:0;background:none;font:inherit;color:var(--br);outline:none;padding:0 20px 0 14px;font-variant-numeric:tabular-nums;border-radius:28px}
+.u-field input::placeholder{color:#b3a89c}
+.u-cc{display:flex;align-items:center;gap:6px;height:100%;padding:0 14px 0 20px;border-right:1px solid #efeae2;font-weight:500}
+.u-help{margin-top:12px;font:13px/18px Geist;color:var(--gr);padding:0 4px}
+.u-code{position:relative;margin-top:28px;display:flex;gap:10px;cursor:text}
+.u-d{flex:1;height:64px;border-radius:16px;background:#fff;display:grid;place-items:center;font:500 26px Outfit}
+.u-d.u-on{box-shadow:0 0 0 2px var(--br)}
+.u-d.u-on:empty::after{content:"";width:2px;height:26px;background:var(--br);animation:u-blink 1s steps(1) infinite}
+@keyframes u-blink{50%{opacity:0}}
+.u-code input{position:absolute;inset:0;opacity:0;width:100%;border:0;font-size:16px}
+.u-again{margin-top:16px;font:500 14px Geist;color:var(--gr)}
+.u-me{position:relative;width:128px;height:128px;margin:32px auto 0}
+.u-me img{width:100%;height:100%;border-radius:50%;object-fit:cover}
+.u-cam{position:absolute;right:0;bottom:2px;width:40px;height:40px;border-radius:50%;background:var(--br);color:#fff;display:grid;place-items:center;box-shadow:0 0 0 4px var(--bg)}
+.u-lbl{display:block;margin:28px 4px 8px;font:500 13px Geist;color:var(--gr)}
+.u-field.u-n{margin-top:0}
+.u-field.u-n input{padding-left:20px}
+
+/* send: share sheet and QR */
+#sendb{top:688px}
+#send:has(.sd-qr[hidden]) #sendb{top:750px}
+.sd-qr{position:absolute;left:20px;right:20px;top:750px;height:52px;border:0;border-radius:26px;background:var(--em);color:var(--br);font:600 16px Geist;cursor:pointer}
+.sd-qr[hidden],.ios-scrim[hidden],.ios-sheet[hidden],.qr-sheet[hidden]{display:none}
+.sd-qr:focus-visible,.ios-sheet button:focus-visible,.qr-done:focus-visible{outline:2px solid #1f8cff;outline-offset:2px}
+.ios-scrim{position:absolute;inset:0;background:rgba(0,0,0,.28);z-index:10}
+.ios-sheet{position:absolute;left:0;right:0;bottom:0;z-index:11;background:#f2f2f7;border-radius:14px 14px 0 0;padding:0 0 40px;font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text",system-ui,sans-serif;color:#000}
+.ios-hd{display:flex;align-items:center;gap:12px;padding:16px 16px 14px;border-bottom:.5px solid #c6c6c8}
+.ios-hd>img{width:52px;height:52px;border-radius:12px;object-fit:cover}
+.ios-t{flex:1}.ios-t b{display:block;font-weight:600;font-size:16px;line-height:21px}.ios-t small{font-size:14px;color:#8e8e93}
+.ios-x{width:30px;height:30px;border-radius:50%;border:0;background:#e3e3e8;color:#7d7d82;display:grid;place-items:center;cursor:pointer}
+.ios-ppl{display:flex;gap:14px;padding:16px 16px 12px;border-bottom:.5px solid #c6c6c8;overflow:hidden}
+.ios-ppl button,.ios-apps button{flex:none;width:68px;border:0;background:none;display:flex;flex-direction:column;align-items:center;gap:6px;font:11px/13px -apple-system,system-ui,sans-serif;color:#000;text-align:center;cursor:pointer;padding:0}
+.ios-ppl img,.ios-g{width:62px;height:62px;border-radius:50%;object-fit:cover}
+.ios-g{display:grid;place-items:center;background:linear-gradient(#a5a9b3,#858a95);color:#fff;font:600 24px -apple-system,system-ui,sans-serif}
+.ios-apps{display:flex;gap:14px;padding:16px 16px 18px;border-bottom:.5px solid #c6c6c8}
+.ios-ic{width:62px;height:62px;border-radius:14px;display:grid;place-items:center}
+.ios-ic.ad{background:#fff}.ios-ic.ms{background:linear-gradient(#6df16c,#2cc33c)}.ios-ic.ml{background:linear-gradient(#5aa9ff,#1a72f0)}
+.ios-acts{margin:16px 16px 0;border-radius:12px;background:#fff;overflow:hidden}
+.ios-acts button{width:100%;height:52px;border:0;background:none;display:flex;align-items:center;justify-content:space-between;padding:0 16px;font:17px -apple-system,system-ui,sans-serif;color:#000;cursor:pointer}
+.qr-sheet{position:absolute;left:0;right:0;bottom:0;z-index:11;background:var(--bg);border-radius:32px 32px 0 0;padding:10px 20px 40px;text-align:center}
+.qr-grab{display:block;width:40px;height:5px;border-radius:3px;background:#d4ccc0;margin:0 auto 18px}
+.qr-sheet h3{font:500 22px/28px Outfit}
+.qr-sheet>p{font:15px/22px Geist;color:var(--gr);margin:6px 8px 20px}
+.qr-box{width:244px;height:244px;margin:0 auto;border-radius:24px;background:#fff;display:grid;place-items:center;box-shadow:0 1px 2px rgba(43,33,28,.06)}
+.qr-sheet .qr-l{margin:14px 0 20px;font:500 14px Geist;color:var(--br)}
+.qr-done{display:block;width:100%;height:52px;border:0;border-radius:26px;background:var(--br);color:#fff;font:600 16px Geist;cursor:pointer}
+
+/* hub scroll, spotted widget */
+.h-scroll{position:absolute;inset:54px 0 0;overflow-y:auto;scrollbar-width:none}
+.h-scroll::-webkit-scrollbar{display:none}
+.h-in{position:relative;margin-top:-54px;display:flow-root}
+button.h-tile{border:0;padding:0;cursor:pointer;text-align:left;font:inherit;color:inherit;background:var(--em)}
+button.h-tile:focus-visible,.sp-acts button:focus-visible,.sw-b:focus-visible,.sw-send:focus-visible,.sw-add:focus-visible,.sw-chip button:focus-visible,.fy-save:focus-visible{outline:2px solid var(--br);outline-offset:3px}
+.h-flow{position:relative;margin-top:432px;padding:0 20px 130px}
+.h-flow .h-lbl{position:static;margin:24px 0 8px}
+.h-flow .h-stack{position:static;width:auto}
+.h-spot{background:#fff;border-radius:24px;padding:12px 14px 14px;box-shadow:0 1px 2px rgba(43,33,28,.06);overflow:hidden}
+.sp-eye{font:500 12px Geist;color:var(--gr);margin-bottom:8px}
+.sp-top{display:flex;align-items:center;gap:12px}
+.sp-ph{position:relative;width:64px;height:52px;flex:none}
+.sp-ph img{position:absolute;top:0;width:38px;height:52px;border-radius:12px;object-fit:cover;border:2px solid #fff}
+.sp-ph img:nth-child(1){left:0;transform:rotate(-7deg)}.sp-ph img:nth-child(2){left:13px}.sp-ph img:nth-child(3){left:26px;transform:rotate(7deg)}
+.h-spot .h-avs img{border-color:#fff}
+.sp-acts{display:flex;gap:8px;margin-top:12px}
+.sp-acts button{flex:1;height:44px;border-radius:22px;font:600 15px Geist;cursor:pointer}
+.sp-no{background:none;border:1.5px solid var(--cv);color:var(--br)}
+.sp-yes{background:var(--br);border:0;color:#fff}
+/* swipe */
+.sw-n{position:absolute;top:54px;left:60px;right:60px;height:44px;text-align:center;font:500 15px/44px Geist;font-variant-numeric:tabular-nums}
+.sw-bar{position:absolute;top:104px;left:20px;width:350px;height:4px;border-radius:2px;background:var(--em);overflow:hidden}
+.sw-bar i{display:block;height:100%;background:var(--br);border-radius:2px}
+.sw-deck{position:absolute;top:122px;left:20px;width:350px;height:380px}
+.sw-c{position:absolute;inset:0;border-radius:32px;overflow:hidden;background:var(--em);touch-action:none;cursor:grab;box-shadow:0 12px 30px -16px rgba(43,33,28,.5);transform:translateY(calc(var(--z)*20px)) scale(calc(1 - var(--z)*.05))}
+.sw-c:active{cursor:grabbing}
+.sw-c>img{width:100%;height:100%;object-fit:cover}
+.sw-cap{position:absolute;left:16px;top:16px;height:28px;padding:0 12px;border-radius:14px;background:var(--bg);font:500 13px/28px Geist}
+.sw-st{position:absolute;height:36px;padding:0 14px;border-radius:18px;display:flex;align-items:center;gap:6px;font:600 15px Geist;opacity:0;pointer-events:none;white-space:nowrap}
+.sw-st svg{width:16px;height:16px}
+.sw-st.f{left:16px;top:56px;background:var(--br);color:#fff}
+.sw-st.b{right:16px;top:56px;background:#fff;color:var(--br)}
+.sw-st.s{left:50%;bottom:18px;transform:translateX(-50%);background:var(--br);color:#fff}
+.sw-hint{position:absolute;top:530px;left:20px;right:20px;text-align:center;font:12px/16px Geist;color:var(--gr)}
+.sw-lbl{position:absolute;top:560px;left:20px;font:500 13px Geist;color:var(--gr)}
+.sw-ch{position:absolute;top:582px;left:20px;width:350px;display:flex;flex-wrap:wrap;gap:8px}
+.sw-chip{height:40px;border-radius:20px;background:#fff;display:flex;align-items:center;gap:6px;padding:0 0 0 5px;font:500 14px Geist;box-shadow:0 1px 2px rgba(43,33,28,.06)}
+.sw-chip img{width:30px;height:30px;border-radius:50%;object-fit:cover}
+.sw-chip button{width:36px;height:40px;border:0;background:none;border-radius:20px;display:grid;place-items:center;color:var(--gr);cursor:pointer}
+.sw-add{height:40px;border-radius:20px;border:1.5px dashed #c9bfb3;background:none;padding:0 16px;font:500 14px Geist;color:var(--br);cursor:pointer}
+.sw-menu{position:absolute;left:20px;bottom:292px;width:230px;background:#fff;border-radius:20px;padding:6px;box-shadow:0 14px 34px -10px rgba(43,33,28,.4);z-index:6}
+.sw-menu[hidden]{display:none}
+.sw-menu button{display:flex;align-items:center;gap:10px;width:100%;height:48px;border:0;background:none;border-radius:14px;padding:0 10px;font:500 15px Geist;color:var(--br);cursor:pointer}
+.sw-menu button:hover,.sw-menu button:focus-visible{background:var(--em);outline:none}
+.sw-menu img{width:30px;height:30px;border-radius:50%;object-fit:cover}
+.sw-acts{position:absolute;top:750px;left:20px;right:20px;display:flex;gap:10px}
+.sw-b{width:52px;height:52px;flex:none;border-radius:26px;border:0;background:var(--em);color:var(--br);display:grid;place-items:center;cursor:pointer}
+.sw-send{flex:1;height:52px;border-radius:26px;border:0;background:var(--br);color:#fff;font:600 16px Geist;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px}
+.sw-send:disabled{background:var(--em);color:var(--gr);cursor:default}
+/* photos of you */
+.fy-scroll{position:absolute;inset:98px 0 0;overflow-y:auto;padding:6px 20px 140px;scrollbar-width:none}
+.fy-scroll::-webkit-scrollbar{display:none}
+.fy-t{font:500 28px/34px Outfit;letter-spacing:-.01em}
+.fy-s{font:15px/22px Geist;color:var(--gr);margin-top:4px}
+.fy-who{display:flex;gap:16px;margin:20px 0}
+.fy-f{display:flex;flex-direction:column;align-items:center;gap:6px}
+.fy-f img{width:56px;height:56px;border-radius:50%;object-fit:cover;box-shadow:0 0 0 2px var(--bg),0 0 0 4px var(--br)}
+.fy-f small{font:500 12px Geist;color:var(--br)}
+.fy-grid{columns:3;column-gap:8px}
+.fy-p{position:relative;display:block;break-inside:avoid;margin-bottom:8px;border-radius:20px;overflow:hidden;background:var(--em)}
+.fy-p>img{width:100%;height:100%;object-fit:cover}
+.fy-p i{position:absolute;left:8px;bottom:8px;width:26px;height:26px;border-radius:50%;overflow:hidden;box-shadow:0 0 0 2px #fff}
+.fy-p i img{width:100%;height:100%;object-fit:cover}
+.fy-save{position:absolute;top:752px;left:50%;transform:translateX(-50%);height:52px;padding:0 28px;border:0;border-radius:26px;background:var(--br);color:#fff;font:600 16px Geist;z-index:5;cursor:pointer;display:flex;align-items:center;gap:8px;box-shadow:0 10px 24px -10px rgba(43,33,28,.6)}
+
+/* hub resume card, shared trips last */
+.h-flow{margin-top:136px}
+.h-flow .h-car{position:static;width:auto;margin:0 -20px;padding-left:20px}
+.h-resume{display:block;width:100%;border:0;text-align:left;font:inherit;color:inherit;cursor:pointer;background:var(--br);color:#fff;border-radius:24px;padding:12px 14px 16px;margin-bottom:12px;box-shadow:0 12px 28px -16px rgba(43,33,28,.7)}
+.h-resume:focus-visible{outline:2px solid var(--br);outline-offset:3px}
+.rs-eye{display:block;font:500 12px Geist;color:#c9bfb3;margin-bottom:8px}
+.rs-top{display:flex;align-items:center;gap:12px}
+.h-resume .h-tt small{color:#c9bfb3}
+.h-resume .sp-ph img{border-color:var(--br)}
+.rs-go{flex:none;height:36px;padding:0 16px;border-radius:18px;background:var(--bg);color:var(--br);font:600 14px/36px Geist}
+.rs-bar{display:block;height:4px;border-radius:2px;background:rgba(255,255,255,.18);margin-top:14px;overflow:hidden}
+.rs-bar i{display:block;height:100%;background:#fff;border-radius:2px}
+/* review */
+.rv-pause,.rv-all{position:absolute;top:54px;height:44px;border:0;background:none;color:var(--br);font:500 15px Geist;cursor:pointer;display:flex;align-items:center;gap:6px;padding:0 12px;border-radius:22px}
+.rv-pause{left:8px}.rv-all{right:8px}
+.rv-pause:focus-visible,.rv-all:focus-visible{outline:2px solid var(--br);outline-offset:2px}
+#review .sw-n{left:110px;right:110px}
+.rv-deck{height:450px}
+.rv-hint{top:604px}
+.rv-by{position:absolute;left:16px;bottom:16px;height:32px;padding:0 12px 0 4px;border-radius:16px;background:var(--bg);display:flex;align-items:center;gap:6px;font:500 13px Geist}
+.rv-by img{width:24px;height:24px;border-radius:50%;object-fit:cover}
+.rv-fav{position:absolute;top:640px;left:20px;right:20px;text-align:center;font:500 14px Geist;color:var(--br)}
+.fy-h{position:absolute;right:8px;top:8px;width:26px;height:26px;border-radius:50%;background:var(--br);color:#fff;display:grid;place-items:center}
+.fy-h svg{width:13px;height:13px}
+
+/* compose: user chooses who gets the link, then taps send */
+.im-sheet{position:absolute;left:0;right:0;top:54px;bottom:0;z-index:11;background:#fff;border-radius:14px 14px 0 0;display:flex;flex-direction:column;font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text",system-ui,sans-serif;color:#000}
+.im-sheet[hidden]{display:none}
+.im-hd{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;height:56px;padding:0 8px}
+.im-hd b{font-weight:600;font-size:17px}
+.im-x{justify-self:start;height:44px;padding:0 8px;border:0;background:none;color:#007aff;font-size:17px;cursor:pointer}
+.im-to{display:flex;flex-wrap:wrap;align-items:center;gap:6px;min-height:48px;padding:6px 16px;border-top:.5px solid #c6c6c8;border-bottom:.5px solid #c6c6c8}
+.im-lb{color:#8e8e93;font-size:16px;margin-right:2px}
+.im-chips{display:contents}
+.im-chip{height:36px;border:0;border-radius:18px;background:#e5f0ff;color:#007aff;font-size:15px;padding:0 10px 0 12px;display:flex;align-items:center;gap:6px;cursor:pointer}
+.im-chip svg{width:10px;height:10px}
+.im-hint{padding:12px 16px 4px;font-size:13px;color:#8e8e93}
+.im-hint[hidden]{display:none}
+.im-sug{display:flex;flex-direction:column}
+.im-sug button{display:flex;align-items:center;gap:12px;height:60px;border:0;background:none;padding:0 16px;font-size:16px;color:#000;text-align:left;cursor:pointer}
+.im-sug button+button{border-top:.5px solid #e5e5ea}
+.im-sug img,.im-sug .ios-g{width:40px;height:40px;border-radius:50%;object-fit:cover;font-size:16px}
+.im-sug small{display:block;font-size:13px;color:#8e8e93}
+.im-body{flex:1;display:flex;flex-direction:column;justify-content:flex-end;padding:0 16px 12px}
+.im-out{align-self:flex-end;width:230px;border-radius:18px;overflow:hidden;background:#e9e9eb}
+.im-out img{display:block;width:100%;height:120px;object-fit:cover}
+.im-out span{display:block;padding:8px 12px;font-size:14px}
+.im-out small{display:block;color:#8e8e93;font-size:12px}
+.im-bar{display:flex;align-items:flex-end;gap:8px;padding:8px 12px 40px;border-top:.5px solid #e5e5ea}
+.im-card{flex:1;display:flex;align-items:center;gap:10px;border:1px solid #c6c6c8;border-radius:18px;padding:6px}
+.im-card img{width:44px;height:44px;border-radius:10px;object-fit:cover}
+.im-card b{display:block;font-size:14px;font-weight:600}.im-card small{font-size:12px;color:#8e8e93}
+.im-send{flex:none;width:44px;height:44px;border-radius:50%;border:0;background:#007aff;display:grid;place-items:center;cursor:pointer}
+.im-send:disabled{background:#c7c7cc;cursor:default}
+.im-sheet button:focus-visible{outline:2px solid #1f8cff;outline-offset:2px}
+
+/* trip recap: story-style */
+.h-rcb{position:absolute;top:12px;left:12px;height:28px;padding:0 10px 0 8px;border-radius:14px;background:rgba(43,33,28,.55);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);color:#fff;display:flex;align-items:center;gap:5px;font:500 12px Geist}
+#recap{background:#000}
+:has(> #recap:not([hidden]):not(.rc-light)) > .sb{color:#fff}
+.rc-st{position:absolute;inset:0}
+.rc-s{position:absolute;inset:0;overflow:hidden}
+.rc-s[hidden]{display:none}
+.rc-s>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.rc-img::after{content:'';position:absolute;inset:0;background:linear-gradient(rgba(0,0,0,.4),transparent 28%,transparent 48%,rgba(0,0,0,.72))}
+.rc-tx{position:absolute;left:24px;right:24px;bottom:80px;z-index:1;color:#fff}
+.rc-eye{font:500 13px Geist;opacity:.85;margin-bottom:6px}
+.rc-tx h2{font:500 46px/50px Outfit}
+.rc-tx h3{font:500 28px/34px Outfit;margin:12px 0 4px}
+.rc-tx p{font:15px/22px Geist}
+.rc-mid{bottom:auto;top:50%;transform:translateY(-50%);text-align:center}
+.rc-big{display:block;font:500 92px/1 Outfit;font-variant-numeric:tabular-nums}
+.rc-chips{display:flex;justify-content:center;flex-wrap:wrap;gap:8px;margin-top:18px}
+.rc-chips span{height:32px;padding:0 14px;border-radius:16px;background:rgba(255,255,255,.22);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);display:flex;align-items:center;font:500 13px Geist}
+.rc-cream{background:var(--bg)}
+.rc-cream .rc-tx{color:var(--br);top:150px;bottom:auto}
+.rc-cream .rc-eye{color:var(--gr);opacity:1;font-size:15px;margin-bottom:24px}
+.rc-pr{display:grid;grid-template-columns:60px 1fr;column-gap:14px;align-items:center;margin-bottom:24px}
+.rc-pr img{width:60px;height:60px;border-radius:50%;object-fit:cover;grid-row:span 2}
+.rc-pr b{font:500 20px/24px Outfit}.rc-pr small{font:13px Geist;color:var(--gr);margin-left:6px}
+.rc-pr i{display:block;height:8px;border-radius:4px;background:var(--br);width:calc(var(--w)*100%);margin-top:6px}
+.rc-pill{display:inline-flex;height:30px;padding:0 12px;border-radius:15px;background:var(--bg);color:var(--br);align-items:center;font:500 13px Geist}
+.rc-tx p svg{width:14px;height:14px;vertical-align:-2px;margin-right:4px}
+.rc-end{background:var(--br);color:#fff;padding:124px 24px 0;text-align:center}
+.rc-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;width:292px;margin:0 auto 24px}
+.rc-grid img{width:100%;height:150px;object-fit:cover;border-radius:22px}
+.rc-end h3{font:500 28px/34px Outfit}.rc-end p{font:15px/22px Geist;color:#c9bfb3;margin-top:6px}
+.rc-acts{position:absolute;left:20px;right:20px;bottom:44px;display:flex;flex-direction:column;gap:10px}
+.rc-acts button{height:52px;border:0;border-radius:26px;font:600 16px Geist;cursor:pointer}
+.rc-go{background:var(--bg);color:var(--br)}.rc-again{background:rgba(255,255,255,.14);color:#fff}
+.rc-bars{position:absolute;top:56px;left:16px;right:16px;display:flex;gap:4px;z-index:4}
+.rc-bars span{flex:1;height:3px;border-radius:2px;background:rgba(255,255,255,.35);overflow:hidden}
+.rc-bars i{display:block;height:100%;width:0;background:#fff}
+#recap.rc-light .rc-bars span{background:rgba(43,33,28,.18)}#recap.rc-light .rc-bars i{background:var(--br)}
+.rc-top{position:absolute;top:64px;left:8px;right:8px;display:flex;align-items:center;z-index:4;color:#fff}
+#recap.rc-light .rc-top{color:var(--br)}
+.rc-ttl{flex:1;padding-left:12px;font:500 15px Geist}
+.rc-top button{width:44px;height:44px;border:0;background:none;color:inherit;display:grid;place-items:center;cursor:pointer;border-radius:22px}
+.rc-prev,.rc-next{position:absolute;top:116px;bottom:0;z-index:3;border:0;background:none;cursor:pointer}
+.rc-prev{left:0;width:30%}.rc-next{right:0;width:70%}
+.rc-prev[hidden],.rc-next[hidden]{display:none}
+#recap button:focus-visible,.h-tile:focus-visible{outline:2px solid #fff;outline-offset:-4px}
+
+.fy-f{border:0;background:none;padding:0;cursor:pointer;font:inherit;transition:opacity .2s}
+.fy-f img{transition:box-shadow .2s}
+.fy-who.fy-on .fy-f[aria-pressed="false"]{opacity:.4}
+.fy-who.fy-on .fy-f[aria-pressed="false"] img{box-shadow:0 0 0 2px var(--bg),0 0 0 4px var(--cv)}
+.fy-f:focus-visible{outline:2px solid var(--br);outline-offset:4px;border-radius:12px}
+.fy-fl{display:flex;align-items:center;justify-content:space-between;margin:-8px 0 12px;font:500 14px Geist;color:var(--br)}
+.fy-fl[hidden],.fy-p[hidden]{display:none}
+.fy-clr{height:44px;border:0;background:none;color:var(--gr);font:500 14px Geist;text-decoration:underline;cursor:pointer;padding:0 0 0 12px}
+
+button.sd-r{width:100%;border:0;text-align:left;font:inherit;color:inherit;cursor:pointer}
+button.sd-r:focus-visible{outline:2px solid var(--br);outline-offset:3px}
+button.sd-r:active{transform:scale(.98)}
+</style>
+</head>
+<body>
+<div class="wrap"><div class="phone">
+  <div class="sb"><span>9:41</span><svg width="70" height="12" viewBox="0 0 70 12" fill="currentColor" aria-hidden="true"><rect x="0" y="8" width="3" height="4" rx="1"/><rect x="5" y="6" width="3" height="6" rx="1"/><rect x="10" y="3" width="3" height="9" rx="1"/><rect x="15" y="0" width="3" height="12" rx="1"/><path d="M31 3.2a9 9 0 0 1 11 0l-1.4 1.5a7 7 0 0 0-8.2 0zM33.4 5.9a5 5 0 0 1 6.2 0L38 7.5a2.8 2.8 0 0 0-3 0zM36.5 11l-1.6-1.7a2.3 2.3 0 0 1 3.2 0z"/><rect x="45.5" y=".5" width="21" height="11" rx="3" fill="none" stroke="currentColor" opacity=".4"/><rect x="47.5" y="2.5" width="17" height="7" rx="1.5"/><rect x="67.5" y="4" width="1.8" height="4" rx=".9" opacity=".4"/></svg></div>
+  <div class="scr" id="hiw">
+  <div class="hd"><span>How it works</span><button class="skip" type="button">Skip</button></div>
+  <div class="pager" aria-roledescription="carousel" aria-label="How it works">
+    <section class="pg" aria-label="1 of 3"><div class="stage s1" aria-hidden="true"></div><div class="copy"><h2>We spot your trips</h2><p>Picmates looks through your camera roll, right on your phone, and groups photos from the same place and days.</p></div></section>
+    <section class="pg" aria-label="2 of 3"><div class="stage" aria-hidden="true"></div><div class="copy"><h2>You say who was there</h2><p>Faces are matched on your phone. Tap one, type a name once, and every photo of them is sorted.</p></div></section>
+    <section class="pg" aria-label="3 of 3"><div class="stage" aria-hidden="true"></div><div class="copy"><h2>Everyone gets theirs</h2><p>Each friend gets an album of just the photos they're in. No dumping 1,204 photos in the group chat.</p></div></section>
+  </div>
+  <div class="dots" aria-hidden="true"><i></i><i></i><i></i></div>
+  <button class="cta" type="button">Next</button>
+  </div>
+  <div class="scr" id="access" hidden>
+    <button class="back" data-to="hiw" type="button" aria-label="Back"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12.5 4.5L7 10l5.5 5.5"/></svg></button>
+    <h1 class="ft">Find your trips</h1>
+    <p class="fs as">Picmates needs your photos to spot trips and faces. It all happens on this phone.</p>
+    <div class="vis" aria-hidden="true"><span class="at" style="left:0px;top:0px;height:150px"><img src="img/zocalo.jpg" alt=""></span><span class="at" style="left:0px;top:160px;height:130px"><img src="img/cake.jpg" alt=""></span><span class="at" style="left:120px;top:24px;height:130px"><img src="img/xochimilco.jpg" alt=""></span><span class="at" style="left:120px;top:164px;height:140px"><img src="img/lucha.jpg" alt=""></span><span class="at" style="left:240px;top:0px;height:110px"><img src="img/taqueria.jpg" alt=""></span><span class="at" style="left:240px;top:120px;height:170px"><img src="img/casaazul.jpg" alt=""></span></div>
+    <ul class="prom">
+      <li><i class="pk"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7"/></svg></i><span>Photos are checked on your phone, never in the cloud</span></li>
+      <li><i class="pk"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7"/></svg></i><span>Friends only see the photos they're in</span></li>
+      <li><i class="pk"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7"/></svg></i><span>Delete a trip and it's gone for everyone</span></li>
+    </ul>
+    <button class="cta" id="allow" type="button">Allow photo access</button>
+    <div class="ascrim" hidden><div class="alert" tabindex="-1" role="alertdialog" aria-modal="true" aria-labelledby="at" aria-describedby="am"><div class="ab"><b id="at">“Picmates” Would Like to Access Your Photos</b><p id="am">We look for trips and faces on your phone. Nothing is uploaded until you send it.</p></div><button type="button" data-a="limit">Limit Access…</button><button type="button" data-a="full"><b>Allow Full Access</b></button><button type="button" data-a="no">Don’t Allow</button></div></div>
+  </div>
+  <div class="scr" id="find" hidden>
+    <button class="back" data-to="access" type="button" aria-label="Back"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12.5 4.5L7 10l5.5 5.5"/></svg></button>
+    <h1 class="ft">Finding your trips</h1>
+    <p class="fs"></p>
+    <div class="wall" aria-hidden="true"></div>
+    <div class="fl">Found so far</div>
+    <div class="list"></div>
+    <button class="alt" type="button">Type in dates instead</button>
+    <button class="cta" id="use" type="button" disabled>Pick a trip</button>
+    <div class="scrim"></div>
+    <div class="sheet" tabindex="-1" role="dialog" aria-modal="true" aria-label="Pick the dates" hidden>
+      <div class="grab"></div>
+      <h3>Pick the dates</h3>
+      <p>We'll only look at photos from these days.</p>
+      <div class="mo">March 2026</div>
+      <div class="wk" aria-hidden="true"><span>S</span><span>M</span><span>T</span><span>W</span><span>T</span><span>F</span><span>S</span></div>
+      <div class="cal"></div>
+      <div class="rng"></div>
+      <button class="sbtn" type="button">Find photos from these days</button>
+    </div>
+  </div>
+  <div class="scr" id="sort" hidden>
+    <button class="back" data-to="find" type="button" aria-label="Back"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12.5 4.5L7 10l5.5 5.5"/></svg></button>
+    <h1 class="ft">Going through Mexico City</h1>
+    <p class="fs" aria-live="polite"><span>0</span> of 1,204 photos</p>
+    <div class="pw" aria-hidden="true"></div>
+    <p class="pl">People in this trip</p>
+    <div class="ppl"></div>
+    <button class="cta" id="name" type="button" disabled>Going through photos…</button>
+  </div>
+  <div class="scr" id="names" hidden>
+    <button class="back" data-to="sort" type="button" aria-label="Back"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12.5 4.5L7 10l5.5 5.5"/></svg></button>
+    <h1 class="ft">Who was there?</h1>
+    <p class="fs nm-s">Tap a face and type their name. Every photo of them gets sorted.</p>
+    <div class="nm-row"></div>
+    <form class="nm-in"><img alt=""><input type="text" autocomplete="off" spellcheck="false" placeholder="Who's this?" aria-label="Name for the selected face"><button class="nm-ok" type="submit" aria-label="Save name" disabled><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7"/></svg></button></form>
+    <p class="nm-h" aria-live="polite"></p>
+    <button class="nm-x" type="button">Not someone I know</button>
+    <button class="cta" id="named" type="button" disabled>Name 4 more</button>
+  </div>
+  <div class="scr" id="send" hidden>
+    <button class="back" data-to="names" type="button" aria-label="Back"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12.5 4.5L7 10l5.5 5.5"/></svg></button>
+    <h1 class="ft">Send their albums</h1>
+    <p class="fs sd-s">Each friend gets only the photos they're in.</p>
+    <div class="sd-l"></div>
+    <button class="cta" id="sendb" type="button">Send albums</button>
+    <button class="sd-qr" type="button">Everyone here? Show a QR code</button>
+    <div class="ios-scrim" hidden></div>
+    <div class="ios-sheet" hidden role="dialog" aria-modal="true" aria-label="Share">
+      <div class="ios-hd"><img src="img/zocalo.jpg" alt=""><span class="ios-t"><b>Mexico City · <span class="ios-n">4</span> albums</b><small>picmate.app</small></span><button class="ios-x" type="button" aria-label="Close"><svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M2.5 2.5l7 7M9.5 2.5l-7 7"/></svg></button></div>
+      <div class="ios-ppl"></div>
+      <div class="ios-apps"><button type="button" data-s="AirDrop"><span class="ios-ic ad"><svg width="34" height="34" viewBox="0 0 34 34" fill="none" stroke="#1f8cff" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M8.5 25a12 12 0 1 1 17 0"/><path d="M12.4 21.4a6.5 6.5 0 1 1 9.2 0"/><path d="M17 19l-4.5 8h9z" fill="#1f8cff" stroke="none"/></svg></span>AirDrop</button><button type="button" data-s="Messages"><span class="ios-ic ms"><svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><path d="M17 6C9.8 6 4 10.7 4 16.5c0 3.4 2 6.4 5.1 8.3-.3 1.8-1.3 3.4-2.6 4.6 2.7-.1 5.1-1.2 6.8-2.7 1.2.3 2.4.4 3.7.4 7.2 0 13-4.7 13-10.6S24.2 6 17 6z" fill="#fff"/></svg></span>Messages</button><button type="button" data-s="Mail"><span class="ios-ic ml"><svg width="34" height="34" viewBox="0 0 34 34" fill="none" aria-hidden="true"><rect x="5" y="9" width="24" height="17" rx="2.5" fill="#fff"/><path d="M6 10.5l11 8 11-8" stroke="#3d8bfd" stroke-width="1.8" stroke-linejoin="round"/></svg></span>Mail</button></div>
+      <div class="ios-acts"><button type="button" data-s="copy">Copy Link<svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><rect x="6.5" y="6.5" width="10" height="10" rx="2.5"/><path d="M13.5 6.5V5A1.5 1.5 0 0 0 12 3.5H5A1.5 1.5 0 0 0 3.5 5v7A1.5 1.5 0 0 0 5 13.5h1.5"/></svg></button></div>
+    </div>
+    <div class="im-sheet" hidden role="dialog" aria-modal="true" aria-label="New message">
+      <div class="im-hd"><button class="im-x" type="button">Cancel</button><b class="im-ttl">New Message</b><span></span></div>
+      <div class="im-to"><span class="im-lb">To:</span><span class="im-chips"></span></div>
+      <p class="im-hint">Pick the group chat, people, or both</p>
+      <div class="im-sug"></div>
+      <div class="im-body"></div>
+      <div class="im-bar"><div class="im-card"><img src="img/zocalo.jpg" alt=""><span><b>Your Mexico City photos</b><small>picmate.app · only the ones you're in</small></span></div><button class="im-send" type="button" aria-label="Send" disabled><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 13V3M3.5 7.5L8 3l4.5 4.5"/></svg></button></div>
+    </div>
+    <div class="qr-sheet" hidden role="dialog" aria-modal="true" aria-label="QR code for the trip">
+      <span class="qr-grab"></span>
+      <h3>Scan to get your photos</h3>
+      <p>Friends point their camera here. Each person only gets the photos they're in.</p>
+      <div class="qr-box"><svg viewBox="-2 -2 29 29" width="220" height="220" fill="var(--br)" shape-rendering="crispEdges" aria-hidden="true"><rect x="-2" y="-2" width="29" height="29" fill="#fff"/><rect x="0" y="0" width="7" height="1"/><rect x="8" y="0" width="5" height="1"/><rect x="14" y="0" width="2" height="1"/><rect x="18" y="0" width="7" height="1"/><rect x="0" y="1" width="1" height="1"/><rect x="6" y="1" width="1" height="1"/><rect x="8" y="1" width="3" height="1"/><rect x="12" y="1" width="2" height="1"/><rect x="15" y="1" width="2" height="1"/><rect x="18" y="1" width="1" height="1"/><rect x="24" y="1" width="1" height="1"/><rect x="0" y="2" width="1" height="1"/><rect x="2" y="2" width="3" height="1"/><rect x="6" y="2" width="1" height="1"/><rect x="11" y="2" width="1" height="1"/><rect x="15" y="2" width="1" height="1"/><rect x="18" y="2" width="1" height="1"/><rect x="20" y="2" width="3" height="1"/><rect x="24" y="2" width="1" height="1"/><rect x="0" y="3" width="1" height="1"/><rect x="2" y="3" width="3" height="1"/><rect x="6" y="3" width="1" height="1"/><rect x="9" y="3" width="3" height="1"/><rect x="13" y="3" width="2" height="1"/><rect x="18" y="3" width="1" height="1"/><rect x="20" y="3" width="3" height="1"/><rect x="24" y="3" width="1" height="1"/><rect x="0" y="4" width="1" height="1"/><rect x="2" y="4" width="3" height="1"/><rect x="6" y="4" width="1" height="1"/><rect x="8" y="4" width="1" height="1"/><rect x="15" y="4" width="1" height="1"/><rect x="18" y="4" width="1" height="1"/><rect x="20" y="4" width="3" height="1"/><rect x="24" y="4" width="1" height="1"/><rect x="0" y="5" width="1" height="1"/><rect x="6" y="5" width="1" height="1"/><rect x="8" y="5" width="2" height="1"/><rect x="12" y="5" width="5" height="1"/><rect x="18" y="5" width="1" height="1"/><rect x="24" y="5" width="1" height="1"/><rect x="0" y="6" width="7" height="1"/><rect x="12" y="6" width="3" height="1"/><rect x="18" y="6" width="7" height="1"/><rect x="10" y="7" width="1" height="1"/><rect x="14" y="7" width="3" height="1"/><rect x="0" y="8" width="1" height="1"/><rect x="5" y="8" width="2" height="1"/><rect x="8" y="8" width="1" height="1"/><rect x="11" y="8" width="2" height="1"/><rect x="15" y="8" width="3" height="1"/><rect x="20" y="8" width="1" height="1"/><rect x="24" y="8" width="1" height="1"/><rect x="1" y="9" width="2" height="1"/><rect x="7" y="9" width="1" height="1"/><rect x="10" y="9" width="4" height="1"/><rect x="15" y="9" width="3" height="1"/><rect x="19" y="9" width="2" height="1"/><rect x="23" y="9" width="1" height="1"/><rect x="3" y="10" width="4" height="1"/><rect x="8" y="10" width="2" height="1"/><rect x="12" y="10" width="1" height="1"/><rect x="16" y="10" width="1" height="1"/><rect x="18" y="10" width="2" height="1"/><rect x="0" y="11" width="1" height="1"/><rect x="5" y="11" width="1" height="1"/><rect x="7" y="11" width="1" height="1"/><rect x="12" y="11" width="1" height="1"/><rect x="16" y="11" width="6" height="1"/><rect x="0" y="12" width="1" height="1"/><rect x="3" y="12" width="1" height="1"/><rect x="6" y="12" width="1" height="1"/><rect x="8" y="12" width="2" height="1"/><rect x="12" y="12" width="2" height="1"/><rect x="15" y="12" width="3" height="1"/><rect x="19" y="12" width="1" height="1"/><rect x="21" y="12" width="3" height="1"/><rect x="1" y="13" width="1" height="1"/><rect x="5" y="13" width="3" height="1"/><rect x="9" y="13" width="3" height="1"/><rect x="14" y="13" width="2" height="1"/><rect x="19" y="13" width="2" height="1"/><rect x="22" y="13" width="2" height="1"/><rect x="2" y="14" width="1" height="1"/><rect x="4" y="14" width="1" height="1"/><rect x="6" y="14" width="2" height="1"/><rect x="10" y="14" width="2" height="1"/><rect x="13" y="14" width="7" height="1"/><rect x="21" y="14" width="1" height="1"/><rect x="23" y="14" width="2" height="1"/><rect x="0" y="15" width="3" height="1"/><rect x="5" y="15" width="2" height="1"/><rect x="8" y="15" width="1" height="1"/><rect x="10" y="15" width="2" height="1"/><rect x="13" y="15" width="1" height="1"/><rect x="17" y="15" width="1" height="1"/><rect x="21" y="15" width="4" height="1"/><rect x="0" y="16" width="1" height="1"/><rect x="2" y="16" width="3" height="1"/><rect x="8" y="16" width="7" height="1"/><rect x="18" y="16" width="1" height="1"/><rect x="20" y="16" width="5" height="1"/><rect x="8" y="17" width="3" height="1"/><rect x="17" y="17" width="2" height="1"/><rect x="20" y="17" width="1" height="1"/><rect x="23" y="17" width="1" height="1"/><rect x="0" y="18" width="7" height="1"/><rect x="14" y="18" width="5" height="1"/><rect x="24" y="18" width="1" height="1"/><rect x="0" y="19" width="1" height="1"/><rect x="6" y="19" width="1" height="1"/><rect x="8" y="19" width="3" height="1"/><rect x="12" y="19" width="1" height="1"/><rect x="15" y="19" width="3" height="1"/><rect x="22" y="19" width="3" height="1"/><rect x="0" y="20" width="1" height="1"/><rect x="2" y="20" width="3" height="1"/><rect x="6" y="20" width="1" height="1"/><rect x="9" y="20" width="1" height="1"/><rect x="11" y="20" width="3" height="1"/><rect x="15" y="20" width="1" height="1"/><rect x="18" y="20" width="2" height="1"/><rect x="22" y="20" width="3" height="1"/><rect x="0" y="21" width="1" height="1"/><rect x="2" y="21" width="3" height="1"/><rect x="6" y="21" width="1" height="1"/><rect x="11" y="21" width="1" height="1"/><rect x="13" y="21" width="9" height="1"/><rect x="23" y="21" width="1" height="1"/><rect x="0" y="22" width="1" height="1"/><rect x="2" y="22" width="3" height="1"/><rect x="6" y="22" width="1" height="1"/><rect x="10" y="22" width="5" height="1"/><rect x="16" y="22" width="1" height="1"/><rect x="18" y="22" width="2" height="1"/><rect x="21" y="22" width="2" height="1"/><rect x="0" y="23" width="1" height="1"/><rect x="6" y="23" width="1" height="1"/><rect x="8" y="23" width="1" height="1"/><rect x="11" y="23" width="2" height="1"/><rect x="14" y="23" width="4" height="1"/><rect x="20" y="23" width="1" height="1"/><rect x="22" y="23" width="1" height="1"/><rect x="24" y="23" width="1" height="1"/><rect x="0" y="24" width="7" height="1"/><rect x="8" y="24" width="8" height="1"/><rect x="19" y="24" width="2" height="1"/><rect x="22" y="24" width="3" height="1"/></svg></div>
+      <p class="qr-l">picmate.app/t/mexico-city</p>
+      <button class="qr-done" type="button">Done</button>
+    </div>
+  </div>
+<section class="scr" id="hub" hidden>
+  <div class="h-scroll"><div class="h-in">
+  <p class="h-hi">Good evening, Diego</p><h1 class="h-big" style="top:82px">What’s new</h1><button type="button" class="h-me" data-a="me" aria-label="Your profile"><img src="img/diego.jpg" alt=""></button>
+  <div class="h-flow">
+    <button type="button" class="h-resume" data-a="review">
+      <span class="rs-eye">Pick up where you left off · Mexico City</span>
+      <span class="rs-top"><span class="sp-ph"><img src="img/teotihuacan.jpg" alt=""><img src="img/churros.jpg" alt=""><img src="img/calle.jpg" alt=""></span><span class="h-tt"><b>Photos of you</b><small class="rs-sub">36 of 48 seen</small></span><span class="rs-go">Resume</span></span>
+      <span class="rs-bar"><i style="width:75%"></i></span>
+    </button>
+    <div class="h-spot">
+      <p class="sp-eye">We spotted a trip</p>
+      <div class="sp-top"><span class="sp-ph"><img src="img/mercado.jpg" alt=""><img src="img/calle.jpg" alt=""><img src="img/breakfast.jpg" alt=""></span><span class="h-tt"><b>Oaxaca?</b><small>Apr 4–7 · 486 photos</small></span><span class="h-avs"><img src="img/marcus.jpg" alt=""><img src="img/tyler.jpg" alt=""><img src="img/josh.jpg" alt=""></span></div>
+      <div class="sp-acts"><button type="button" class="sp-no" data-a="spot-no">Not a trip</button><button type="button" class="sp-yes" data-a="spot-yes">Make it a trip</button></div>
+    </div>
+    <p class="h-lbl">Needs you</p>
+    <div class="h-stack">
+    <button type="button" class="h-row" data-a="vote"><img class="h-th" src="img/lucha.jpg" alt=""><span class="h-tt"><b>Pick the best lucha libre shot</b><small>Mexico City · closes in 6h</small></span><span class="h-chip h-d">Vote</span></button>
+    <button type="button" class="h-row" data-a="name"><img class="h-th" src="img/rooftop.jpg" alt=""><span class="h-tt"><b>Name 2 faces</b><small>Austin · 143 photos</small></span><span class="h-chip">Name</span></button>
+    </div>
+    <p class="h-lbl">Your shared trips</p>
+    <div class="h-car"><button type="button" class="h-tile" data-a="recap" data-t="mx" aria-label="Mexico City recap"><img src="img/zocalo.jpg" alt=""><span class="h-rcb"><svg width="10" height="10" viewBox="0 0 10 10" fill="currentColor" aria-hidden="true"><path d="M2 1.2v7.6L8.6 5z"/></svg>Recap</span><span class="h-tcap"><b>Mexico City</b><small>Mar 14–18 · 1,204 photos</small></span></button><button type="button" class="h-tile" data-a="recap" data-t="lp" aria-label="Lake Perry recap"><img src="img/xochimilco.jpg" alt=""><span class="h-rcb"><svg width="10" height="10" viewBox="0 0 10 10" fill="currentColor" aria-hidden="true"><path d="M2 1.2v7.6L8.6 5z"/></svg>Recap</span><span class="h-tcap"><b>Lake Perry</b><small>Feb 2 · 86 photos</small></span></button><button type="button" class="h-tile" data-a="recap" data-t="au" aria-label="Austin recap"><img src="img/rooftop.jpg" alt=""><span class="h-rcb"><svg width="10" height="10" viewBox="0 0 10 10" fill="currentColor" aria-hidden="true"><path d="M2 1.2v7.6L8.6 5z"/></svg>Recap</span><span class="h-tcap"><b>Austin</b><small>Dec 28–30 · 143 photos</small></span></button></div>
+  </div>
+  </div></div>
+  <div class="h-fade"></div>
+  <button class="h-fab" type="button" data-a="new"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9 3.5v11M3.5 9h11"/></svg>New trip</button>
+
+</section>
+<section class="scr" id="vote" hidden>
+  <button class="back" data-to="hub" type="button" aria-label="Back"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12.5 4.5L7 10l5.5 5.5"/></svg></button>
+  <div class="h-body"><h1>Pick the best one</h1><p class="h-sub">3 almost identical shots from lucha libre night. The one with the most votes stays in everyone's album.</p></div>
+  <div class="h-hero"><img class="h-s2" src="img/lucha.jpg" alt=""><span class="h-pcap">Shot 2 of 3</span></div>
+  <div class="h-shots"><button type="button" class="h-shot" data-s="s1" aria-pressed="false" aria-label="Shot 1"><img class="h-s1" src="img/lucha.jpg" alt=""></button><button type="button" class="h-shot h-on" data-s="s2" aria-pressed="true" aria-label="Shot 2"><img class="h-s2" src="img/lucha.jpg" alt=""><span class="h-avs"><img src="img/marcus.jpg" alt=""><img src="img/tyler.jpg" alt=""></span></button><button type="button" class="h-shot" data-s="s3" aria-pressed="false" aria-label="Shot 3"><img class="h-s3" src="img/lucha.jpg" alt=""></button></div>
+  <div class="h-who"><span class="h-vf h-ok"><img src="img/marcus.jpg" alt=""><i><svg viewBox="0 0 16 16" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 8.5l3 3 6-7"/></svg></i></span><span class="h-vf h-ok"><img src="img/tyler.jpg" alt=""><i><svg viewBox="0 0 16 16" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 8.5l3 3 6-7"/></svg></i></span><span class="h-vf"><img src="img/diego.jpg" alt=""></span><small>2 of 3 voted · ends 9 PM</small></div>
+  <p class="h-note">No pick by then? We keep the one where everyone's eyes are open.</p>
+  <button class="h-alt" type="button">Hide a photo I'm in</button>
+  <button class="cta" type="button">Vote for shot 2</button>
+<div class="h-scrim" hidden></div>
+  <div class="h-sheet" hidden role="dialog" aria-modal="true" aria-label="Hide this photo"><span class="h-grab"></span><img class="h-sth h-s3" src="img/lucha.jpg" alt="">
+    <h3>Hide this photo?</h3><p>It's taken out of every album, and no one is told it was you.</p>
+    <button class="h-sb1" type="button">Hide it</button><button class="h-sb2" type="button">Keep it</button></div>
+</section>
+<section class="scr" id="voted" hidden>
+  <button class="back" data-to="hub" type="button" aria-label="Back"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12.5 4.5L7 10l5.5 5.5"/></svg></button>
+  <div class="h-body"><h1>Everyone voted</h1><p class="h-sub">Shot 2 stays in all 3 albums. The other two are taken out.</p></div>
+  <div class="h-hero"><img class="h-s2" src="img/lucha.jpg" alt=""><span class="h-pcap h-dk"><svg viewBox="0 0 16 16" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 8.5l3 3 6-7"/></svg>Kept · 3 votes</span><span class="h-hav"><span class="h-avs"><img src="img/marcus.jpg" alt=""><img src="img/tyler.jpg" alt=""><img src="img/diego.jpg" alt=""></span></span></div>
+  <div class="h-lost">
+    <div class="h-shot h-gone"><img class="h-s1" src="img/lucha.jpg" alt=""><span class="h-tag">0 votes</span></div>
+    <div class="h-shot h-gone"><img class="h-s3" src="img/lucha.jpg" alt=""><span class="h-tag">0 votes</span></div>
+    <p>Removed from albums</p>
+  </div>
+  <button class="cta" type="button">Done</button>
+</section>
+<section class="scr" id="profile" hidden>
+  <button class="back" data-to="hub" type="button" aria-label="Back"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12.5 4.5L7 10l5.5 5.5"/></svg></button>
+  <img class="p-av" src="img/diego.jpg" alt="">
+  <h1 class="p-n">Diego</h1><p class="p-p">(785) 555-0142</p>
+  <p class="h-lbl" style="top:204px">Finding you</p>
+  <div class="h-stack" style="top:228px"><button type="button" class="h-row" data-a="face"><img class="h-th p-face" src="img/diego.jpg" alt=""><span class="h-tt"><b>Your face</b><small>Finds you in friends' trips</small></span><span class="h-chip">Update</span></button></div>
+  <p class="h-lbl" style="top:320px">Hidden photos</p>
+  <div class="h-stack" style="top:344px"><button type="button" class="h-row" data-a="hid" disabled><span class="p-ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3l18 18M10.6 5.1A9.7 9.7 0 0 1 12 5c5 0 9 5 9 7a10 10 0 0 1-2.4 3.3M6.6 6.6C4.4 8 3 10.6 3 12c0 2 4 7 9 7a9 9 0 0 0 4.4-1.2"/><path d="M9.9 9.9a3 3 0 0 0 4.2 4.2"/></svg></span><span class="h-tt"><b>No hidden photos</b><small>Photos you hide show up here</small></span><span class="h-chip" hidden>Unhide</span></button></div>
+  <p class="h-lbl" style="top:436px">Who can send you albums</p>
+  <div class="p-seg" role="group" aria-label="Who can send you albums"><button type="button" aria-pressed="true">Everyone</button><button type="button" aria-pressed="false">Only contacts</button></div>
+  <p class="h-lbl" style="top:528px">Settings</p>
+  <div class="h-stack" style="top:552px">
+    <button type="button" class="h-row" data-a="notif"><span class="p-ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9a6 6 0 0 1 12 0c0 6 2.5 7.5 2.5 7.5h-17S6 15 6 9z"/><path d="M10 19.5a2 2 0 0 0 4 0"/></svg></span><span class="h-tt"><b>Notifications</b><small>Albums, votes and new trips</small></span><span class="p-v">On</span><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3.5L10.5 8 6 12.5"/></svg></button>
+    <button type="button" class="h-row" data-a="look"><span class="p-ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="7.5"/><path d="M12 4.5a7.5 7.5 0 0 1 0 15z" fill="currentColor"/></svg></span><span class="h-tt"><b>Appearance</b><small>Light or dark</small></span><span class="p-v">Match phone</span><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3.5L10.5 8 6 12.5"/></svg></button>
+  </div>
+</section>
+<div class="scr" id="up-welcome" hidden>
+    <div class="u-col" aria-hidden="true"><div class="u-c"><div class="u-tr" style="--d:40s"><span class="u-t" style="height:170px"><img src="img/zocalo.jpg" alt=""></span><span class="u-t" style="height:150px"><img src="img/cake.jpg" alt=""></span><span class="u-t" style="height:140px"><img src="img/teotihuacan.jpg" alt=""></span><span class="u-t" style="height:160px"><img src="img/mezcal.jpg" alt=""></span><span class="u-t" style="height:170px"><img src="img/zocalo.jpg" alt=""></span><span class="u-t" style="height:150px"><img src="img/cake.jpg" alt=""></span><span class="u-t" style="height:140px"><img src="img/teotihuacan.jpg" alt=""></span><span class="u-t" style="height:160px"><img src="img/mezcal.jpg" alt=""></span></div></div><div class="u-c"><div class="u-tr" style="--d:48s"><span class="u-t" style="height:150px"><img src="img/xochimilco.jpg" alt=""></span><span class="u-t" style="height:170px"><img src="img/lucha.jpg" alt=""></span><span class="u-t" style="height:140px"><img src="img/churros.jpg" alt=""></span><span class="u-t" style="height:160px"><img src="img/garibaldi.jpg" alt=""></span><span class="u-t" style="height:150px"><img src="img/xochimilco.jpg" alt=""></span><span class="u-t" style="height:170px"><img src="img/lucha.jpg" alt=""></span><span class="u-t" style="height:140px"><img src="img/churros.jpg" alt=""></span><span class="u-t" style="height:160px"><img src="img/garibaldi.jpg" alt=""></span></div></div><div class="u-c"><div class="u-tr" style="--d:44s"><span class="u-t" style="height:130px"><img src="img/taqueria.jpg" alt=""></span><span class="u-t" style="height:170px"><img src="img/casaazul.jpg" alt=""></span><span class="u-t" style="height:120px"><img src="img/rooftop.jpg" alt=""></span><span class="u-t" style="height:150px"><img src="img/globo.jpg" alt=""></span><span class="u-t" style="height:140px"><img src="img/calle.jpg" alt=""></span><span class="u-t" style="height:130px"><img src="img/taqueria.jpg" alt=""></span><span class="u-t" style="height:170px"><img src="img/casaazul.jpg" alt=""></span><span class="u-t" style="height:120px"><img src="img/rooftop.jpg" alt=""></span><span class="u-t" style="height:150px"><img src="img/globo.jpg" alt=""></span><span class="u-t" style="height:140px"><img src="img/calle.jpg" alt=""></span></div></div></div>
+    <div class="u-wt"><p class="u-brand"><img src="img/picmate.png" alt="">Picmates</p><h1>Every trip photo, sent to everyone in it</h1><p class="u-sub">Pick a trip, say who was there, and each friend gets an album of themselves.</p></div>
+    <button class="u-btn u-a" type="button"><svg width="17" height="20" viewBox="0 0 17 20" fill="currentColor" aria-hidden="true"><path d="M14.1 10.6c0-2.6 2.1-3.8 2.2-3.9-1.2-1.8-3.1-2-3.7-2-1.6-.2-3.1.9-3.9.9-.8 0-2-.9-3.4-.9-1.7 0-3.3 1-4.2 2.6-1.8 3.1-.5 7.7 1.3 10.2.9 1.2 1.9 2.6 3.2 2.6 1.3-.1 1.8-.8 3.3-.8 1.6 0 2 .8 3.4.8 1.4 0 2.3-1.3 3.1-2.5 1-1.4 1.4-2.8 1.4-2.9 0 0-2.7-1-2.7-4.1zM11.6 3c.7-.9 1.2-2 1-3.2-1 0-2.3.7-3 1.6-.7.8-1.3 2-1.1 3.1 1.2.1 2.3-.6 3.1-1.5z"/></svg>Continue with Apple</button>
+    <button class="u-btn u-p" type="button">Continue with phone number</button>
+    <p class="u-legal">By continuing you agree to our <u>Terms</u> and <u>Privacy Policy</u></p>
+  </div>
+  <form class="scr" id="up-phone" hidden>
+    <button class="back" data-to="up-welcome" type="button" aria-label="Back"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12.5 4.5L7 10l5.5 5.5"/></svg></button>
+    <div class="u-body"><h1>What's your number?</h1><p class="u-sub">Friends get their albums by text. We'll send you a code to make sure it's you.</p>
+      <label class="u-field"><span class="u-cc">US +1<svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4.5l3 3 3-3"/></svg></span><input id="u-tel" type="tel" inputmode="tel" autocomplete="tel-national" placeholder="(555) 555-0123" aria-label="Phone number"></label>
+      <p class="u-help">Message and data rates may apply.</p></div>
+    <button class="cta" type="submit" disabled>Send code</button>
+  </form>
+  <form class="scr" id="up-code" hidden>
+    <button class="back" data-to="up-phone" type="button" aria-label="Back"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12.5 4.5L7 10l5.5 5.5"/></svg></button>
+    <div class="u-body"><h1>Enter the code</h1><p class="u-sub">Sent to <b></b></p>
+      <label class="u-code"><span class="u-d"></span><span class="u-d"></span><span class="u-d"></span><span class="u-d"></span><span class="u-d"></span><span class="u-d"></span><input id="u-otp" inputmode="numeric" autocomplete="one-time-code" maxlength="6" aria-label="6-digit code"></label>
+      <p class="u-again">Send a new code in 0:24</p></div>
+    <button class="cta" type="submit" disabled>Verify</button>
+  </form>
+  <form class="scr" id="up-name" hidden>
+    <button class="back" data-to="up-code" type="button" aria-label="Back"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12.5 4.5L7 10l5.5 5.5"/></svg></button>
+    <div class="u-body"><h1>Add your name and a selfie</h1><p class="u-sub">Friends see your name, and your selfie helps us find you in their trip photos too.</p>
+      <div class="u-me"><img src="img/diego.jpg" alt="Your selfie"><span class="u-cam"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true"><path d="M2 6.5A1.5 1.5 0 0 1 3.5 5h2l1.3-2h4.4l1.3 2h2A1.5 1.5 0 0 1 16 6.5v7a1.5 1.5 0 0 1-1.5 1.5h-11A1.5 1.5 0 0 1 2 13.5z"/><circle cx="9" cy="9.5" r="2.8"/></svg></span></div>
+      <label class="u-lbl" for="u-first">First name</label>
+      <div class="u-field u-n"><input id="u-first" type="text" autocomplete="given-name" placeholder="Your first name"></div></div>
+    <button class="cta" type="submit" disabled>Continue</button>
+  </form>
+<section class="scr" id="recap" hidden>
+    <div class="rc-st"></div>
+    <div class="rc-bars" aria-hidden="true"></div>
+    <div class="rc-top"><b class="rc-ttl"></b><button class="rc-p" type="button" aria-label="Pause"></button><button class="rc-x" type="button" aria-label="Close recap"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3.5 3.5l9 9M12.5 3.5l-9 9"/></svg></button></div>
+    <button class="rc-prev" type="button" aria-label="Previous"></button><button class="rc-next" type="button" aria-label="Next"></button>
+  </section>
+  <section class="scr" id="swipe" hidden>
+    <button class="back" data-to="hub" type="button" aria-label="Back"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12.5 4.5L7 10l5.5 5.5"/></svg></button>
+    <p class="sw-n" aria-live="polite">12 of 312</p>
+    <div class="sw-bar"><i></i></div>
+    <div class="sw-deck"></div>
+    <p class="sw-hint">Swipe right to favorite · left to put back · up to send</p>
+    <p class="sw-lbl">Sending to</p>
+    <div class="sw-ch"></div>
+    <div class="sw-menu" hidden role="menu" aria-label="Add someone"></div>
+    <div class="sw-acts"><button class="sw-b" type="button" data-go="b" aria-label="Put back"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 7H5V3"/><path d="M5.5 7A8 8 0 1 1 4 12"/></svg></button><button class="sw-b" type="button" data-go="f" aria-label="Favorite"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg></button><button class="sw-send" type="button" data-go="s">Send to 4</button></div>
+  </section>
+  <section class="scr" id="review" hidden>
+    <button class="rv-pause" type="button"><svg width="14" height="14" viewBox="0 0 14 14" fill="currentColor" aria-hidden="true"><rect x="2.5" y="2" width="3" height="10" rx="1"/><rect x="8.5" y="2" width="3" height="10" rx="1"/></svg>Pause</button>
+    <p class="sw-n rv-n" aria-live="polite">36 of 48</p>
+    <button class="rv-all" type="button">See all</button>
+    <div class="sw-bar"><i class="rv-bar"></i></div>
+    <div class="sw-deck rv-deck"></div>
+    <p class="sw-hint rv-hint">Swipe right to favorite · left for the next one</p>
+    <p class="rv-fav" aria-live="polite"></p>
+    <div class="sw-acts"><button class="sw-b" type="button" data-rv="b" aria-label="Next photo"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button><button class="sw-send" type="button" data-rv="f"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg>Favorite</button></div>
+  </section>
+  <section class="scr" id="foryou" hidden>
+    <button class="back" data-to="hub" type="button" aria-label="Back"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12.5 4.5L7 10l5.5 5.5"/></svg></button>
+    <div class="fy-scroll">
+      <h1 class="fy-t">48 photos of you</h1><p class="fy-s">From Mexico City, sent by 4 friends</p>
+      <div class="fy-who" role="group" aria-label="Filter by who sent them"><button type="button" class="fy-f" data-by="andre" aria-pressed="false"><img src="img/andre.jpg" alt=""><small>Andre · 21</small></button><button type="button" class="fy-f" data-by="tyler" aria-pressed="false"><img src="img/tyler.jpg" alt=""><small>Tyler · 14</small></button><button type="button" class="fy-f" data-by="marcus" aria-pressed="false"><img src="img/marcus.jpg" alt=""><small>Marcus · 9</small></button><button type="button" class="fy-f" data-by="josh" aria-pressed="false"><img src="img/josh.jpg" alt=""><small>Josh · 4</small></button></div>
+      <p class="fy-fl" hidden><span></span><button type="button" class="fy-clr">Show everyone</button></p><div class="fy-grid"><span class="fy-p" style="height:170px"><img src="img/zocalo.jpg" alt=""><i><img src="img/marcus.jpg" alt=""></i></span><span class="fy-p" style="height:130px"><img src="img/churros.jpg" alt=""><i><img src="img/andre.jpg" alt=""></i></span><span class="fy-p" style="height:190px"><img src="img/calle.jpg" alt=""><i><img src="img/tyler.jpg" alt=""></i></span><span class="fy-p" style="height:150px"><img src="img/lucha.jpg" alt=""><i><img src="img/andre.jpg" alt=""></i></span><span class="fy-p" style="height:200px"><img src="img/casaazul.jpg" alt=""><i><img src="img/josh.jpg" alt=""></i></span><span class="fy-p" style="height:140px"><img src="img/revolucion.jpg" alt=""><i><img src="img/tyler.jpg" alt=""></i></span><span class="fy-p" style="height:150px"><img src="img/taxi.jpg" alt=""><i><img src="img/andre.jpg" alt=""></i></span><span class="fy-p" style="height:130px"><img src="img/teotihuacan.jpg" alt=""><i><img src="img/tyler.jpg" alt=""></i></span><span class="fy-p" style="height:180px"><img src="img/garibaldi.jpg" alt=""><i><img src="img/marcus.jpg" alt=""></i></span><span class="fy-p" style="height:140px"><img src="img/reforma.jpg" alt=""><i><img src="img/andre.jpg" alt=""></i></span><span class="fy-p" style="height:190px"><img src="img/parque.jpg" alt=""><i><img src="img/andre.jpg" alt=""></i></span><span class="fy-p" style="height:150px"><img src="img/globo.jpg" alt=""><i><img src="img/tyler.jpg" alt=""></i></span><span class="fy-p" style="height:170px"><img src="img/chapultepec.jpg" alt=""><i><img src="img/marcus.jpg" alt=""></i></span><span class="fy-p" style="height:140px"><img src="img/rooftop.jpg" alt=""><i><img src="img/andre.jpg" alt=""></i></span><span class="fy-p" style="height:160px"><img src="img/cake.jpg" alt=""><i><img src="img/josh.jpg" alt=""></i></span></div>
+    </div>
+    <div class="h-fade"></div>
+    <button class="fy-save" type="button">Save all 48</button>
+  </section>
+  <div class="toast" role="status"></div>
+  <div class="home"></div>
+</div></div>
+<script>
+{
+const $=s=>document.querySelector(s),$$=s=>document.querySelectorAll(s);
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches, T=reduce?0:1;
+const OUT='cubic-bezier(.22,1,.36,1)',IO='cubic-bezier(.65,0,.35,1)',POP='cubic-bezier(.34,1.56,.64,1)';
+const CHECK='<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7"/></svg>';
+const PIN='<svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M8 14.5s4.5-4.2 4.5-8a4.5 4.5 0 0 0-9 0c0 3.8 4.5 8 4.5 8z"/><circle cx="8" cy="6.5" r="1.6"/></svg>';
+const img=n=>`<img src="img/${n}.jpg" alt="">`;
+
+// every timed step goes through tk, so leaving a page stops its scene dead
+const A=(el,kf,o={})=>el.animate(kf,{duration:(o.d??450)*T,delay:(o.delay||0)*T,easing:o.e||OUT,fill:'both'}).finished;
+const wait=(ms,tk)=>tk.dead?new Promise(()=>{}):new Promise(r=>tk.timers.push(setTimeout(r,ms*T)));
+const reset=st=>{st.getAnimations({subtree:true}).forEach(a=>a.cancel());st.innerHTML=''};
+const fadeOut=st=>reduce?0:A(st,[{opacity:1},{opacity:0}],{d:400});
+function count(el,to,tk){
+  const from=+el.textContent,t0=performance.now(),d=420*T;
+  const step=now=>{if(tk.dead)return;const p=d?Math.min(1,(now-t0)/d):1;el.textContent=Math.round(from+(to-from)*(1-(1-p)**3));if(p<1)requestAnimationFrame(step)};
+  requestAnimationFrame(step);
+}
+
+// 1 · camera roll is scanned, trip photos gather into one trip
+// staggered masonry: [column, top, height, photo or the label it gets when skipped]
+const G=[[0,-30,140,'zocalo'],[0,120,110,'Screenshot'],[0,240,170,'lucha'],
+  [1,0,110,'Receipt'],[1,120,190,'xochimilco'],[1,320,150,'cake'],
+  [2,-50,160,'taqueria'],[2,120,130,'rooftop'],[2,260,120,'Work'],[2,390,150,'casaazul']];
+const TRIP=g=>g[3]===g[3].toLowerCase();
+const S1=G.map(g=>TRIP(g)&&g[3]);
+const R=[0,-12,10,-6,7,-3,13],X=[0,-34,32,-20,24,-10,40],Y=[0,8,6,4,6,2,10];
+async function s1(st,tk){
+  reset(st);
+  st.innerHTML=G.map(([c,y,h,s])=>`<div class="t" style="left:${c*120}px;top:${y}px;height:${h}px">${TRIP([,,,s])?img(s):`<span>${s}</span>`}</div>`).join('')
+    +`<div class="scan"><b>Scanning</b></div><div class="cap"><div class="pill">${PIN}Mexico City · Mar 14–18</div><div class="who">${['diego','marcus','tyler','andre','josh'].map(f=>`<img class="av" src="img/${f}.jpg" alt="">`).join('')}<em>1,204 photos · 5 people</em></div></div>`;
+  const tiles=[...st.querySelectorAll('.t')],scan=st.querySelector('.scan');
+  tiles.forEach((t,i)=>A(t,[{opacity:0,transform:'translateY(16px) scale(.96)'},{opacity:1,transform:'none'}],{d:520,delay:i*35}));
+  await wait(900,tk);
+  const SW=1800;
+  A(scan,[{opacity:0},{opacity:1}],{d:200});
+  A(scan,[{transform:'translateY(-10px)'},{transform:'translateY(420px)'}],{d:SW,e:'linear'});
+  tiles.forEach((t,i)=>{
+    const [,y,h]=G[i],at=Math.max(0,(y+h/2+10)/430*SW),cut=(h-36)/2;
+    if(S1[i]) A(t,[{transform:'scale(1)'},{transform:'scale(1.04)'},{transform:'scale(1)'}],{d:420,delay:at,e:'ease-in-out'});
+    else{A(t,[{clipPath:'inset(0 0 0 0 round 24px)'},{clipPath:`inset(${cut}px 0 ${cut}px 0 round 18px)`}],{d:480,delay:at});A(t.firstChild,[{opacity:0},{opacity:1}],{d:300,delay:at+160});}
+  });
+  await wait(SW,tk);
+  A(scan,[{opacity:1},{opacity:0}],{d:200});
+  await wait(500,tk);
+  const trip=tiles.filter((t,i)=>S1[i]);
+  tiles.filter((t,i)=>!S1[i]).forEach((t,i)=>A(t,[{opacity:1,transform:'none'},{opacity:0,transform:'scale(.9)'}],{d:320,delay:i*25}));
+  trip.forEach((t,k)=>{
+    const [c,y,h]=G[tiles.indexOf(t)],cx=c*120+55,cy=y+h/2;
+    t.style.zIndex=10-k;t.classList.add('lift');
+    // every photo lands about 176pt tall, so the pile mixes shapes like real prints
+    A(t,[{transform:'none'},{transform:`translate(${175+X[k]-cx}px,${140+Y[k]-cy}px) rotate(${R[k]}deg) scale(${176/h})`}],{d:850,delay:150+(6-k)*55,e:IO});
+  });
+  await wait(1250,tk);
+  A(st.querySelector('.cap .pill'),[{opacity:0,transform:'translateY(8px)'},{opacity:1,transform:'none'}],{d:450});
+  st.querySelectorAll('.cap .av').forEach((a,i)=>A(a,[{opacity:0,transform:'scale(.6)'},{opacity:1,transform:'none'}],{d:420,delay:180+i*60,e:POP}));
+  A(st.querySelector('.cap em'),[{opacity:0},{opacity:1}],{d:400,delay:520});
+  await wait(3000,tk);
+  await fadeOut(st);
+}
+
+// 2 · faces lift out of the photo, you tap one and type a name
+const P2=[['marcus','Marcus'],['tyler','Tyler'],['andre','Andre'],['josh','Josh']];
+async function s2(st,tk){
+  reset(st);
+  st.innerHTML=`<div class="ph">${img('zocalo')}<span class="pcap">Zócalo · Sun 4:12 PM</span></div>`
+    +P2.map(([f,n],i)=>`<div class="f" style="left:${i*95}px">${img(f)}<i class="ok">${CHECK}</i></div><div class="lb" style="left:${i*95-13}px"><span>Add name</span><span>${n}</span></div>`).join('')
+    +`<div class="in">${img('marcus')}<div class="tx"><span class="ty"></span><i class="caret"></i><span class="ph2">Who's this?</span></div><div class="done">${CHECK}</div></div>`;
+  const ph=st.querySelector('.ph'),fs=[...st.querySelectorAll('.f')],lbs=[...st.querySelectorAll('.lb')],inp=st.querySelector('.in');
+  const ty=inp.querySelector('.ty'),pl=inp.querySelector('.ph2'),iav=inp.querySelector('img'),done=inp.querySelector('.done');
+  await A(ph,[{opacity:0,transform:'scale(1.03)'},{opacity:1,transform:'none'}],{d:600});
+  fs.forEach((f,i)=>A(f,[{opacity:0,transform:`translate(${143-i*95}px,-162px) scale(.4)`},{opacity:1,transform:'none'}],{d:750,delay:i*90,e:IO}));
+  lbs.forEach((l,i)=>A(l.children[0],[{opacity:0},{opacity:1}],{d:300,delay:550+i*90}));
+  await wait(1150,tk);
+  A(inp,[{opacity:0,transform:'translateY(12px)'},{opacity:1,transform:'none'}],{d:420});
+  for(let i=0;i<4;i++){
+    const [f,name]=P2[i],fc=fs[i];
+    fc.classList.add('sel');
+    A(fc,[{transform:'scale(1)'},{transform:'scale(.92)'},{transform:'scale(1)'}],{d:280,e:'ease-out'});
+    iav.src=`img/${f}.jpg`;
+    A(iav,[{opacity:0,transform:'scale(.6)'},{opacity:1,transform:'none'}],{d:320,e:POP});
+    await wait(420,tk);
+
+    for(const ch of name){ty.textContent+=ch;await wait(i?65:100,tk);}
+    done.classList.add('on');
+    await wait(280,tk);
+    A(done,[{transform:'scale(1)'},{transform:'scale(.86)'},{transform:'scale(1)'}],{d:240,e:'ease-out'});
+    await wait(140,tk);
+    fc.classList.remove('sel');
+    A(fc.querySelector('.ok'),[{opacity:0,transform:'scale(.3)'},{opacity:1,transform:'none'}],{d:420,e:POP});
+    A(lbs[i].children[0],[{opacity:1,transform:'none'},{opacity:0,transform:'translateY(-6px)'}],{d:250});
+    A(lbs[i].children[1],[{opacity:0,transform:'translateY(6px)'},{opacity:1,transform:'none'}],{d:320,delay:80});
+    await A(ty,[{opacity:1},{opacity:0}],{d:160});
+    ty.getAnimations().forEach(a=>a.cancel());ty.textContent='';done.classList.remove("on");
+    await wait(260,tk);
+  }
+  A(inp,[{opacity:1,transform:'none'},{opacity:0,transform:'translateY(12px)'}],{d:350});
+  await wait(2200,tk);
+  await fadeOut(st);
+}
+
+// 3 · photos deal out into each friend's own album, then it's sent
+const P3=[['tyler','Tyler',31],['josh','Josh',22],['marcus','Marcus',18],['andre','Andre',15]];
+const POOL=['zocalo','xochimilco','lucha','cake','casaazul','coyoacan','rooftop','taqueria','lucha','zocalo','cake','xochimilco'];
+const ROT=[-7,6,0];
+async function fly(st,row,i,src,to,last,delay,tk){
+  await wait(delay,tk);
+  const el=document.createElement('div');el.className='card fly';el.innerHTML=img(src);st.appendChild(el);
+  await A(el,[{transform:'none',opacity:1},{opacity:1,offset:.78},{transform:`translate(147px,${110+i*64}px) scale(.42)`,opacity:0}],{d:720,e:IO});
+  el.remove();
+  const al=row.querySelector('.al');al.innerHTML=img(src);
+  A(al,[{transform:'scale(1.14)'},{transform:'none'}],{d:380,e:OUT});
+  count(row.querySelector('small span'),to,tk);
+  if(last){await wait(260,tk);A(row.querySelector('.sent'),[{opacity:0,transform:'scale(.7)'},{opacity:1,transform:'none'}],{d:420,e:POP});}
+}
+async function s3(st,tk){
+  reset(st);
+  st.innerHTML=['taqueria','rooftop','zocalo'].map(s=>`<div class="card">${img(s)}</div>`).join('')
+    +P3.map(([f,n],i)=>`<div class="row" style="top:${148+i*64}px"><img class="ra" src="img/${f}.jpg" alt=""><div><b>${n}</b><small><span>0</span> photos</small></div><span class="sent">${CHECK}Sent</span><div class="al"></div></div>`).join('');
+  const cards=[...st.querySelectorAll('.card')],rows=[...st.querySelectorAll('.row')];
+  cards.forEach((c,k)=>A(c,[{opacity:0,transform:`translateY(-16px) rotate(${ROT[k]}deg)`},{opacity:1,transform:`rotate(${ROT[k]}deg)`}],{d:560,delay:k*80}));
+  rows.forEach((r,i)=>A(r,[{opacity:0,transform:'translateY(12px)'},{opacity:1,transform:'none'}],{d:500,delay:260+i*70}));
+  await wait(1200,tk);
+  let n=0;
+  for(let rd=0;rd<3;rd++)for(let i=0;i<4;i++){
+    fly(st,rows[i],i,POOL[n],Math.round(P3[i][2]*(rd+1)/3),rd===2,n*170,tk).catch(()=>{});n++;
+  }
+  await wait(n*170+1000,tk);
+  await wait(2400,tk);
+  await fadeOut(st);
+}
+
+const stages=[...$$('.stage')],scenes=[s1,s2,s3];
+let tk={dead:true,timers:[]};
+function play(i){
+  tk.dead=true;tk.timers.forEach(clearTimeout);stages.forEach(reset);
+  const me=tk={dead:false,timers:[]};
+  (async()=>{try{do{await scenes[i](stages[i],me)}while(!reduce&&!me.dead)}catch(e){}})();
+}
+
+const pager=$('.pager'),dots=[...$$('.dots i')],cta=$('.cta'),toastEl=$('.toast');
+let cur=-1;
+const S=()=>+getComputedStyle(document.documentElement).getPropertyValue('--s')||1;
+const go=i=>pager.scrollTo({left:Math.max(0,Math.min(2,i))*390,behavior:reduce?'auto':'smooth'});
+function sync(){
+  const i=Math.round(pager.scrollLeft/390);if(i===cur)return;cur=i;
+  dots.forEach((d,k)=>d.classList.toggle('on',k===i));
+  cta.textContent=i===2?'Continue':'Next';
+  play(i);
+}
+function toast(m){toastEl.textContent=m;toastEl.getAnimations().forEach(a=>a.cancel());toastEl.animate([{opacity:0,transform:'translate(-50%,6px)'},{opacity:1,transform:'translate(-50%,0)',offset:.12},{opacity:1,transform:'translate(-50%,0)',offset:.85},{opacity:0,transform:'translate(-50%,0)'}],{duration:2600,easing:'ease-out'})}
+pager.addEventListener('scroll',sync,{passive:true});
+cta.addEventListener('click',()=>cur<2?go(cur+1):show('access'));
+$('.skip').addEventListener('click',()=>show('access'));
+addEventListener('keydown',e=>{if(e.key==='ArrowRight')go(cur+1);if(e.key==='ArrowLeft')go(cur-1)});
+
+// mouse drag; touch and trackpads use the native snap scroller
+let drag=null;
+pager.addEventListener('pointerdown',e=>{if(e.pointerType!=='mouse')return;drag={x:e.clientX,l:pager.scrollLeft};pager.style.scrollSnapType='none';pager.setPointerCapture(e.pointerId)});
+pager.addEventListener('pointermove',e=>{if(drag)pager.scrollLeft=drag.l-(e.clientX-drag.x)/S()});
+const end=e=>{if(!drag)return;const dx=(e.clientX-drag.x)/S(),base=Math.round(drag.l/390);drag=null;go(base+(dx<-40?1:dx>40?-1:0));setTimeout(()=>pager.style.scrollSnapType='',500)};
+pager.addEventListener('pointerup',end);pager.addEventListener('pointercancel',end);
+
+// on a phone-sized window the prototype fills the screen instead of drawing a phone
+const fit=()=>{const full=innerWidth<=520,r=document.documentElement;r.classList.toggle('full',full);r.style.setProperty('--s',full?innerWidth/390:Math.min(1,(innerHeight-40)/844,(innerWidth-24)/390))};
+fit();addEventListener('resize',fit);
+sync();
+
+// ---- finding trips: pill wall, trips listed as they're found, pick one ----
+const TRIPS=[['Mexico City','Mar 14–18 · 1,204 photos','zocalo',['marcus','tyler','andre'],['marcus','tyler','andre','josh']],
+  ['Lake Perry','Feb 2 · 86 photos','xochimilco',['tyler','josh']],
+  ['Austin','Dec 28–30 · 143 photos','rooftop',['andre','kevin','marcus']]];
+const ROWS=[['ppdpxpppdpxppdpppx',38],['pdppxppdpppxpdppxp',30],['ppxpdppppxpdpppdpp',44]];
+const WI=['zocalo','taqueria','xochimilco','lucha','rooftop','cake','casaazul','coyoacan','zocalo'];
+const wall=$('.wall'),list=$('.list'),ft=$('#find .ft'),fs=$('#find .fs'),fl=$('.fl'),use=$('#use'),scrim=$('.scrim'),sh=$('.sheet');
+let k=0;
+wall.innerHTML=ROWS.map(([seq,d],r)=>{const k0=k;const copy=()=>{k=k0;return '<div>'+[...seq].map(c=>c==='x'?`<span class="wx" data-k="${k}">${img(WI[k++%WI.length])}</span>`:`<span class="wp${c==='d'?' dk':''}"></span>`).join('')+'</div>'};return `<div class="wr${r===1?' rev':''}" style="--d:${d}s">${copy()+copy()}</div>`}).join('');
+const K=k;
+const pills=[...wall.querySelectorAll('.wp:not(.dk)')];
+const fmt=n=>n.toLocaleString('en-US');
+let ftk={dead:true,timers:[]};
+function setPick(b){
+  list.querySelectorAll('.trip').forEach(t=>t.setAttribute('aria-pressed',t===b));
+  use.disabled=!b;use.textContent=b?`Use ${b.dataset.n}`:'Pick a trip';
+}
+function addTrip([n,sub,th,faces,ppl=faces],anim=true){
+  const b=document.createElement('button');b.type='button';b.className='trip';b.dataset.n=n;b.dataset.f=ppl.join();b.dataset.c=(sub.match(/([\d,]+) photos/)||[,'1,204'])[1].replace(/,/g,'');b.setAttribute('aria-pressed','false');
+  b.innerHTML=`<img class="th" src="img/${th}.jpg" alt=""><span class="tt"><b>${n}</b><small>${sub}</small></span><span class="fc">${faces.map(img).join('')}</span><i class="rd">${CHECK}</i>`;
+  b.addEventListener('click',()=>setPick(b));
+  list.appendChild(b);
+  if(anim)A(b,[{opacity:0,transform:'translateY(10px) scale(.98)'},{opacity:1,transform:'none'}],{d:520});
+  return b;
+}
+const reveal=i=>wall.querySelectorAll(`[data-k="${i}"] img`).forEach(c=>A(c,[{opacity:0},{opacity:1}],{d:600}));
+async function swap(el,html){await A(el,[{opacity:1},{opacity:0}],{d:150});el.innerHTML=html;A(el,[{opacity:0,transform:'translateY(4px)'},{opacity:1,transform:'none'}],{d:320})}
+async function scan(instant,mid){
+  ftk.dead=true;ftk.timers.forEach(clearTimeout);
+  const tk=ftk={dead:false,timers:[]},w=ms=>instant?Promise.resolve():wait(ms,tk);
+  wall.querySelectorAll('img').forEach(c=>c.getAnimations().forEach(a=>a.cancel()));
+  [ft,fs,fl].forEach(e=>e.getAnimations().forEach(a=>a.cancel()));
+  list.innerHTML='';setPick(null);
+  ft.textContent='Finding your trips';fl.textContent='Found so far';$('.alt').textContent='Type in dates instead';
+  fs.innerHTML='<span>0</span> of 3,880 photos checked';
+  const cnt=fs.firstChild,D=6000*T,t0=performance.now();
+  if(!instant&&D){const step=now=>{if(tk.dead)return;const p=Math.min(1,(now-t0)/D);cnt.textContent=fmt(Math.round(3880*(1-(1-p)**2)));if(p<1)requestAnimationFrame(step)};requestAnimationFrame(step)}
+  if(!instant&&!reduce)(async()=>{while(true){await wait(240,tk);const p=pills[Math.random()*pills.length|0];p.animate([{background:'#e5dfd5'},{background:'#cbc1b3'},{background:'#e5dfd5'}],{duration:700,easing:'ease-in-out'})}})();
+  for(let i=0;i<K;i++)instant?(mid&&i>K*.55||reveal(i)):wait(500+i*(5200/K),tk).then(()=>reveal(i));
+  let t=0;
+  for(const [i,at] of [[0,1300],[1,3100],[2,4700]]){if(mid&&i>1){cnt.textContent='2,140';return}await w(at-t);t=at;addTrip(TRIPS[i],!instant)}
+  await w(6000-t);
+  tk.dead=true;tk.timers.forEach(clearTimeout);
+  const done=`3,880 photos checked · ${TRIPS.length} trips found`;
+  if(instant){ft.textContent='Pick a trip';fs.textContent=done;fl.textContent='Trips we found';return}
+  swap(ft,'Pick a trip');swap(fs,done);swap(fl,'Trips we found');
+}
+function sheet(open){
+  if(open)sh.hidden=false;
+  scrim.style.pointerEvents=open?'auto':'none';
+  A(scrim,[{opacity:open?0:1},{opacity:open?1:0}],{d:open?320:240});
+  const a=A(sh,[{transform:`translateY(${open?100:0}%)`},{transform:`translateY(${open?0:100}%)`}],{d:open?520:300,e:open?OUT:'cubic-bezier(.4,0,1,1)'});
+  if(open)sh.focus({preventScroll:true});else a.then(()=>{sh.hidden=true},()=>{});
+}
+let rs=14,re=18,picking=false;
+function cal(){
+  sh.querySelector('.cal').innerHTML=Array.from({length:31},(_,i)=>{const d=i+1,wd=i%7,inr=d>=rs&&d<=re;
+    const c=['dd',inr&&'rg',inr&&(d===rs||wd===0)&&'l',inr&&(d===re||wd===6)&&'r',d===rs&&'s',d===re&&'e'].filter(Boolean).join(' ');
+    return `<button class="${c}" type="button" data-d="${d}" aria-label="March ${d}" aria-pressed="${d===rs||d===re}"><span>${d}</span></button>`}).join(''); // March 2026 starts on a Sunday
+  const n=re-rs+1;sh.querySelector('.rng').textContent=`Mar ${rs}${n>1?` – Mar ${re}`:''} · ${n} day${n>1?'s':''}`;
+}
+sh.querySelector('.cal').addEventListener('click',e=>{const d=+e.target.closest('.dd')?.dataset.d;if(!d)return;
+  if(!picking){rs=re=d;picking=true}else{if(d<rs){re=rs;rs=d}else re=d;picking=false}cal()});
+cal();
+$('.alt').addEventListener('click',()=>sheet(true));
+scrim.addEventListener('click',()=>sheet(false));
+sh.querySelector('.sbtn').addEventListener('click',()=>{
+  sheet(false);ftk.dead=true;ftk.timers.forEach(clearTimeout);
+  for(let i=0;i<K;i++)reveal(i);
+  list.innerHTML='';
+  const n=re-rs+1,b=addTrip([`Mar ${rs}${n>1?`–${re}`:''}`,`${n} day${n>1?'s':''} you picked`,'zocalo',['marcus','tyler','andre']]);
+  setPick(b);use.textContent='Use these dates';$('.alt').textContent='Change dates';
+  swap(ft,'Your dates');swap(fs,'Only photos from the days you picked');swap(fl,'Your pick');
+});
+use.addEventListener('click',()=>{const b=list.querySelector('[aria-pressed=true]');if(!b)return;show('sort');sortRun(b.dataset.n,+b.dataset.c,[...b.dataset.f.split(','),'diego'])});
+// going through the picked trip
+const sw=$('#sort .pw'),ppl=$('#sort .ppl'),sft=$('#sort .ft'),sfs=$('#sort .fs'),nb=$('#name');
+const SC=['zocalo','breakfast','teotihuacan','calle','taqueria','reforma','bellasartes','mezcal','lucha','mercado','chapultepec','churros','xochimilco','suadero','revolucion','parque','garibaldi','casaazul','taxi','antropologia','cake','globo','coyoacan','rooftop']; // 24 photos, one per pill
+const PR=[[3,1,2,1.4],[1.2,2.6,1,2],[2,1,1.6,1.6,1],[1,3,1.8],[2.2,1,1.2,2],[1.5,1,2.5,1.2]];
+let pk=0;sw.innerHTML=PR.map((r,j)=>`<div class="pr">${r.map(g=>`<span class="pp" style="--g:${g}">${img(SC[pk++%SC.length])}</span>`).join('')}</div>`).join('');
+const PP=[...sw.querySelectorAll('.pp')],N=PP.length,ORD=PP.map((_,i)=>i*7%N); // N=24, 7 is coprime, so every pill once in a scattered order
+let stk={dead:true,timers:[]};
+async function sortRun(name,total,people,instant,mid){
+  stk.dead=true;stk.timers.forEach(clearTimeout);
+  const tk=stk={dead:false,timers:[]},D=5200;curPeople=people;curTotal=total;
+  $$('#sort *').forEach(e=>e.getAnimations().forEach(a=>a.cancel()));
+  sft.textContent=`Going through ${name}`;nb.disabled=true;nb.textContent='Going through photos…';
+  sfs.innerHTML=`<span>0</span> of ${fmt(total)} photos`;
+  ppl.innerHTML=people.map(n=>`<span class="pf">${img(n)}</span>`).join('');
+  const PF=[...ppl.children],at=PF.map((_,i)=>Math.round((i+.6)*N/(PF.length+.4)));  // which reveal step finds each face
+  const done=()=>{sft.textContent='Photos complete';sfs.textContent=`${fmt(total)} photos · ${people.length} people`;nb.disabled=false;nb.textContent='Name your friends'};
+  if(instant){
+    const upto=mid?Math.round(N*.6):N;
+    ORD.slice(0,upto).forEach(i=>PP[i].firstChild.style.opacity=1);
+    PF.forEach((f,i)=>{if(at[i]<upto)f.style.opacity=1});
+    if(mid)sfs.firstChild.textContent=fmt(Math.round(total*.6));else done();
+    return;
+  }
+  const cnt=sfs.firstChild,t0=performance.now()+300*T;
+  if(T){const step=now=>{if(tk.dead)return;const p=Math.max(0,Math.min(1,(now-t0)/(D*T)));cnt.textContent=fmt(Math.round(total*p));if(p<1)requestAnimationFrame(step)};requestAnimationFrame(step)}
+  ORD.forEach((i,n)=>wait(300+n*D/N,tk).then(()=>A(PP[i].firstChild,[{opacity:0,transform:'scale(1.15)'},{opacity:1,transform:'none'}],{d:520})));
+  PF.forEach((f,i)=>wait(300+at[i]*D/N+260,tk).then(()=>{
+    const pill=PP[ORD[at[i]]],r=pill.getBoundingClientRect(),q=f.getBoundingClientRect(),s=S();
+    const dx=(r.left+r.width/2-q.left-q.width/2)/s,dy=(r.top+r.height/2-q.top-q.height/2)/s;
+    A(pill,[{boxShadow:'0 0 0 0 rgba(43,33,28,0)'},{boxShadow:'0 0 0 3px rgba(43,33,28,.9)',offset:.3},{boxShadow:'0 0 0 0 rgba(43,33,28,0)'}],{d:900,e:'ease-out'});
+    A(f,[{opacity:0,transform:`translate(${dx}px,${dy}px) scale(.5)`},{opacity:1,transform:`translate(${dx}px,${dy}px) scale(.6)`,offset:.2},{opacity:1,transform:'none'}],{d:900,e:IO});
+  }));
+  await wait(300+D+700,tk);
+  tk.dead=true;
+  await Promise.all([swap(sft,'Photos complete'),swap(sfs,`${fmt(total)} photos · ${people.length} people`)]);
+  A(nb,[{opacity:.6},{opacity:1}],{d:300});done();
+}
+let curPeople=[],curTotal=0;
+nb.addEventListener('click',()=>{show('names');namesInit(curPeople);ninp.focus({preventScroll:true})});
+// name your friends
+const nrow=$('.nm-row'),nform=$('.nm-in'),ninp=nform.querySelector('input'),nok=$('.nm-ok'),nimg=nform.querySelector('img'),nh=$('.nm-h'),ncta=$('#named');
+const PHOTOS={marcus:212,tyler:347,andre:158,josh:226,kevin:94};
+let nsel=null;
+const nleft=()=>[...nrow.children].filter(b=>!b.dataset.name).length,nx=$('.nm-x');
+function nstate(){const n=nleft();nx.hidden=!nsel;ncta.disabled=n>0;ncta.textContent=n?`Name ${n} more`:'Continue';nform.classList.toggle('all',!nsel)}
+function npick(b){
+  nsel=b;[...nrow.children].forEach(x=>x.setAttribute('aria-pressed',x===b));
+  if(!b){ninp.value='';ninp.placeholder='Everyone has a name';nimg.style.visibility='hidden';nok.disabled=true;nh.textContent=`Sorting ${fmt(curTotal)} photos into ${[...nrow.children].filter(x=>!('skip' in x.dataset)).length} albums`;nstate();return}
+  nimg.style.visibility='visible';nimg.src=`img/${b.dataset.f}.jpg`;A(nimg,[{opacity:0,transform:'scale(.8)'},{opacity:1,transform:'none'}],{d:300});
+  const nm=b.dataset.skip?'':b.dataset.name||'';ninp.placeholder="Who's this?";ninp.value=nm;nok.disabled=!nm;
+  const c=PHOTOS[b.dataset.f]||120;nh.textContent=nm?`${nm} is in ${c} photos`:`This person is in ${c} photos`;
+  nstate();
+}
+function nset(b,name,anim=true){
+  b.dataset.name=name;delete b.dataset.skip;const l=b.querySelector('.nm-l'),k=b.querySelector('.nm-k');
+  l.textContent=name;l.classList.add('set');b.setAttribute('aria-label',name);k.hidden=false;
+  if(anim){A(k,[{transform:'scale(.3)',opacity:0},{transform:'none',opacity:1}],{d:420,e:POP});A(l,[{opacity:0,transform:'translateY(3px)'},{opacity:1,transform:'none'}],{d:260})}
+}
+function namesInit(people){
+  nrow.innerHTML=people.map((f,i)=>`<button class="nm-f" type="button" data-f="${f}" aria-pressed="false" aria-label="Face ${i+1}, no name yet"${f==='diego'?' disabled':''}><span class="nm-c">${img(f)}<i class="nm-k" hidden>${CHECK}</i></span><span class="nm-l">Add name</span></button>`).join('');
+  [...nrow.children].forEach(b=>{if(b.dataset.f==='diego')nset(b,'You',false);b.addEventListener('click',()=>{npick(b);ninp.focus({preventScroll:true})})});
+  npick(nrow.querySelector('.nm-f:not([data-name])'));
+}
+ninp.addEventListener('input',()=>nok.disabled=!ninp.value.trim());
+nform.addEventListener('submit',e=>{e.preventDefault();const v=ninp.value.trim();if(!nsel||!v)return;
+  nset(nsel,v[0].toUpperCase()+v.slice(1));npick(nrow.querySelector('.nm-f:not([data-name])'));if(nsel)ninp.focus({preventScroll:true});else ninp.blur()});
+nx.addEventListener('click',()=>{if(!nsel)return;const b=nsel,l=b.querySelector('.nm-l');b.dataset.name='Skipped';b.dataset.skip='';l.textContent='Skipped';l.classList.remove('set');b.querySelector('.nm-k').hidden=true;b.setAttribute('aria-label','Skipped face');
+  A(l,[{opacity:0},{opacity:1}],{d:240});npick(nrow.querySelector('.nm-f:not([data-name])'))});
+ncta.addEventListener('click',()=>{show('send');sendInit([...nrow.children].filter(b=>b.dataset.f!=='diego'&&!('skip' in b.dataset)).map(b=>[b.dataset.f,b.dataset.name]))});
+// send albums
+const sl=$('.sd-l'),sbtn=$('#sendb'),sdt=$('#send .ft'),sds=$('#send .fs');
+let sent=false;
+function sendInit(fr){
+  sent=false;sdt.textContent='Send their albums';sds.textContent="Each friend gets only the photos they're in.";
+  sl.innerHTML=fr.map(([f,n])=>`<button type="button" class="sd-r" data-f="${f}" aria-label="Send ${n} their album">${img(f)}<span class="sd-t"><b>${n}</b><small>Tap to send their link</small></span><span class="sd-c"><span class="n">${PHOTOS[f]||120} photos</span><span class="y">${CHECK}Sent</span></span></button>`).join('');
+  sbtn.disabled=false;sbtn.textContent=`Send to ${fr.length} friend${fr.length>1?'s':''}`;sqr.hidden=false;
+}
+const sdLeft=()=>[...sl.children].filter(r=>!r.dataset.sent);
+async function sendTo(rows,instant){
+  sbtn.disabled=true;sbtn.textContent='Sending…';
+  for(const [i,r] of rows.entries()){
+    r.dataset.sent=1;r.querySelector('small').textContent='Link sent · tap to send again';
+    const n=r.querySelector('.n'),y=r.querySelector('.y');
+    if(instant){n.style.opacity=0;y.style.opacity=1;continue}
+    await wait(i?320:200,{dead:false,timers:[]});
+    A(n,[{opacity:1},{opacity:0}],{d:160});
+    A(y,[{opacity:0,transform:'scale(.6)'},{opacity:1,transform:'none'}],{d:420,e:POP});
+    A(r,[{transform:'none'},{transform:'scale(1.02)',offset:.35},{transform:'none'}],{d:420});
+  }
+  const left=sdLeft();sbtn.disabled=false;
+  if(left.length){sbtn.textContent=`Send to ${left.length} more`;return}
+  sent=true;sqr.hidden=true;
+  const names=[...sl.children].map(r=>r.querySelector('b').textContent);
+  const list=names.length>1?names.slice(0,-1).join(', ')+' and '+names.at(-1):names[0];
+  const t='Albums sent',st=`${list} got their photos.`;
+  if(instant){sdt.textContent=t;sds.textContent=st}else{await wait(300,{dead:false,timers:[]});swap(sdt,t);swap(sds,st)}
+  sbtn.textContent='Done';
+}
+function sendAll(instant){if(sent)return show('hub');return sendTo(sdLeft(),instant)}
+sbtn.addEventListener('click',()=>sent?sendAll():share());
+sl.addEventListener('click',e=>{const r=e.target.closest('.sd-r');if(r)share(false,r)});
+// send: Send opens the iOS share sheet; people, group and Messages open a compose step. The QR sheet is for friends standing right there.
+const sqr=$('.sd-qr'),iscrim=$('.ios-scrim'),isheet=$('.ios-sheet'),qsheet=$('.qr-sheet');
+function sheetOpen(el,instant){
+  iscrim.hidden=el.hidden=false;
+  if(!instant){A(iscrim,[{opacity:0},{opacity:1}],{d:200});A(el,[{transform:'translateY(100%)'},{transform:'none'}],{d:420})}
+  el.querySelector('button').focus({preventScroll:true});
+}
+function sheetClose(){
+  const el=[isheet,qsheet,imsheet].find(x=>!x.hidden);if(!el)return Promise.resolve();
+  A(iscrim,[{opacity:1},{opacity:0}],{d:180});
+  return A(el,[{transform:'none'},{transform:'translateY(100%)'}],{d:280,e:IO}).then(()=>{iscrim.hidden=el.hidden=true});
+}
+let shOne=null;
+function share(instant,one){
+  shOne=one||null;
+  const rows=one?[one]:sdLeft(),nm=one?.querySelector('b').textContent;
+  $('.ios-t b').innerHTML=one?`${nm}’s album · ${one.querySelector('.n').textContent}`:`Mexico City · <span class="ios-n">${rows.length}</span> albums`;
+  $('.ios-ppl').innerHTML=(one?'':`<button type="button" data-s="group"><span class="ios-g">${rows.length}</span>Mexico City</button>`)+rows.map(r=>`<button type="button" data-s="person" data-f="${r.dataset.f}">${r.querySelector('img').outerHTML}${r.querySelector('b').textContent}</button>`).join('');
+  sheetOpen(isheet,instant);
+}
+isheet.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+  if(b.classList.contains('ios-x'))return sheetClose();
+  const how=b.dataset.s;
+  if(how==='group')return imOpen(['group']);
+  if(how==='person')return imOpen([b.dataset.f]);
+  if(how==='Messages'||how==='Mail')return imOpen(shOne?[shOne.dataset.f]:[],how==='Mail'?'New Mail':'New Message');
+  if(shOne&&how==='AirDrop'){const r=shOne;return sheetClose().then(()=>{toast(`AirDropped to ${r.querySelector('b').textContent}`);sendTo([r])})}
+  sheetClose().then(()=>{if(how==='copy')return toast('Link copied. Paste it in your group chat');sendAll()})});
+// compose: recipients are prefilled from what was tapped, but nothing sends until the user taps the arrow
+const imsheet=$('.im-sheet');let imTo=[];
+function imRender(){
+  const left=sdLeft(),nm=k=>k==='group'?'Mexico City group':NM[k];
+  $('.im-chips').innerHTML=imTo.map(k=>`<button type="button" class="im-chip" data-rm="${k}" aria-label="Remove ${nm(k)}">${nm(k)}<svg viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M2 2l6 6M8 2L2 8"/></svg></button>`).join('');
+  const sug=imTo.includes('group')?[]:[['group',`<span class="ios-g">${left.length}</span>`,'Mexico City',`Group chat · ${left.length} people`],...left.filter(r=>!imTo.includes(r.dataset.f)).map(r=>[r.dataset.f,r.querySelector('img').outerHTML,r.querySelector('b').textContent,'iMessage'])];
+  $('.im-sug').innerHTML=sug.map(([k,av,n,sub])=>`<button type="button" data-add="${k}">${av}<span>${n}<small>${sub}</small></span></button>`).join('');
+  $('.im-hint').hidden=!sug.length;$('.im-send').disabled=!imTo.length;
+}
+function imOpen(to,title='New Message'){
+  imTo=to;$('.im-ttl').textContent=title;$('.im-body').innerHTML='';imRender();
+  isheet.hidden=true;imsheet.hidden=false;
+  A(imsheet,[{transform:'translateY(100%)'},{transform:'none'}],{d:420});
+  (imTo.length?$('.im-send'):imsheet.querySelector('.im-sug button')).focus({preventScroll:true});
+}
+imsheet.addEventListener('click',async e=>{const b=e.target.closest('button');if(!b)return;
+  if(b.classList.contains('im-x'))return sheetClose();
+  if(b.dataset.rm){imTo=imTo.filter(k=>k!==b.dataset.rm);return imRender()}
+  if(b.dataset.add){imTo=b.dataset.add==='group'?['group']:[...imTo,b.dataset.add];return imRender()}
+  if(b.classList.contains('im-send')&&imTo.length){
+    const rows=imTo.includes('group')?sdLeft():sdLeft().filter(r=>imTo.includes(r.dataset.f));
+    b.disabled=true;$('.im-sug').innerHTML='';$('.im-hint').hidden=true;
+    const bub=document.createElement('div');bub.className='im-out';bub.innerHTML='<img src="img/zocalo.jpg" alt=""><span>Your Mexico City photos<small>picmate.app</small></span>';
+    $('.im-body').append(bub);A(bub,[{opacity:0,transform:'translateY(40px) scale(.9)'},{opacity:1,transform:'none'}],{d:360,e:POP});
+    await wait(700,{dead:false,timers:[]});await sheetClose();sendTo(rows);
+  }});
+sqr.addEventListener('click',()=>sheetOpen(qsheet));
+$('.qr-done').addEventListener('click',sheetClose);
+iscrim.addEventListener('click',sheetClose);
+addEventListener('keydown',e=>{if(e.key==='Escape')sheetClose()});
+
+
+
+
+
+
+// home hub and group vote: both friends picked shot 2, so it always wins; Diego's vote only changes the count
+let vpick='s2',vdone=false;
+const vh=$('#vote .h-hero>img'),vcap=$('#vote .h-pcap'),vcta=$('#vote .cta'),vscrim=$('#vote .h-scrim'),vsheet=$('#vote .h-sheet');
+function vsel(s){vpick=s;$$('#vote .h-shot').forEach(b=>{const on=b.dataset.s===s;b.classList.toggle('h-on',on);b.setAttribute('aria-pressed',on)});
+  vh.className='h-'+s;vcap.textContent=`Shot ${s[1]} of 3`;vcta.textContent=`Vote for shot ${s[1]}`;A(vh,[{opacity:.5},{opacity:1}],{d:260})}
+$$('#vote .h-shot').forEach(b=>b.addEventListener('click',()=>{if(!vdone)vsel(b.dataset.s)}));
+function hsheet(open,instant){
+  if(open){vscrim.hidden=vsheet.hidden=false;if(!instant){A(vscrim,[{opacity:0},{opacity:1}],{d:200});A(vsheet,[{transform:'translateY(100%)'},{transform:'none'}],{d:380})}vsheet.querySelector('.h-sb2').focus({preventScroll:true});return}
+  A(vscrim,[{opacity:1},{opacity:0}],{d:180});A(vsheet,[{transform:'none'},{transform:'translateY(100%)'}],{d:260,e:IO}).then(()=>{vscrim.hidden=vsheet.hidden=true});
+}
+$('#vote .h-alt').addEventListener('click',()=>hsheet(true));
+vscrim.addEventListener('click',()=>hsheet(false));
+vsheet.querySelector('.h-sb2').addEventListener('click',()=>hsheet(false));
+vsheet.querySelector('.h-sb1').addEventListener('click',()=>{hsheet(false);hiddenN=1;phid();toast('Hidden. You can undo it in your profile')});
+function votedInit(){
+  const n=vpick==='s2'?3:2,ppl=['marcus','tyler',...(vpick==='s2'?['diego']:[])],tags=$$('#voted .h-tag');
+  $('#voted .h-pcap').lastChild.textContent=`Kept · ${n} votes`;
+  $('#voted .h-hav').innerHTML='<span class="h-avs">'+ppl.map(img).join('')+'</span>';
+  tags[0].textContent=vpick==='s1'?'1 vote':'0 votes';tags[1].textContent=vpick==='s3'?'1 vote':'0 votes';
+}
+vcta.addEventListener('click',async()=>{
+  if(vdone)return show('voted');
+  vdone=true;vcta.disabled=true;
+  const d=$('#vote .h-vf:not(.h-ok)');d.classList.add('h-ok');d.insertAdjacentHTML('beforeend','<i>'+CHECK+'</i>');
+  A(d.querySelector('i'),[{transform:'scale(0)'},{transform:'none'}],{d:380,e:POP});
+  $('#vote .h-who small').textContent='3 of 3 voted';
+  await wait(800,{dead:false,timers:[]});
+  votedInit();show('voted');vcta.disabled=false;vcta.textContent='See result';
+  const r=$('#hub [data-a="vote"]');r.querySelector('b').textContent='Shot 2 kept';r.querySelector('small').textContent='Mexico City · everyone voted';
+  r.querySelector('.h-chip').className='h-chip';r.querySelector('.h-chip').textContent='Result';
+});
+$('#voted .cta').addEventListener('click',()=>show('hub'));
+$('#hub').addEventListener('click',e=>{const a=e.target.closest('[data-a]')?.dataset.a;if(!a)return;
+  if(a==='vote')return show(vdone?'voted':'vote');
+  if(a==='me')return show('profile');
+  if(a==='new'){show('find');if(!list.children.length)scan();return}
+  if(a==='recap')return rcOpen(e.target.closest('[data-t]').dataset.t);
+  if(a==='foryou'){albumFavs();return show('foryou')}
+  if(a==='review')return show('review');
+  if(a==='spot-no'){spotGone();return toast('Got it. We won’t ask about these again')}
+  if(a==='spot-yes'){spotGone();show('sort');return sortRun('Oaxaca',486,['marcus','tyler','josh','diego'])}
+  toast({name:'Naming works like in onboarding',kevin:'Kevin’s album opens here',new:'A new trip starts with finding trips'}[a])});
+
+
+// profile: the hidden-photos row reflects what was hidden from the vote
+let hiddenN=0;const prh=$('#profile [data-a="hid"]'),prIc=prh.firstElementChild.outerHTML;
+function phid(){
+  prh.disabled=!hiddenN;prh.querySelector('.h-chip').hidden=!hiddenN;
+  prh.firstElementChild.outerHTML=hiddenN?'<img class="h-th" src="img/lucha.jpg" alt="">':prIc;
+  prh.querySelector('b').textContent=hiddenN?'1 hidden photo':'No hidden photos';
+  prh.querySelector('small').textContent=hiddenN?'From lucha libre night':'Photos you hide show up here';
+}
+$('#profile').addEventListener('click',e=>{
+  const sg=e.target.closest('.p-seg button');
+  if(sg){$$('#profile .p-seg button').forEach(b=>b.setAttribute('aria-pressed',b===sg));return}
+  const a=e.target.closest('[data-a]')?.dataset.a;if(!a)return;
+  if(a==='hid'){hiddenN=0;phid();return toast('Back in everyone’s albums')}
+  toast({face:'Retake your face photo here',notif:'Notification settings open here',look:'Light, dark or match phone'}[a]);
+});
+
+
+// sign up: any 10-digit number and any 6-digit code go through
+const uph=$('#u-tel'),uotp=$('#u-otp'),ufirst=$('#u-first');
+const telFmt=d=>d.length<4?d:d.length<7?`(${d.slice(0,3)}) ${d.slice(3)}`:`(${d.slice(0,3)}) ${d.slice(3,6)}-${d.slice(6)}`;
+const ufocus=el=>setTimeout(()=>el.focus({preventScroll:true}),reduce?0:520);
+$('#up-welcome .u-p').addEventListener('click',()=>{show('up-phone');ufocus(uph)});
+$('#up-welcome .u-a').addEventListener('click',()=>{$('#up-name .back').dataset.to='up-welcome';show('up-name');ufocus(ufirst)});
+uph.addEventListener('input',()=>{const d=uph.value.replace(/\D/g,'').slice(0,10);uph.value=telFmt(d);$('#up-phone .cta').disabled=d.length<10});
+$('#up-phone').addEventListener('submit',e=>{e.preventDefault();if($('#up-phone .cta').disabled)return;
+  $('#up-code .u-sub b').textContent=uph.value;$('#profile .p-p').textContent=uph.value;uotp.value='';udraw();show('up-code');ufocus(uotp)});
+function udraw(){const v=uotp.value,f=document.activeElement===uotp;
+  $$('#up-code .u-d').forEach((d,i)=>{d.textContent=v[i]||'';d.classList.toggle('u-on',f&&i===Math.min(v.length,5))});$('#up-code .cta').disabled=v.length<6}
+uotp.addEventListener('input',()=>{uotp.value=uotp.value.replace(/\D/g,'').slice(0,6);udraw();if(uotp.value.length===6)setTimeout(()=>$('#up-code').requestSubmit(),250)});
+uotp.addEventListener('focus',udraw);uotp.addEventListener('blur',udraw);
+$('#up-code').addEventListener('submit',e=>{e.preventDefault();if(uotp.value.length<6||$('#up-code').hidden)return;
+  $('#up-name .back').dataset.to='up-code';uotp.blur();show('up-name');ufocus(ufirst)});
+ufirst.addEventListener('input',()=>$('#up-name .cta').disabled=!ufirst.value.trim());
+$('#up-name').addEventListener('submit',e=>{e.preventDefault();const v=ufirst.value.trim();if(!v)return;
+  const n=v[0].toUpperCase()+v.slice(1);$('#hub .h-hi').textContent=`Good evening, ${n}`;$('#profile .p-n').textContent=n;ufirst.blur();show('hiw')});
+
+
+// swipe through a trip: right = favorite, left = put back (stays in the trip), up = send to the people in the chips
+const DECK=[['zocalo','Zócalo · Sun 4:12 PM',['marcus','tyler','andre','josh']],['teotihuacan','Teotihuacan · Sat 10:40 AM',['tyler','andre']],
+  ['taqueria','Condesa · Fri 11:02 PM',['tyler','josh']],['reforma','Reforma · Sun 9:15 AM',['marcus','tyler','andre','josh']],
+  ['churros','El Moro · Sat 8:30 PM',['marcus','tyler','andre']],['xochimilco','Xochimilco · Sat 2:05 PM',['tyler','josh']],
+  ['revolucion','Monumento · Fri 7:20 PM',['marcus','andre']],['garibaldi','Garibaldi · Sun 12:40 AM',['marcus','tyler','josh']],
+  ['antropologia','Anthropology museum · Thu 1:10 PM',['andre','josh']],['taxi','Taxi home · Sun 2:14 AM',['marcus','tyler','andre','josh']],
+  ['bellasartes','Bellas Artes · Thu 11:30 AM',['andre']],['globo','Balloon ride · Sat 6:45 AM',['josh']]];
+const NM={marcus:'Marcus',tyler:'Tyler',andre:'Andre',josh:'Josh',kevin:'Kevin'};
+const SW_HEART='<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg>';
+const SW_UP='<svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 14.5v-11M4.5 8L9 3.5 13.5 8"/></svg>';
+const SW_X='<svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M2.5 2.5l7 7M9.5 2.5l-7 7"/></svg>';
+const swDeck=$('.sw-deck'),swCh=$('.sw-ch'),swMenu=$('.sw-menu'),swSend=$('.sw-send');
+const swNames=a=>a.length>1?a.slice(0,-1).map(p=>NM[p]).join(', ')+' and '+NM[a.at(-1)]:NM[a[0]];
+let swI=0,swN=12,swPpl=[],swBusy=false;
+function swRender(){
+  swDeck.innerHTML=[2,1,0].map(d=>{const [im,cap]=DECK[(swI+d)%DECK.length];return `<div class="sw-c" style="--z:${d}"${d?' aria-hidden="true"':''}>${img(im)}<span class="sw-cap">${cap}</span><span class="sw-st f">${SW_HEART}Favorite</span><span class="sw-st b">Put back</span><span class="sw-st s">${SW_UP}<span class="sw-sn"></span></span></div>`}).join('');
+  swPpl=[...DECK[swI%DECK.length][2]];swChips();
+  $('.sw-n').textContent=`${swN} of 312`;$('.sw-bar i').style.width=(swN/312*100)+'%';swDrag(swDeck.lastElementChild);
+}
+function swChips(){
+  swMenu.hidden=true;
+  swCh.innerHTML=swPpl.map(p=>`<span class="sw-chip">${img(p)}${NM[p]}<button type="button" data-rm="${p}" aria-label="Remove ${NM[p]}">${SW_X}</button></span>`).join('')+'<button type="button" class="sw-add" aria-haspopup="menu">+ Add</button>';
+  const n=swPpl.length;swSend.disabled=!n;swSend.innerHTML=n?`Send to ${n}${SW_UP}`:'Add someone to send';
+  const sn=swDeck.lastElementChild?.querySelector('.sw-sn');if(sn)sn.textContent=n?`Send to ${n}`:'Send';
+}
+swCh.addEventListener('click',e=>{
+  const rm=e.target.closest('[data-rm]');
+  if(rm){swPpl=swPpl.filter(p=>p!==rm.dataset.rm);const chip=rm.parentElement;rm.disabled=true;A(chip,[{opacity:1,transform:'none'},{opacity:0,transform:'scale(.8)'}],{d:160}).then(swChips);return}
+  if(e.target.closest('.sw-add')){
+    if(!swMenu.hidden){swMenu.hidden=true;return}
+    const rest=Object.keys(NM).filter(p=>!swPpl.includes(p));
+    if(!rest.length)return toast('Everyone’s already in');
+    swMenu.innerHTML=rest.map(p=>`<button type="button" role="menuitem" data-add="${p}">${img(p)}${NM[p]}</button>`).join('');
+    swMenu.hidden=false;A(swMenu,[{opacity:0,transform:'translateY(6px)'},{opacity:1,transform:'none'}],{d:200});swMenu.querySelector('button').focus({preventScroll:true});
+  }
+});
+swMenu.addEventListener('click',e=>{const b=e.target.closest('[data-add]');if(!b)return;swPpl.push(b.dataset.add);swChips();A(swCh.children[swPpl.length-1],[{opacity:0,transform:'scale(.8)'},{opacity:1,transform:'none'}],{d:260,e:POP})});
+async function swGo(dir){
+  if(swBusy)return;
+  const c=swDeck.lastElementChild;
+  if(dir==='s'&&!swPpl.length){swSpring(c);return toast('Add someone to send it to')}
+  swBusy=true;swMenu.hidden=true;
+  const from=c.style.transform||'none',sent=[...swPpl];
+  c.querySelectorAll('.sw-st').forEach(t=>t.style.opacity=t.classList.contains(dir)?1:0);
+  const to=dir==='f'?'translate(460px,30px) rotate(16deg)':dir==='b'?'translate(-460px,30px) rotate(-16deg)':'translate(0,-720px) rotate(-2deg)';
+  if(!reduce&&from==='none')await A(c,[{transform:'none'},{transform:dir==='s'?'translateY(-14px)':`translateX(${dir==='f'?14:-14}px)`}],{d:140});
+  await A(c,[{transform:from==='none'?(dir==='s'?'translateY(-14px)':`translateX(${dir==='f'?14:-14}px)`):from},{transform:to}],{d:380,e:'cubic-bezier(.4,0,.2,1)'});
+  if(dir==='s')toast(`Sent to ${swNames(sent)}`);
+  swI++;swN++;swRender();
+  const [b1,t]=[swDeck.children[1],swDeck.lastElementChild];
+  A(t,[{transform:'translateY(20px) scale(.95)'},{transform:'none'}],{d:320});
+  A(b1,[{transform:'translateY(40px) scale(.9)'},{transform:'translateY(20px) scale(.95)'}],{d:320});
+  swBusy=false;
+}
+function swSpring(c){const from=c.style.transform||'none';c.style.transform='';c.querySelectorAll('.sw-st').forEach(t=>t.style.opacity='');A(c,[{transform:from},{transform:'none'}],{d:380,e:POP})}
+function swDrag(c,go=swGo,allowUp=true){
+  let st=null;
+  c.addEventListener('pointerdown',e=>{if(swBusy)return;c.getAnimations().forEach(a=>a.cancel());st={x:e.clientX,y:e.clientY,dx:0,dy:0};c.setPointerCapture(e.pointerId)});
+  c.addEventListener('pointermove',e=>{if(!st)return;const k=S();st.dx=(e.clientX-st.x)/k;st.dy=(e.clientY-st.y)/k;
+    c.style.transform=`translate(${st.dx}px,${st.dy}px) rotate(${st.dx/22}deg)`;
+    const up=allowUp&&-st.dy>Math.abs(st.dx);
+    c.querySelector('.sw-st.f').style.opacity=up?0:Math.max(0,st.dx/110);
+    c.querySelector('.sw-st.b').style.opacity=up?0:Math.max(0,-st.dx/110);
+    c.querySelector('.sw-st.s').style.opacity=up?Math.max(0,-st.dy/110):0});
+  const end=()=>{if(!st)return;const {dx,dy}=st;st=null;
+    if(allowUp&&-dy>110&&-dy>Math.abs(dx))return go('s');if(dx>110)return go('f');if(dx<-110)return go('b');swSpring(c)};
+  c.addEventListener('pointerup',end);c.addEventListener('pointercancel',end);
+}
+$$('#swipe [data-go]').forEach(b=>b.addEventListener('click',()=>swGo(b.dataset.go)));
+swRender();
+// photos of you
+// filter by sender: tap faces to pick one or more friends; none picked shows everyone
+const FYN={andre:21,tyler:14,marcus:9,josh:4},fySel=new Set(),fyWho=$('.fy-who'),fyBtn=$('.fy-save');
+$$('.fy-p').forEach(p=>p.dataset.by=p.querySelector('i img').getAttribute('src').slice(4,-4));
+const fyN=()=>fySel.size?[...fySel].reduce((t,k)=>t+FYN[k],0):48;
+function fyApply(){
+  const on=fySel.size>0,ks=[...fySel];fyWho.classList.toggle('fy-on',on);
+  $$('.fy-f').forEach(b=>b.setAttribute('aria-pressed',fySel.has(b.dataset.by)));
+  $$('.fy-p').forEach(p=>{const was=p.hidden;p.hidden=on&&!fySel.has(p.dataset.by);if(was&&!p.hidden)A(p,[{opacity:0,transform:'scale(.96)'},{opacity:1,transform:'none'}],{d:240})});
+  const nm=ks.map(k=>NM[k]),list=nm.length>1?nm.slice(0,-1).join(', ')+' and '+nm.at(-1):nm[0];
+  $('.fy-fl').hidden=!on;$('.fy-fl span').textContent=on?`${fyN()} photos from ${list}`:'';
+  fyBtn.disabled=false;fyBtn.textContent=on?`Save these ${fyN()}`:'Save all 48';
+}
+fyWho.addEventListener('click',e=>{const b=e.target.closest('.fy-f');if(!b)return;const k=b.dataset.by;fySel.has(k)?fySel.delete(k):fySel.add(k);fyApply()});
+$('.fy-clr').addEventListener('click',()=>{fySel.clear();fyApply()});
+fyBtn.addEventListener('click',()=>{if(fyBtn.disabled)return;const n=fyN();fyBtn.disabled=true;fyBtn.innerHTML=CHECK.replace('<svg','<svg width="16" height="16"')+'Saved';toast(`${n} photos saved to your camera roll`)});
+// hub: spotted-trip widget
+function spotGone(){const w=$('.h-spot');if(!w)return;const h=w.offsetHeight;A(w,[{height:h+'px',opacity:1},{height:'0px',opacity:0,paddingTop:'0px',paddingBottom:'0px'}],{d:300}).then(()=>{w.remove()})}
+
+// review photos sent to you: right = favorite, left = next; Pause keeps your place, the hub card resumes it
+const RV=[['teotihuacan','Teotihuacan · Sat 10:40 AM','tyler'],['churros','El Moro · Sat 8:30 PM','andre'],['calle','Coyoacán · Thu 3:20 PM','tyler'],
+  ['lucha','Arena México · Fri 9:50 PM','andre'],['casaazul','Casa Azul · Thu 12:15 PM','josh'],['revolucion','Monumento · Fri 7:20 PM','tyler'],
+  ['taxi','Taxi home · Sun 2:14 AM','andre'],['garibaldi','Garibaldi · Sun 12:40 AM','marcus'],['reforma','Reforma · Sun 9:15 AM','andre'],
+  ['parque','Parque México · Sat 9:05 AM','andre'],['globo','Balloon ride · Sat 6:45 AM','tyler'],['chapultepec','Chapultepec · Thu 4:30 PM','marcus']];
+const RV_TOTAL=48,rvDeck=$('.rv-deck');
+let rvI=0,rvN=RV_TOTAL-RV.length,rvFav=7,rvFavs=new Set(),rvDone=false;
+function rvRender(){
+  rvDeck.innerHTML=[2,1,0].map(d=>{const [im,cap,by]=RV[Math.min(rvI+d,RV.length-1)];return d&&rvI+d>=RV.length?'':`<div class="sw-c" style="--z:${d}"${d?' aria-hidden="true"':''}>${img(im)}<span class="sw-cap">${cap}</span><span class="rv-by">${img(by)}From ${NM[by]}</span><span class="sw-st f">${SW_HEART}Favorite</span><span class="sw-st b">Next</span><span class="sw-st s"></span></div>`}).join('');
+  $('.rv-n').textContent=`${rvN} of ${RV_TOTAL}`;$('.rv-bar').style.width=rvN/RV_TOTAL*100+'%';
+  $('.rv-fav').innerHTML=`${SW_HEART.replace('<svg','<svg width="14" height="14" style="vertical-align:-2px;margin-right:4px"')}${rvFav} favorite${rvFav===1?'':'s'} so far`;
+  swDrag(rvDeck.lastElementChild,rvGo,false);
+}
+function hubResume(){
+  const r=$('#hub .h-resume');
+  if(rvDone){r.dataset.a='foryou';r.querySelector('.rs-eye').textContent='All caught up · Mexico City';r.querySelector('b').textContent='48 photos of you';r.querySelector('.rs-sub').textContent=`${rvFav} favorites`;r.querySelector('.rs-go').textContent='Open';r.querySelector('.rs-bar i').style.width='100%';return}
+  r.querySelector('.rs-sub').textContent=`${rvN} of ${RV_TOTAL} seen`;r.querySelector('.rs-bar i').style.width=rvN/RV_TOTAL*100+'%';
+}
+function albumFavs(){
+  $('.fy-s').textContent=`From Mexico City, sent by 4 friends · ${rvFav} favorites`;
+  $$('.fy-p').forEach(p=>{const n=p.querySelector('img').getAttribute('src').slice(4,-4);if(rvFavs.has(n)&&!p.querySelector('.fy-h'))p.insertAdjacentHTML('beforeend',`<b class="fy-h">${SW_HEART}</b>`)});
+}
+async function rvGo(dir){
+  if(swBusy||rvDone)return;swBusy=true;
+  const c=rvDeck.lastElementChild,from=c.style.transform||'none',im=RV[rvI][0];
+  c.querySelectorAll('.sw-st').forEach(t=>t.style.opacity=t.classList.contains(dir)?1:0);
+  const nudge=`translateX(${dir==='f'?14:-14}px)`;
+  if(!reduce&&from==='none')await A(c,[{transform:'none'},{transform:nudge}],{d:140});
+  await A(c,[{transform:from==='none'?nudge:from},{transform:dir==='f'?'translate(460px,30px) rotate(16deg)':'translate(-460px,30px) rotate(-16deg)'}],{d:380,e:'cubic-bezier(.4,0,.2,1)'});
+  if(dir==='f'){rvFav++;rvFavs.add(im)}
+  rvI++;rvN++;swBusy=false;
+  if(rvN>=RV_TOTAL){rvDone=true;hubResume();albumFavs();show('foryou');return toast(`All caught up · ${rvFav} favorites`)}
+  rvRender();
+  const t=rvDeck.lastElementChild,b1=rvDeck.children[rvDeck.children.length-2];
+  A(t,[{transform:'translateY(20px) scale(.95)'},{transform:'none'}],{d:320});
+  if(b1&&b1!==t)A(b1,[{transform:'translateY(40px) scale(.9)'},{transform:'translateY(20px) scale(.95)'}],{d:320});
+}
+$$('#review [data-rv]').forEach(b=>b.addEventListener('click',()=>rvGo(b.dataset.rv)));
+$('.rv-pause').addEventListener('click',()=>{hubResume();show('hub');toast(`Paused at ${rvN} of ${RV_TOTAL}`)});
+$('.rv-all').addEventListener('click',()=>{albumFavs();show('foryou')});
+rvRender();
+
+// trip recaps: 5 slides, 4s each; pause button, tap left/right to skip, end slide leads into the photos
+const RTRIPS={
+  mx:{name:'Mexico City',dates:'Mar 14–18',n:'1,204',days:'5 days',cover:'zocalo',bg:'teotihuacan',facts:['5 friends','9 neighborhoods','3 sunsets'],ppl:[['andre',412],['tyler',288],['marcus',251]],best:['lucha','Lucha libre night',11],grid:['teotihuacan','churros','xochimilco','garibaldi']},
+  lp:{name:'Lake Perry',dates:'Feb 2',n:'86',days:'one day',cover:'xochimilco',bg:'parque',facts:['3 friends','1 boat','0 fish'],ppl:[['kevin',51],['tyler',40],['marcus',33]],best:['breakfast','Breakfast before the boat',6],grid:['xochimilco','parque','breakfast','globo']},
+  au:{name:'Austin',dates:'Dec 28–30',n:'143',days:'3 days',cover:'rooftop',bg:'calle',facts:['3 friends','2 rooftops','1 birthday'],ppl:[['josh',97],['kevin',80],['andre',61]],best:['cake','Birthday cake at midnight',9],grid:['rooftop','cake','taqueria','taxi']}};
+const RC_D=4000,RC_PAUSE='<svg width="16" height="16" viewBox="0 0 14 14" fill="currentColor" aria-hidden="true"><rect x="2.5" y="2" width="3" height="10" rx="1"/><rect x="8.5" y="2" width="3" height="10" rx="1"/></svg>',RC_PLAY='<svg width="16" height="16" viewBox="0 0 10 10" fill="currentColor" aria-hidden="true"><path d="M2 1.2v7.6L8.6 5z"/></svg>';
+const rcSt=$('.rc-st'),rcBars=$('.rc-bars'),rcP=$('.rc-p');
+let rcT='mx',rcI=0,rcE=0,rcLast=0,rcPaused=false,rcRaf=0,rcKb=null;
+function rcSlides(T){
+  const max=T.ppl[0][1];
+  return [`<div class="rc-s rc-img">${img(T.cover)}<div class="rc-tx"><p class="rc-eye">Trip recap</p><h2>${T.name}</h2><p>${T.dates}</p></div></div>`,
+  `<div class="rc-s rc-img">${img(T.bg)}<div class="rc-tx rc-mid"><b class="rc-big">${T.n}</b><p>photos in ${T.days}</p><p class="rc-chips">${T.facts.map(x=>`<span>${x}</span>`).join('')}</p></div></div>`,
+  `<div class="rc-s rc-cream"><div class="rc-tx"><p class="rc-eye">Who you were with most</p>${T.ppl.map(([f,n])=>`<div class="rc-pr">${img(f)}<span><b>${NM[f]}</b><small>${n} photos together</small></span><i style="--w:${n/max}"></i></div>`).join('')}</div></div>`,
+  `<div class="rc-s rc-img">${img(T.best[0])}<div class="rc-tx"><span class="rc-pill">Group favorite</span><h3>${T.best[1]}</h3><p>${SW_HEART}${T.best[2]} favorites</p></div></div>`,
+  `<div class="rc-s rc-end"><div class="rc-grid">${T.grid.map(img).join('')}</div><h3>That’s ${T.name}</h3><p>${T.n} photos, shared with everyone in them</p><div class="rc-acts"><button type="button" class="rc-go">Go through the photos</button><button type="button" class="rc-again">Watch again</button></div></div>`].join('');
+}
+function rcGo(i){
+  rcI=i;rcE=0;const sl=[...rcSt.children],bars=[...rcBars.querySelectorAll('i')];
+  sl.forEach((x,j)=>x.hidden=j!==i);bars.forEach((b,j)=>b.style.width=j<i||(j===i&&i===sl.length-1)?'100%':'0');
+  $('#recap').classList.toggle('rc-light',i===2);
+  $('.rc-prev').hidden=$('.rc-next').hidden=i===sl.length-1;
+  rcKb?.cancel();rcKb=null;const im=sl[i].querySelector(':scope>img');
+  if(im&&!reduce){rcKb=im.animate([{transform:'scale(1)'},{transform:'scale(1.08)'}],{duration:RC_D,fill:'forwards'});if(rcPaused)rcKb.pause()}
+  if(!reduce)A(sl[i],[{opacity:0},{opacity:1}],{d:260});
+  if(i===sl.length-1)sl[i].querySelector('.rc-go').focus({preventScroll:true});
+}
+function rcTick(ts){
+  const dt=Math.min(100,ts-rcLast);rcLast=ts;
+  if(!rcPaused&&rcI<4){rcE+=dt;rcBars.querySelectorAll('i')[rcI].style.width=Math.min(1,rcE/RC_D)*100+'%';if(rcE>=RC_D)rcGo(rcI+1)}
+  rcRaf=requestAnimationFrame(rcTick);
+}
+function rcPause(p){rcPaused=p;rcP.innerHTML=p?RC_PLAY:RC_PAUSE;rcP.setAttribute('aria-label',p?'Play':'Pause');p?rcKb?.pause():rcKb?.play()}
+function rcOpen(t,instant){
+  rcT=t;const T=RTRIPS[t];rcSt.innerHTML=rcSlides(T);rcBars.innerHTML='<span><i></i></span>'.repeat(5);$('.rc-ttl').textContent=T.name;
+  rcPause(false);show('recap',instant);rcGo(0);cancelAnimationFrame(rcRaf);rcLast=performance.now();rcRaf=requestAnimationFrame(rcTick);
+}
+function rcStop(){cancelAnimationFrame(rcRaf);rcKb?.cancel();rcKb=null}
+rcP.addEventListener('click',()=>rcPause(!rcPaused));
+$('.rc-x').addEventListener('click',()=>{rcStop();show('hub')});
+$('.rc-prev').addEventListener('click',()=>rcGo(Math.max(0,rcI-1)));
+$('.rc-next').addEventListener('click',()=>{if(rcI<4)rcGo(rcI+1)});
+rcSt.addEventListener('click',e=>{
+  if(e.target.closest('.rc-again'))return rcGo(0);
+  if(e.target.closest('.rc-go')){if(rcT!=='mx')return toast('Open Mexico City to try swiping');rcStop();show('swipe')}});
+// screens: push forward, slide back
+const ORDER=['up-welcome','up-phone','up-code','up-name','hiw','access','find','sort','names','send','hub','vote','voted','profile','recap','swipe','review','foryou'];
+// a quick there-and-back must not let the first slide-out hide the screen you returned to
+let showCur;
+function show(id,instant){
+  const a=$('.scr:not([hidden])'),b=$('#'+id);if(a===b)return;
+  const fwd=ORDER.indexOf(id)>ORDER.indexOf(a.id);b.hidden=false;showCur=id;
+  if(a.id==='hiw'){tk.dead=true;tk.timers.forEach(clearTimeout);stages.forEach(reset)}
+  if(a.id==='find'){ftk.dead=true;ftk.timers.forEach(clearTimeout)}
+  if(a.id==='sort'){stk.dead=true;stk.timers.forEach(clearTimeout)}
+  if(id==='hiw')play(cur);
+  if(id==='access')accessIn();
+  if(instant||reduce){a.hidden=true;return}
+  b.animate([{transform:`translateX(${fwd?100:-30}%)`},{transform:'none'}],{duration:500,easing:OUT});
+  a.animate([{transform:'none',opacity:1},{transform:`translateX(${fwd?-30:100}%)`,opacity:fwd?.5:1}],{duration:500,easing:OUT}).finished.then(()=>{if(showCur!==a.id)a.hidden=true});
+}
+$$('.back').forEach(b=>b.addEventListener('click',()=>show(b.dataset.to)));
+function accessIn(){
+  $$('.at').forEach((t,i)=>A(t,[{opacity:0,transform:'translateY(14px)'},{opacity:1,transform:'none'}],{d:560,delay:150+i*50}));
+}
+const asc=$('.ascrim');
+function alertBox(open){
+  if(!open)return A(asc,[{opacity:1},{opacity:0}],{d:180}).then(()=>{asc.hidden=true},()=>{});
+  asc.hidden=false;
+  A(asc,[{opacity:0},{opacity:1}],{d:200});
+  A(asc.querySelector('.alert'),[{opacity:0,transform:'scale(1.12)'},{opacity:1,transform:'none'}],{d:300});
+  asc.querySelector('.alert').focus({preventScroll:true});
+}
+$('#allow').addEventListener('click',()=>alertBox(true));
+asc.addEventListener('click',e=>{const a=e.target.closest('button')?.dataset.a;if(!a)return;alertBox(false);
+  if(a==='no')toast('Picmates needs photo access to find trips');else{show('find');scan()}});
+
+
+// #access, #alert, #find, #scanning, #pick and #dates open a state directly, for screenshots and links
+const h=location.hash.slice(1);
+if(!h)show('up-welcome',true);
+if(h.startsWith('signup-')){show('up-'+h.slice(7),true)}
+// #hub, #vote, #vote-hide and #voted open the home hub and the group vote
+if(h.startsWith('profile')){show('profile',true);if(h==='profile-hidden'){hiddenN=1;phid()}}
+if(h==='swipe'||h==='foryou'||h==='review')show(h,true);
+if(h==='recap')rcOpen('mx',true);
+if(h==='hub'||h.startsWith('vote')){show(h==='vote-hide'?'vote':h,true);if(h==='vote-hide')hsheet(true,true);if(h==='voted')votedInit()}
+// #sorting and #sorted show the trip being gone through, mid-way and done
+if(h==='send-share'||h==='send-qr'){show('send',true);sendInit([['marcus','Marcus'],['tyler','Tyler'],['andre','Andre'],['josh','Josh']]);h==='send-qr'?sheetOpen(qsheet,true):share(true)}
+if(h==='send'||h==='sent'){show('send',true);sendInit([['marcus','Marcus'],['tyler','Tyler'],['andre','Andre'],['josh','Josh']]);if(h==='sent')sendAll(true)}
+if(h.startsWith('names')){show('names',true);curPeople=['marcus','tyler','andre','josh','diego'];curTotal=1204;namesInit(curPeople);const B=[...nrow.children];
+  if(h==='names-typing'){nset(B[0],'Marcus',false);nset(B[1],'Tyler',false);npick(B[2]);ninp.value='Andre';nok.disabled=false;ninp.focus()}
+  if(h==='names-done'){B.slice(0,4).forEach((b,i)=>nset(b,['Marcus','Tyler','Andre','Josh'][i],false));npick(null)}}
+if(h==='sorting'||h==='sorted'){show('sort',true);sortRun('Mexico City',1204,['marcus','tyler','andre','josh','diego'],true,h==='sorting')}
+if(h==='access'||h==='alert'){show('access',true);if(h==='alert')alertBox(true);$('#access').getAnimations({subtree:true}).forEach(a=>a.finish())}
+if(['find','scanning','pick','dates'].includes(h)){
+  show('find',true);
+  scan(h!=='find',h==='scanning').then(()=>{if(h==='pick'||h==='dates')setPick(list.querySelector('.trip'))});
+  if(h==='dates')sheet(true);
+}
+}
+</script>
+<a id="fsExit" href="../picmates.html#prototype" aria-label="Exit full screen and go back to the case study" style="display:none;position:fixed;top:16px;left:16px;z-index:2147483647;align-items:center;gap:8px;height:40px;padding:0 16px 0 12px;border-radius:99px;background:rgba(14,14,14,.82);color:#fff;font:500 14px/1 -apple-system,'Helvetica Neue',system-ui,sans-serif;text-decoration:none;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);box-shadow:0 8px 24px -8px rgba(0,0,0,.5)"><span aria-hidden="true" style="font-size:18px;line-height:1">×</span>Exit full screen</a>
+<script>(()=>{if(!/[?&]fs=1/.test(location.search))return;const a=document.getElementById('fsExit');a.style.display='inline-flex';addEventListener('keydown',e=>{if(e.key==='Escape')location.href=a.href;});})();</script>
+</body>
+</html>

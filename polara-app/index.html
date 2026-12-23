@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Polara app prototype</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#fcf8f3;--sec:#a9b9bd;--mut:#71858b;--bg:#12202a;--card:#1d2c33;--raised:#25363e;--line:rgba(252,248,243,.09);--lime:#d8e694;--sky:#5aa6c7;--olive:#7f8044}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;background:#12202a}
+body{font-family:Outfit,system-ui,sans-serif;color:var(--ink);background:#12202a;display:grid;place-items:center;-webkit-font-smoothing:antialiased}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+button:focus-visible{outline:2px solid var(--lime);outline-offset:2px;border-radius:10px}
+.phone{width:390px;height:844px;border-radius:54px;background:var(--bg);position:relative;overflow:hidden;box-shadow:0 0 0 10px #0a1318,0 0 0 11px #2a3a42,0 40px 80px -30px rgba(0,0,0,.6)}
+.glow{position:absolute;border-radius:50%;filter:blur(70px);pointer-events:none}
+.g1{width:300px;height:300px;left:-120px;top:-110px;background:#1b5f86;opacity:.55}
+.g2{width:260px;height:260px;right:-120px;top:120px;background:var(--olive);opacity:.35}
+.status{position:absolute;top:0;left:0;right:0;height:50px;display:flex;justify-content:space-between;align-items:center;padding:6px 34px 0;font-size:15px;font-weight:500;z-index:5}
+.island{position:absolute;top:11px;left:50%;transform:translateX(-50%);width:120px;height:34px;border-radius:20px;background:#000;z-index:6}
+.screens{position:absolute;inset:50px 0 86px;overflow:hidden}
+.scr{position:absolute;inset:0;overflow-y:auto;padding:12px 20px 24px;opacity:0;visibility:hidden;transform:translateY(8px);transition:opacity .25s,transform .25s,visibility 0s .25s;scrollbar-width:none}
+.scr::-webkit-scrollbar{display:none}
+.scr.on{opacity:1;visibility:visible;transform:none;transition:opacity .25s,transform .25s}
+.top{display:flex;justify-content:space-between;align-items:center;height:40px}
+.logo{display:flex;align-items:center;font-size:24px;font-weight:400;letter-spacing:-.01em}
+.logo svg{width:17px;height:17px;margin:3px 1px 0}
+.av{width:34px;height:34px;border-radius:50%;background:var(--raised);display:grid;place-items:center;font-size:14px;color:var(--lime)}
+h1{font-weight:400;font-size:30px;letter-spacing:-.02em;line-height:1.1;margin-top:18px}
+h1 span{color:var(--sec)}
+h2{font-weight:500;font-size:15px;color:var(--sec);margin:26px 0 10px;display:flex;justify-content:space-between}
+h2 button{color:var(--lime);font-size:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:16px}
+.dev{display:grid;grid-template-columns:1fr 120px;align-items:center;margin-top:20px;overflow:hidden;position:relative}
+.dev b{font-weight:500;font-size:17px;display:block}
+.dev small{color:var(--sec);font-size:13px;display:flex;gap:6px;align-items:center;margin-top:4px}
+.dev .dot{width:7px;height:7px;border-radius:50%;background:var(--lime);box-shadow:0 0 8px var(--lime)}
+.dev img{width:132px;margin:-6px 0 -6px -10px;filter:drop-shadow(0 0 16px rgba(90,166,199,.35))}
+.bat{display:flex;align-items:center;gap:8px;margin-top:12px;font-size:13px;color:var(--sec)}
+.bat i{width:64px;height:6px;border-radius:3px;background:var(--raised);overflow:hidden;display:block}
+.bat i::after{content:"";display:block;height:100%;width:var(--b,87%);background:var(--lime);border-radius:3px}
+.start{width:100%;display:flex;flex-direction:column;align-items:center;margin-top:22px;padding:24px 16px 20px;position:relative}
+.start .ring{width:116px;height:116px}
+.start b{font-weight:500;font-size:19px;margin-top:14px}
+.pair{display:flex;align-items:center;gap:10px;margin-top:10px;font-size:14px;color:var(--sec)}
+.pair .sw{width:28px;height:28px;border-radius:50%;background:var(--raised);display:grid;place-items:center;color:var(--lime)}
+.list{display:grid;gap:8px}
+.row{display:flex;gap:12px;align-items:center;text-align:left;width:100%;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:13px 14px}
+.row .ic{width:40px;height:40px;border-radius:12px;background:var(--raised);display:grid;place-items:center;flex:none;color:var(--lime);font-size:13px;font-weight:500}
+.row div{flex:1;min-width:0}
+.row b{font-weight:500;font-size:15px;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.row small{font-size:13px;color:var(--sec)}
+.row .chev{color:var(--mut)}
+.chip{display:inline-flex;align-items:center;gap:6px;font-size:12px;padding:5px 10px;border-radius:999px;background:rgba(90,166,199,.14);color:#9fd0e6}
+.chip.l{background:rgba(216,230,148,.12);color:var(--lime)}
+.tabs{position:absolute;left:0;right:0;bottom:0;height:86px;display:grid;grid-template-columns:repeat(5,1fr);align-items:start;padding:10px 8px 0;background:rgba(18,32,42,.92);backdrop-filter:blur(14px);border-top:1px solid var(--line);z-index:4}
+.tab{display:flex;flex-direction:column;align-items:center;gap:4px;font-size:11px;color:var(--mut);padding-top:4px}
+.tab svg{width:22px;height:22px}
+.tab.on{color:var(--lime)}
+.tab.talk{margin-top:-24px}
+.tab.talk span{width:58px;height:58px;border-radius:50%;background:var(--lime);display:grid;place-items:center;box-shadow:0 0 0 6px var(--bg),0 8px 24px rgba(216,230,148,.25)}
+.tab.talk svg{width:30px;height:30px}
+.home-ind{position:absolute;bottom:8px;left:50%;transform:translateX(-50%);width:134px;height:5px;border-radius:3px;background:var(--ink);opacity:.8;z-index:6}
+/* talk */
+#talk{padding-top:4px;display:flex;flex-direction:column}
+.tk-top{display:flex;justify-content:space-between;align-items:center}
+.tk-top button.x{width:36px;height:36px;border-radius:50%;background:var(--card);display:grid;place-items:center}
+.lp{display:flex;align-items:center;gap:8px;font-size:14px;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:6px 6px 6px 14px}
+.lp button{width:26px;height:26px;border-radius:50%;background:var(--raised);display:grid;place-items:center;color:var(--lime)}
+.orb{display:flex;flex-direction:column;align-items:center;margin:18px 0 8px}
+.orb .ring{width:96px;height:96px}
+.orb p{font-size:13px;color:var(--sec);margin-top:10px;min-height:18px}
+.tx{flex:1;display:flex;flex-direction:column;gap:10px;overflow-y:auto;padding:6px 0 10px;scrollbar-width:none}
+.tx::-webkit-scrollbar{display:none}
+.msg{max-width:86%;border-radius:20px;padding:12px 14px;animation:in .35s ease both}
+.msg .who{font-size:11px;color:var(--mut);margin-bottom:4px;display:block}
+.msg .t{font-size:16px;line-height:1.35}
+.msg .o{font-size:13px;color:var(--sec);margin-top:6px;line-height:1.35}
+.msg.them{background:var(--card);border:1px solid var(--line);align-self:flex-start;border-bottom-left-radius:6px}
+.msg.me{background:rgba(216,230,148,.1);border:1px solid rgba(216,230,148,.22);align-self:flex-end;border-bottom-right-radius:6px}
+.msg.me .who{color:#b6c27a}
+.typing{align-self:flex-start;display:flex;gap:4px;padding:14px;background:var(--card);border-radius:18px}
+.typing i{width:6px;height:6px;border-radius:50%;background:var(--sec);animation:bl 1s infinite}
+.typing i:nth-child(2){animation-delay:.15s}.typing i:nth-child(3){animation-delay:.3s}
+@keyframes bl{0%,100%{opacity:.3}50%{opacity:1}}
+@keyframes in{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.tk-ctl{display:grid;grid-template-columns:52px 1fr;gap:10px;padding-top:8px}
+.tk-ctl button{height:52px;border-radius:999px;font-weight:500;font-size:16px}
+.tk-ctl .pz{background:var(--card);border:1px solid var(--line);display:grid;place-items:center}
+.tk-ctl .end{background:var(--lime);color:#13202a}
+.hint{font-size:12px;color:var(--mut);text-align:center;margin-top:8px}
+/* ring */
+.ring circle{fill:rgba(252,248,243,.18);transition:fill .2s}
+.ring.idle circle:nth-child(1),.ring.idle circle:nth-child(7){fill:var(--lime)}
+.ring.live circle{animation:rp 1.2s infinite;fill:rgba(252,248,243,.15)}
+.ring.paused circle{animation:none;fill:rgba(252,248,243,.25)}
+@keyframes rp{0%,100%{fill:rgba(252,248,243,.15)}20%{fill:var(--lime)}}
+/* note */
+.back{display:flex;align-items:center;gap:6px;color:var(--sec);font-size:15px;height:40px}
+.note-h{margin-top:8px}
+.note-h .chip{margin-right:6px}
+.note-h h1{margin-top:12px;font-size:28px}
+.note-h p{color:var(--sec);font-size:14px;margin-top:8px}
+.sec{margin-top:22px}
+.sec h3{font-weight:500;font-size:13px;color:var(--mut);margin-bottom:10px}
+.bul{list-style:none;display:grid;gap:10px}
+.bul li{display:flex;gap:10px;font-size:16px;line-height:1.4}
+.bul li::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--lime);flex:none;margin-top:9px}
+.terms{display:grid;gap:8px}
+.term{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px 14px}
+.term b{font-weight:500;font-size:16px}
+.term span{display:block;font-size:13px;color:var(--sec);margin-top:3px}
+.acts{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:22px}
+.acts button{height:48px;border-radius:999px;background:var(--card);border:1px solid var(--line);font-weight:500}
+.acts button.p{background:var(--lime);color:#13202a;border:0}
+/* languages */
+.search{display:flex;align-items:center;gap:10px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px;color:var(--mut);font-size:15px;margin-top:18px}
+.lang{display:flex;align-items:center;gap:12px;padding:14px 4px;border-bottom:1px solid var(--line);width:100%;text-align:left}
+.lang div{flex:1}
+.lang b{font-weight:500;font-size:16px;display:block}
+.lang small{font-size:13px;color:var(--sec)}
+.lang .sel{width:22px;height:22px;border-radius:50%;border:1.5px solid var(--mut);display:grid;place-items:center}
+.lang.on .sel{border-color:var(--lime);background:var(--lime)}
+.lang.on .sel::after{content:"";width:8px;height:8px;border-radius:50%;background:#13202a}
+.off{font-size:11px;color:var(--lime)}
+.seg{display:grid;grid-template-columns:1fr 1fr;background:var(--card);border-radius:14px;padding:4px;margin-top:18px}
+.seg button{height:38px;border-radius:10px;font-size:14px;color:var(--sec)}
+.seg button.on{background:var(--raised);color:var(--ink)}
+/* glasses */
+.gl-hero{text-align:center;margin-top:8px;position:relative}
+.gl-hero img{width:300px;margin:0 auto;display:block;filter:drop-shadow(0 0 24px rgba(90,166,199,.3));transition:filter .3s}
+.gl-hero.dim img{filter:none;opacity:.85}
+.gl-hero b{display:block;font-weight:400;font-size:26px;margin-top:4px}
+.gl-hero small{color:var(--sec);font-size:14px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:18px}
+.stats div{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px}
+.stats b{font-weight:500;font-size:20px;display:block}
+.stats small{font-size:12px;color:var(--sec)}
+.set{display:flex;align-items:center;gap:12px;padding:14px 0;border-bottom:1px solid var(--line)}
+.set div{flex:1}
+.set b{font-weight:500;font-size:16px;display:block}
+.set small{font-size:13px;color:var(--sec);line-height:1.35;display:block;margin-top:2px}
+.tg{width:50px;height:30px;border-radius:15px;background:var(--raised);position:relative;flex:none;transition:background .2s}
+.tg::after{content:"";position:absolute;top:3px;left:3px;width:24px;height:24px;border-radius:50%;background:var(--ink);transition:transform .2s}
+.tg[aria-checked=true]{background:var(--lime)}
+.tg[aria-checked=true]::after{transform:translateX(20px);background:#13202a}
+.find{width:100%;height:50px;border-radius:999px;border:1px solid rgba(216,230,148,.4);color:var(--lime);font-weight:500;margin-top:20px}
+.toast{position:absolute;left:20px;right:20px;bottom:100px;background:var(--ink);color:#13202a;border-radius:16px;padding:13px 16px;font-size:14px;font-weight:500;z-index:7;opacity:0;transform:translateY(8px);transition:.25s;pointer-events:none}
+.toast.on{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style></head>
+<body>
+<div class="phone" id="phone">
+  <div class="glow g1"></div><div class="glow g2"></div>
+  <div class="island"></div>
+  <div class="status"><span>9:41</span><span style="display:flex;gap:6px;align-items:center"><svg width="18" height="12" viewBox="0 0 18 12" fill="currentColor"><rect x="0" y="8" width="3" height="4" rx="1"/><rect x="5" y="5" width="3" height="7" rx="1"/><rect x="10" y="2" width="3" height="10" rx="1"/><rect x="15" y="0" width="3" height="12" rx="1"/></svg><svg width="26" height="12" viewBox="0 0 26 12"><rect x=".5" y=".5" width="22" height="11" rx="3" fill="none" stroke="currentColor" opacity=".5"/><rect x="2" y="2" width="16" height="8" rx="2" fill="currentColor"/><rect x="24" y="4" width="2" height="4" rx="1" fill="currentColor" opacity=".5"/></svg></span></div>
+
+  <div class="screens">
+    <!-- HOME -->
+    <section class="scr on" id="home" aria-label="Home">
+      <div class="top"><div class="logo" aria-label="polara">p<svg viewBox="0 0 20 20" class="ring-s"></svg>lara</div><div class="av">A</div></div>
+      <h1>Good evening, Adam.<br><span>Ready when you are.</span></h1>
+      <div class="card dev">
+        <div><b>Parla One</b><small><span class="dot"></span><span id="devState">Connected · Light Core on</span></small><div class="bat"><i></i>87% · about 5 h left</div></div>
+        <img src="../images/polara/web/case-cut.png" alt="">
+      </div>
+      <button class="card start" data-go="talk" aria-label="Start a conversation">
+        <svg class="ring idle" viewBox="0 0 120 120"></svg>
+        <b>Start a conversation</b>
+        <span class="pair"><span class="pA">English</span><span class="sw">⇄</span><span class="pB">Moroccan Arabic</span></span>
+      </button>
+      <h2>Recent<button data-go="notes">See all</button></h2>
+      <div class="list" id="recent"></div>
+    </section>
+
+    <!-- TALK -->
+    <section class="scr" id="talk" aria-label="Live conversation">
+      <div class="tk-top">
+        <button class="x" data-go="home" aria-label="Close">✕</button>
+        <div class="lp"><span class="pA">English</span><button id="swap" aria-label="Swap languages">⇄</button><span class="pB">Moroccan Arabic</span></div>
+      </div>
+      <div class="orb"><svg class="ring live" id="talkRing" viewBox="0 0 120 120"></svg><p id="talkState">Listening</p></div>
+      <div class="tx" id="tx" aria-live="polite"></div>
+      <div class="tk-ctl"><button class="pz" id="pause" aria-label="Pause">❚❚</button><button class="end" id="end">End and save notes</button></div>
+      <p class="hint">Your replies play through the speakers in your glasses</p>
+    </section>
+
+    <!-- NOTE -->
+    <section class="scr" id="note" aria-label="Conversation notes">
+      <button class="back" data-go="notes">‹ Notes</button>
+      <div class="note-h"><span class="chip l">Design note</span><span class="chip" id="nDia">Darija</span><h1 id="nTitle">Beni Ouarain rug, Fez</h1><p id="nMeta">Today · 6 min · 4 exchanges</p></div>
+      <div class="sec"><h3>What you learned</h3><ul class="bul" id="nLearn"></ul></div>
+      <div class="sec"><h3>Words to remember</h3><div class="terms" id="nTerms"></div></div>
+      <div class="acts"><button id="replay">Replay</button><button class="p" id="share">Share</button></div>
+    </section>
+
+    <!-- NOTES -->
+    <section class="scr" id="notes" aria-label="Notes">
+      <div class="top"><div class="logo">Notes</div></div>
+      <p style="color:var(--sec);font-size:14px;margin-top:4px">Every conversation, turned into notes you can use later.</p>
+      <div class="list" id="noteList" style="margin-top:18px"></div>
+    </section>
+
+    <!-- LANGUAGES -->
+    <section class="scr" id="langs" aria-label="Languages">
+      <div class="top"><div class="logo">Languages</div></div>
+      <div class="seg" role="tablist"><button class="on" data-side="B">They speak</button><button data-side="A">I speak</button></div>
+      <div class="search">⌕ <span>120+ languages and dialects</span></div>
+      <div id="langList" style="margin-top:6px"></div>
+    </section>
+
+    <!-- GLASSES -->
+    <section class="scr" id="glasses" aria-label="Glasses">
+      <div class="top"><div class="logo">Glasses</div></div>
+      <div class="gl-hero" id="glHero"><img src="../images/polara/web/case-cut.png" alt="Parla One glasses in their charging case"><b>Parla One</b><small>Firmware 2.4 · Connected</small></div>
+      <div class="stats"><div><b>87%</b><small>Battery</small></div><div><b>5 h</b><small>Left today</small></div><div><b>20</b><small>Offline</small></div></div>
+      <div class="set"><div><b>Light Core</b><small>A soft teal glow on the temple while translating</small></div><button class="tg" role="switch" aria-checked="true" id="tgLight" aria-label="Light Core"></button></div>
+      <div class="set"><div><b>Neuro-Speech</b><small>Translate what you mean to say before you say it</small></div><button class="tg" role="switch" aria-checked="true" aria-label="Neuro-Speech"></button></div>
+      <div class="set"><div><b>Natural voice</b><small>Keep your tone and pacing in the translated voice</small></div><button class="tg" role="switch" aria-checked="true" aria-label="Natural voice"></button></div>
+      <div class="set"><div><b>Offline mode</b><small>Use downloaded languages with no connection</small></div><button class="tg" role="switch" aria-checked="false" aria-label="Offline mode"></button></div>
+      <button class="find" id="find">Find my glasses</button>
+    </section>
+  </div>
+
+  <nav class="tabs" aria-label="Tabs">
+    <button class="tab on" data-go="home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 10.5 12 4l8 6.5V20H4z"/></svg>Home</button>
+    <button class="tab" data-go="notes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="5" y="3.5" width="14" height="17" rx="3"/><path d="M9 9h6M9 13h6M9 17h3"/></svg>Notes</button>
+    <button class="tab talk" data-go="talk" aria-label="Talk"><span><svg viewBox="0 0 120 120" class="ring tabring"></svg></span></button>
+    <button class="tab" data-go="langs"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c2.5 2.6 2.5 14.4 0 17M12 3.5c-2.5 2.6-2.5 14.4 0 17"/></svg>Languages</button>
+    <button class="tab" data-go="glasses"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="7" cy="14" r="3.5"/><circle cx="17" cy="14" r="3.5"/><path d="M10.5 14h3M3.5 13 5 7M20.5 13 19 7"/></svg>Glasses</button>
+  </nav>
+  <div class="toast" id="toast"></div>
+  <div class="home-ind"></div>
+</div>
+
+<script>
+(() => {
+  const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+  // dot rings (the "o" in polara)
+  const ring = (svg, r, d, n = 12) => { svg.innerHTML = Array.from({ length: n }, (_, i) => { const a = i / n * Math.PI * 2 - Math.PI / 2; return `<circle cx="${60 + Math.cos(a) * r}" cy="${60 + Math.sin(a) * r}" r="${d}" style="animation-delay:${(i / n * 1.2).toFixed(2)}s"/>`; }).join(''); };
+  $$('svg.ring').forEach(s => ring(s, 44, 8));
+  $$('.ring-s').forEach(s => { s.setAttribute('viewBox', '0 0 120 120'); ring(s, 46, 11); s.querySelectorAll('circle').forEach(c => c.setAttribute('fill', '#d8e694')); });
+  $$('.tabring circle').forEach(c => c.style.fill = '#13202a');
+
+  const langs = [
+    ['English', 'US, UK', 1], ['Moroccan Arabic', 'Darija · Fez, Marrakech', 1], ['Egyptian Arabic', 'Masri', 1], ['Gulf Arabic', 'Khaleeji', 0],
+    ['Turkish', 'Istanbul', 1], ['Japanese', 'Tokyo, Kansai', 1], ['Spanish', 'Castilian', 1],
+    ['Spanish', 'Mexican', 1], ['French', 'Parisian', 1], ['Amazigh', 'Tamazight', 0], ['Italian', 'Standard', 0]];
+  const st = { A: 'English', B: 'Moroccan Arabic', side: 'B' };
+  const notes = [
+    { t: 'Hand-dyed silk, Grand Bazaar', d: 'Turkish', m: 'Oct 2 · 9 min · 7 exchanges', ic: 'TR',
+      l: ['Colors come from plants and roots', 'Indigo takes three dips to reach this blue', 'The family has run the stall for four generations'],
+      w: [['İpek', 'Silk'], ['Kök boya', 'Root dye, a natural dye']] },
+    { t: 'Indigo workshop, Kyoto', d: 'Japanese', m: 'Sep 14 · 12 min · 9 exchanges', ic: 'JP',
+      l: ['Aizome is dyeing with indigo', 'Each dip deepens the color', 'Pieces are left to rest for a week'],
+      w: [['藍染め · Aizome', 'Indigo dyeing'], ['職人 · Shokunin', 'A master craftsperson']] }];
+  const fez = { t: 'Beni Ouarain rug, Fez', d: 'Darija', ic: 'MA',
+    l: ['Handwoven in the Middle Atlas', 'One rug takes about two months', 'The diamond symbol stands for protection of the home'],
+    w: [['Zarbiya', 'Rug'], ['Beni Ouarain', 'A Berber tribe known for these wool rugs']] };
+
+  // navigation
+  let cur = 'home';
+  function go(id) {
+    if (id === cur) return;
+    $('#' + cur).classList.remove('on'); $('#' + id).classList.add('on'); cur = id;
+    $$('.tab').forEach(t => t.classList.toggle('on', t.dataset.go === id || (id === 'note' && t.dataset.go === 'notes')));
+    $('.tabs').style.display = id === 'talk' ? 'none' : '';
+    $('.screens').style.bottom = id === 'talk' ? '24px' : '';
+    if (id === 'talk') startTalk(); else stopTalk();
+  }
+  document.addEventListener('click', e => { const b = e.target.closest('[data-go]'); if (b) go(b.dataset.go); });
+
+  // lists
+  function renderNotes() {
+    const row = (n, i) => `<button class="row" data-note="${i}"><span class="ic">${n.ic}</span><div><b>${n.t}</b><small>${n.d} · ${n.m.split(' · ')[0]}</small></div><span class="chev">›</span></button>`;
+    $('#noteList').innerHTML = notes.map(row).join('');
+    $('#recent').innerHTML = notes.slice(0, 2).map(row).join('');
+  }
+  document.addEventListener('click', e => { const b = e.target.closest('[data-note]'); if (b) { openNote(notes[+b.dataset.note]); } });
+  function openNote(n) {
+    $('#nTitle').textContent = n.t; $('#nDia').textContent = n.d; $('#nMeta').textContent = n.m;
+    $('#nLearn').innerHTML = n.l.map(x => `<li>${x}</li>`).join('');
+    $('#nTerms').innerHTML = n.w.map(([a, b]) => `<div class="term"><b>${a}</b><span>${b}</span></div>`).join('');
+    go('note');
+  }
+  function renderLangs() {
+    const on = st[st.side];
+    $('#langList').innerHTML = langs.map(([n, d, off]) => { const k = n + (d.includes('Mexican') ? ' (Mexico)' : ''); return `<button class="lang ${k === on || (n === on && !d.includes('Mexican')) ? 'on' : ''}" data-l="${k}"><div><b>${n}</b><small>${d}</small></div>${off ? '<span class="off">Offline</span>' : ''}<span class="sel"></span></button>`; }).join('');
+  }
+  $$('.seg button').forEach(b => b.addEventListener('click', () => { $$('.seg button').forEach(x => x.classList.toggle('on', x === b)); st.side = b.dataset.side; renderLangs(); }));
+  document.addEventListener('click', e => { const b = e.target.closest('[data-l]'); if (!b) return; st[st.side] = b.dataset.l; syncPair(); renderLangs(); toast(`${st.side === 'B' ? 'They speak' : 'You speak'} ${b.dataset.l}`); });
+  function syncPair() { $$('.pA').forEach(x => x.textContent = st.A); $$('.pB').forEach(x => x.textContent = st.B); }
+  $('#swap').addEventListener('click', () => { [st.A, st.B] = [st.B, st.A]; syncPair(); });
+
+  // live conversation (scripted demo)
+  const script = [
+    ['them', 'This rug is from Beni Ouarain. My wife wove it by hand.', 'Had z-zarbiya mn Beni Ouarain. Mrati li nesjat-ha b-yeddha.'],
+    ['me', 'It\'s beautiful. How long does one take to make?', 'Zwina bzaf. Ch-hal kat-akhod bach tet-sawb?'],
+    ['them', 'About two months, if she works every day.', 'Tqriban shahrayn, ila khddmat kol nhar.'],
+    ['me', 'What does the diamond pattern mean?', 'Ach kay-3ni had r-rasm dyal l-mo3ayyan?'],
+    ['them', 'It protects the home. Every symbol tells a story.', 'Kay-hmi d-dar. Kol rmz fih hkaya.']];
+  let idx = 0, timer = null, paused = false;
+  function startTalk() { idx = 0; paused = false; $('#tx').innerHTML = ''; setRing('live', 'Listening · Darija detected'); step(); }
+  function stopTalk() { clearTimeout(timer); timer = null; }
+  function setRing(c, s) { $('#talkRing').setAttribute('class', 'ring ' + c); $('#talkState').textContent = s; }
+  function step() {
+    if (paused || cur !== 'talk') return;
+    if (idx >= script.length) { setRing('idle', 'Conversation paused. Tap end to save notes'); return; }
+    const [who, t, o] = script[idx];
+    const ty = document.createElement('div'); ty.className = 'typing'; ty.innerHTML = '<i></i><i></i><i></i>';
+    if (who === 'me') ty.style.alignSelf = 'flex-end';
+    $('#tx').append(ty); scroll();
+    setRing('live', who === 'me' ? 'Reading what you mean to say' : 'Translating Darija');
+    timer = setTimeout(() => {
+      ty.remove();
+      const m = document.createElement('div'); m.className = 'msg ' + who;
+      m.innerHTML = who === 'them' ? `<span class="who">Vendor · Darija</span><div class="t">${t}</div><div class="o">${o}</div>` : `<span class="who">You · spoken in Darija</span><div class="t">${t}</div><div class="o">${o}</div>`;
+      $('#tx').append(m); scroll(); idx++;
+      setRing('live', 'Listening');
+      timer = setTimeout(step, 1400);
+    }, 1200);
+  }
+  const scroll = () => { const t = $('#tx'); t.scrollTop = t.scrollHeight; };
+  $('#pause').addEventListener('click', () => {
+    paused = !paused; $('#pause').textContent = paused ? '▶' : '❚❚'; $('#pause').setAttribute('aria-label', paused ? 'Resume' : 'Pause');
+    if (paused) { clearTimeout(timer); $$('#tx .typing').forEach(x => x.remove()); setRing('paused', 'Paused'); } else step();
+  });
+  $('#end').addEventListener('click', () => {
+    stopTalk();
+    const n = { ...fez, m: `Just now · ${Math.max(1, idx)} min · ${idx} exchanges` };
+    if (notes[0].t !== n.t) notes.unshift(n); else notes[0] = n;
+    renderNotes(); openNote(notes[0]); toast('Saved to Notes');
+  });
+  $('#replay').addEventListener('click', () => toast('Playing back through your glasses'));
+  $('#share').addEventListener('click', () => toast('Note copied to share'));
+
+  // glasses
+  $$('.tg').forEach(t => t.addEventListener('click', () => { const v = t.getAttribute('aria-checked') !== 'true'; t.setAttribute('aria-checked', v); if (t.id === 'tgLight') { $('#glHero').classList.toggle('dim', !v); $('#devState').textContent = 'Connected · Light Core ' + (v ? 'on' : 'off'); } }));
+  $('#find').addEventListener('click', () => toast('Your glasses are chiming'));
+
+  let tt; function toast(s) { const t = $('#toast'); t.textContent = s; t.classList.add('on'); clearTimeout(tt); tt = setTimeout(() => t.classList.remove('on'), 1800); }
+  const fit = () => { $('#phone').style.zoom = Math.min(1, innerWidth / 430, innerHeight / 880); };
+  addEventListener('resize', fit); fit();
+  renderNotes(); renderLangs(); syncPair();
+})();
+</script>
+</body></html>

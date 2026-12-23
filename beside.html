@@ -1,0 +1,636 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Beside · KUMC case study</title>
+<meta name="claude:search" content="A design case study for Beside, a dementia caregiving app concept made with KU Medical Center. It covers the problem, research, Maria and Robert, design principles, onboarding and four everyday moments shown as playable videos, the navigator dashboard, how the app changes over time, privacy, what KUMC gets, a guided tour and a feedback form.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Funnel+Display:wght@600&family=Funnel+Sans:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@300;400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;
+ --page:#f8f9fb;--ink:#14213d;--ink2:#4a5468;--ink3:#626c84;--line:#14213d17;--line2:#14213d2b;
+ --blue:#2f4f8f;--label:#3a5fa8;--robert:#2f4f8f;--maria:#a63a2f;
+ --navy:#15244a;--on:#f3f5fa;--on2:#c3cbdc;--on3:#9aa5bd;--onl:#f3f5fa29;
+ --gray:#eef0f3;--tblue:#dfe7f4;--trose:#f5e5e1;--tstage:#e6e9f0}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:64px;scroll-behavior:smooth}
+body{margin:0;background:var(--page);color:var(--ink);font:18px/1.65 "Atkinson Hyperlegible Next",system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
+img{display:block;max-width:100%;height:auto}
+h1,h2,h3,p,ol,ul,dl,dd,figure,blockquote{margin:0}
+a{color:inherit}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:2px solid var(--blue);outline-offset:3px}
+.wrap{max-width:1304px;margin:0 auto;padding:0 32px}
+.label{font-size:13px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--label);margin-bottom:20px}
+h1{font-size:clamp(52px,7.4vw,104px);font-weight:300;line-height:1;letter-spacing:-.035em;max-width:12ch;text-wrap:balance}
+h2{font-size:clamp(40px,5.2vw,76px);font-weight:300;line-height:1.04;letter-spacing:-.03em;max-width:15ch;text-wrap:balance}
+h3{font-size:clamp(24px,2.4vw,32px);font-weight:400;line-height:1.2;letter-spacing:-.015em;text-wrap:balance}
+p,li,dd,td{text-wrap:pretty}
+.lead{font-size:20px;color:var(--ink2);max-width:42ch;margin-top:28px}
+.aside{font-size:19px;color:var(--ink2);max-width:38ch}
+.sec{padding-top:160px}
+.split{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:40px 96px;align-items:end}
+.g40{margin-top:40px}.g64{margin-top:64px}.g96{margin-top:96px}
+.m{color:var(--maria)}.r{color:var(--robert)}
+.who::before{content:"";display:inline-block;width:10px;height:10px;border-radius:5px;background:currentColor;margin-right:8px;vertical-align:1px}
+s{text-decoration-color:var(--maria);text-decoration-thickness:2px}
+/* nav */
+.top{position:sticky;top:0;z-index:5;background:var(--page);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;gap:32px;height:64px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:600;font-size:18px;text-decoration:none;flex:none}
+.logo svg{width:26px;height:26px}
+.links{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none;margin:0 auto;max-width:100%}
+.links::-webkit-scrollbar{display:none}
+.links a{flex:none;text-decoration:none;color:var(--ink2);font-size:15px;padding:8px 10px}
+.links a:hover,.links a.on{color:var(--ink)}
+.links a.on{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:8px;text-decoration-color:var(--blue)}
+/* intro */
+.intro{min-height:calc(100svh - 64px);display:grid;grid-template-rows:1fr auto;padding-top:48px;padding-bottom:48px}
+.intro .mid{align-self:center;text-align:center;padding:64px 0}
+.intro h1{margin:0 auto;font-size:clamp(56px,9vw,132px);max-width:15ch}
+.intro .foot{display:flex;justify-content:space-between;align-items:flex-end;gap:32px 64px;border-top:1px solid var(--line2);padding-top:28px}
+.intro .foot .more{margin-top:0;flex:none;text-align:left}
+.more{display:inline-flex;align-items:center;gap:8px;margin-top:28px;padding:0;border:0;background:none;font-weight:600;font-size:18px;color:var(--ink);text-decoration:none}
+.more svg{width:18px;height:18px;color:var(--blue);transition:transform .2s}
+.more:hover svg{transform:translateX(3px)}
+/* product panels */
+.panels{display:grid;gap:32px}
+.two{grid-template-columns:repeat(2,minmax(0,1fr))}
+.three{grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+.four{grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
+.panel{background:var(--gray);display:flex;justify-content:center;align-items:flex-start;overflow:hidden;height:clamp(420px,40vw,580px);padding-top:clamp(48px,5vw,72px)}
+.panel.blue{background:var(--tblue)}.panel.rose{background:var(--trose)}
+.three .panel{height:clamp(380px,34vw,500px)}
+.phone,.shot{width:min(300px,56%);border:7px solid #10192f;border-radius:40px;background:#10192f}
+.three .phone{width:min(250px,68%)}
+video.phone{display:block;height:auto;aspect-ratio:390/844}
+.panel.stage{background:var(--tstage);height:auto;padding:32px 0 0;align-items:flex-end}
+.stage .phone{width:min(240px,80%);border-bottom:0;border-radius:32px 32px 0 0}
+.panel.wide{height:auto;padding:clamp(24px,4vw,64px);align-items:center}
+.panel.wide img{border-radius:8px;box-shadow:0 1px 2px #14213d14}
+figcaption{margin-top:18px;font-size:16px;color:var(--ink2);line-height:1.5;max-width:46ch}
+figcaption b{display:block;color:var(--ink);font-weight:600;font-size:17px;margin-bottom:2px}
+.panel.text{height:auto;display:block;padding:clamp(32px,4vw,56px)}
+.panel.text h3{font-size:clamp(34px,3.6vw,48px);font-weight:300;letter-spacing:-.025em}
+.panel.text .role{color:var(--ink2);margin-top:6px}
+.panel.text ul{margin-top:32px;padding:0;list-style:none}
+.panel.text li{padding:14px 0;border-top:1px solid var(--line2)}
+/* meta */
+.meta{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:32px;margin-top:64px;padding-top:28px;border-top:1px solid var(--line);font-size:16px;line-height:1.5}
+.meta dt{font-size:12px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--ink3);margin-bottom:6px}
+.meta dd{margin:0}
+/* dark bands */
+.band{background:var(--navy);color:var(--on);padding:144px 0;margin-top:160px}
+.band+.band{margin-top:0;padding-top:0}
+.band .label{color:#a9bde6}
+.band .lead,.band .aside{color:var(--on2)}
+.dusk{background:radial-gradient(90% 55% at 78% 112%,#c39089 0%,#7d6680 32%,transparent 70%),linear-gradient(180deg,#15244a 0%,#1b2d57 55%,#33406a 100%)}
+.nums{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:48px;margin-top:112px}
+.nums>div{border-top:1px solid var(--onl);padding-top:28px}
+.nums b{display:block;font-size:clamp(48px,5.4vw,80px);font-weight:300;line-height:1;letter-spacing:-.035em}
+.nums p{margin-top:16px;color:var(--on2);max-width:28ch}
+.src{font-size:14px;color:var(--ink3);margin-top:40px}
+.band .src{color:var(--on3)}
+/* text columns */
+.cols{display:grid;gap:40px;margin-top:72px}
+.cols>div{border-top:1px solid var(--line2);padding-top:20px}
+.cols b{display:block;font-weight:600;margin-bottom:8px}
+.cols p,.cols li{color:var(--ink2)}
+.cols ul{list-style:none;padding:0;display:grid;gap:4px}
+.cols .in{color:var(--ink);font-weight:600;margin-top:16px}
+.c2{grid-template-columns:repeat(2,minmax(0,1fr))}.c3{grid-template-columns:repeat(3,minmax(0,1fr))}.c4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.band .cols>div{border-color:var(--onl)}.band .cols p,.band .cols dd{color:var(--on2)}.band .cols b,.band .cols .in,.band .cols dt{color:var(--on)}
+.num{display:block;font-size:14px;font-weight:600;color:var(--label);margin-bottom:12px}
+.band .num{color:#a9bde6}
+.cols dt{font-size:22px;font-weight:400;letter-spacing:-.01em}
+.cols dd{margin-top:6px}
+.cols small{font-size:14px;color:var(--on3)}
+blockquote{font-size:clamp(36px,4.4vw,60px);font-weight:300;line-height:1.1;letter-spacing:-.025em;max-width:19ch;margin-top:128px}
+blockquote::before{content:"“";color:var(--maria)}
+blockquote cite{display:block;font-style:normal;font-size:16px;letter-spacing:0;line-height:1.5;color:var(--ink2);margin-top:24px}
+.plain{padding:0;list-style:none}
+.plain li{padding:18px 0;border-top:1px solid var(--line2);color:var(--ink2)}
+.plain b{color:var(--ink);font-weight:600}
+/* video scenes (built by the script) */
+.scene{padding-top:80px}
+.scene+.scene{margin-top:80px;border-top:1px solid #f3f5fa1f}
+.si{max-width:clamp(640px,calc((100svh - 260px)*1.778 + 64px),1304px);margin:0 auto;padding:0 32px}
+.sh{display:flex;align-items:baseline;justify-content:space-between;gap:24px;margin-bottom:28px}
+.sh h3{font-size:clamp(28px,3vw,40px);font-weight:300;letter-spacing:-.02em}
+.sh p{color:var(--on2);margin-top:6px}
+.sh small{flex:none;font-size:13px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:#a9bde6}
+.vbox{position:relative;border-radius:6px;overflow:hidden;background:#e3e8f0;aspect-ratio:16/9}
+.vbox video{width:100%;height:100%;display:block;object-fit:cover;cursor:pointer}
+.big{position:absolute;inset:0;margin:auto;width:76px;height:76px;border-radius:38px;border:0;background:#f8f9fb;color:#14213d;display:grid;place-items:center;transition:opacity .2s}
+.big svg{width:24px;height:24px}
+.playing .big{opacity:0;pointer-events:none}
+.cap{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.ctrl{display:flex;align-items:center;gap:16px;margin-top:16px}
+.ic{flex:none;width:44px;height:44px;border-radius:22px;border:1px solid #f3f5fa40;background:none;color:var(--on);display:grid;place-items:center}
+.ic:hover{background:#f3f5fa14}
+.ic svg{width:16px;height:16px}
+.seg{flex:1;display:flex;gap:4px}
+.seg button{flex:1 1 0;min-width:0;height:44px;border:0;background:none;padding:0;display:flex;align-items:center}
+.seg span{display:block;width:100%;height:4px;border-radius:2px;background:#f3f5fa2e;overflow:hidden}
+.seg button:hover span{background:#f3f5fa4d}
+.seg i{display:block;height:100%;width:0;background:var(--on)}
+.seg .bm i{background:#eba398}.seg .br i{background:#a9bde6}
+.cnt{flex:none;font-size:15px;color:var(--on3);font-variant-numeric:tabular-nums;min-width:3.4em;text-align:right}
+.legend-s{display:flex;gap:24px;margin-top:12px;font-size:15px;color:var(--on2)}
+.legend-s .m{color:#eba398}.legend-s .r{color:#a9bde6}
+/* over time */
+.notif{background:#fff;border-radius:22px;padding:18px 22px;font-size:16px;line-height:1.45;max-width:380px;box-shadow:0 1px 2px #14213d14}
+.notif .app{display:flex;align-items:center;gap:8px;color:var(--ink3);font-size:14px;margin-bottom:8px}
+.notif .app svg{width:20px;height:20px}
+.notif b{display:block;font-weight:600;font-size:17px;margin-bottom:4px}
+.pair .panel{height:clamp(320px,30vw,440px);padding:clamp(24px,4vw,56px);align-items:center}
+.pair .panel img{border-radius:8px;box-shadow:0 1px 2px #14213d14}
+.legend{display:flex;gap:24px;font-size:16px;margin-top:20px}
+.bars{display:grid;gap:12px;margin-top:40px}
+.bar{display:grid;grid-template-columns:200px minmax(0,1fr);gap:24px;align-items:center}
+.bar b{display:block;font-weight:600;font-size:16px}
+.bar small{display:block;color:var(--ink3);font-size:14px}
+.track{display:flex;height:36px;overflow:hidden;font-size:14px;font-variant-numeric:tabular-nums;font-weight:600}
+.track i{background:var(--robert);color:#fff;display:flex;align-items:center;padding-left:12px;font-style:normal;white-space:nowrap}
+.track em{flex:1;background:var(--trose);color:var(--maria);display:flex;align-items:center;justify-content:flex-end;padding-right:12px;font-style:normal;white-space:nowrap}
+/* trust table */
+table{width:100%;border-collapse:collapse;margin-top:40px;font-size:17px}
+th{text-align:left;font-size:12px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--ink3);padding:0 24px 14px 0;border-bottom:1px solid var(--line2)}
+td{vertical-align:top;padding:18px 24px 18px 0;border-bottom:1px solid var(--line);color:var(--ink2)}
+td:first-child{color:var(--ink);font-weight:600;width:30%}
+/* feedback */
+.fb{display:grid;gap:32px}
+.fb fieldset{border:0;padding:0;margin:0}
+.fb legend,.fb label{display:block;font-weight:600;margin-bottom:10px}
+.rate{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.rate label{margin:0}
+.rate input{position:absolute;opacity:0;pointer-events:none}
+.rate span{display:grid;place-items:center;width:52px;height:52px;border-radius:26px;border:1px solid var(--line2);background:#fff;cursor:pointer}
+.rate input:checked+span{background:var(--ink);border-color:var(--ink);color:#fff}
+.rate input:focus-visible+span{outline:2px solid var(--blue);outline-offset:3px}
+.rate small{color:var(--ink3);font-size:15px;margin-left:8px}
+.fb textarea{width:100%;min-height:120px;resize:vertical;font:inherit;font-size:17px;color:var(--ink);background:#fff;border:1px solid var(--line2);border-radius:6px;padding:14px 16px}
+.fb textarea:focus{outline:2px solid var(--blue);outline-offset:0;border-color:transparent}
+.send{display:flex;align-items:center;gap:20px;flex-wrap:wrap}
+.btn{height:52px;padding:0 28px;border-radius:26px;border:0;background:var(--ink);color:#fff;font-weight:600;font-size:17px;display:inline-flex;align-items:center;gap:10px}
+.btn svg{width:16px;height:16px}
+.btn:disabled{opacity:.4;cursor:not-allowed}
+.status{font-size:16px;color:var(--ink2)}
+.fine{font-size:15px;color:var(--ink3)}
+.resp{margin-top:96px}
+.resp ol{list-style:none;padding:0;margin-top:24px}
+.resp li{border-top:1px solid var(--line);padding:24px 0;display:grid;grid-template-columns:220px minmax(0,1fr);gap:24px}
+.resp li b{display:block;font-weight:600}
+.resp li small{display:block;color:var(--ink3);font-size:14px;margin-top:2px}
+.resp dl{display:grid;gap:8px}
+.resp dt{font-size:14px;color:var(--ink3)}
+.resp dd{white-space:pre-wrap}
+footer{margin-top:160px;border-top:1px solid var(--line);padding:28px 0 56px;color:var(--ink3);font-size:15px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:8px 32px;justify-content:space-between}
+/* guided tour */
+.tour{position:fixed;inset:0;z-index:20;display:grid;grid-template-rows:64px minmax(0,1fr) auto;background:var(--page);color:var(--ink);transition:background .35s,color .35s}
+.tour[hidden]{display:none}
+.tour.dark{background:var(--navy);color:var(--on)}
+.t-top{display:flex;align-items:center;justify-content:space-between;padding:0 32px;border-bottom:1px solid var(--line)}
+.tour.dark .t-top{border-color:#f3f5fa1f}
+.t-close{height:40px;padding:0 16px;border-radius:20px;border:1px solid var(--line2);background:none;font-size:15px;display:inline-flex;align-items:center;gap:8px}
+.tour.dark .t-close{border-color:#f3f5fa40}
+.t-close svg{width:14px;height:14px}
+.t-stage{position:relative;overflow:hidden}
+.slide{position:absolute;inset:0;overflow:auto;padding:40px 32px;display:flex;opacity:0;visibility:hidden;transition:opacity .35s,visibility 0s .35s}
+.slide.on{opacity:1;visibility:visible;transition:opacity .35s}
+.sl{width:100%;max-width:1240px;margin:auto}
+.t-split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:72px;align-items:center}
+.t-big{font-size:clamp(40px,5.4vw,80px);font-weight:300;line-height:1.04;letter-spacing:-.03em;max-width:16ch;text-wrap:balance}
+.t-sub{font-size:20px;color:var(--ink2);margin-top:24px;max-width:46ch}
+.tour.dark .t-sub{color:var(--on2)}
+.t-cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px;margin-top:56px}
+.t-cols>div{border-top:1px solid var(--line2);padding-top:18px;font-size:17px}
+.t-cols b{display:block;font-weight:600;margin-bottom:6px}
+.t-cols p{color:var(--ink2)}
+.t-cols .in{color:var(--ink);margin-top:12px;font-weight:600}
+.tour .principles{list-style:none;padding:0;margin-top:40px}
+.tour .principles li{padding:16px 0;border-top:1px solid var(--line2)}
+.tour .principles b{display:block;font-weight:600}
+.tour .principles span{color:var(--ink2)}
+.tour .plain li{font-size:18px}
+.t-phones{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;max-width:460px;justify-self:center;width:100%}
+.t-phones figure+figure{margin-top:56px}
+.t-phones3{grid-template-columns:repeat(3,minmax(0,1fr));max-width:560px}.t-phones3 figure+figure{margin-top:0}
+.t-phones .shot{width:auto;max-height:calc(100svh - 320px);margin:0 auto}
+.shot.flat{border:0;border-radius:8px;background:none;width:100%;box-shadow:0 1px 2px #14213d14}
+.t-stages{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;margin-top:48px}
+.t-stages .shot{width:auto;max-height:calc(100svh - 440px);margin:0 auto}
+.t-num b{display:block;font-size:clamp(72px,11vw,152px);font-weight:300;line-height:1;letter-spacing:-.04em}
+.t-num p{font-size:clamp(24px,2.6vw,34px);font-weight:300;line-height:1.25;margin-top:20px;max-width:26ch}
+.t-num p.t-sub{font-size:18px;font-weight:400}
+.t-quote{font-size:clamp(44px,6vw,84px);font-weight:300;line-height:1.05;letter-spacing:-.03em;max-width:17ch}
+.t-quote::before{content:"“";color:var(--maria)}
+.tour .scene{padding:0}
+.tour .si{max-width:max(560px,min(1240px,calc((100svh - 360px)*1.778)));padding:0}
+.t-bar{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:32px;align-items:center;padding:16px 32px 24px}
+.t-meta{display:flex;justify-content:space-between;gap:16px;font-size:15px;margin-bottom:10px}
+.t-meta b{font-weight:600}
+.t-meta span{color:var(--ink3);font-variant-numeric:tabular-nums}
+.tour.dark .t-meta span{color:var(--on3)}
+.t-prog{display:flex;gap:4px}
+.t-prog i{flex:1;height:3px;border-radius:2px;background:var(--line2)}
+.t-prog i.done{background:currentColor}
+.t-prog i.m.done{background:var(--maria)}.t-prog i.r.done{background:var(--robert)}
+.tour.dark .t-prog i{background:#f3f5fa2e}.tour.dark .t-prog i.done{background:var(--on)}.tour.dark .t-prog i.m.done{background:#eba398}.tour.dark .t-prog i.r.done{background:#a9bde6}
+.t-btn{height:48px;min-width:112px;padding:0 22px;border-radius:24px;font-weight:600;font-size:16px;border:1px solid var(--line2);background:none;display:inline-flex;align-items:center;justify-content:center;gap:10px}
+.tour.dark .t-btn{border-color:#f3f5fa40}
+.t-btn svg{width:16px;height:16px}
+.t-btn.next{background:var(--ink);color:#fff;border-color:var(--ink)}
+.tour.dark .t-btn.next{background:var(--on);color:var(--ink);border-color:var(--on)}
+.t-btn:disabled{opacity:.35;cursor:default}.t-btn[hidden]{display:inline-flex;visibility:hidden}
+.t-end{display:flex;flex-wrap:wrap;gap:12px;margin-top:40px}
+.cta{height:52px;padding:0 26px;border-radius:26px;font-weight:600;font-size:17px;display:inline-flex;align-items:center;gap:10px;border:1px solid #f3f5fa40;background:none;color:var(--on)}
+.cta.main{background:var(--on);border-color:var(--on);color:var(--ink)}
+.cta svg{width:16px;height:16px}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+@media(max-width:900px){
+ .wrap{padding:0 20px}
+ .links{display:none}
+ .intro{padding-top:24px;padding-bottom:40px;min-height:calc(100svh - 56px)}.intro .foot{flex-direction:column;align-items:flex-start}
+ .sec{padding-top:112px}.band{padding:96px 0;margin-top:112px}
+ .split,.two,.three,.c2,.c3,.c4,.nums{grid-template-columns:minmax(0,1fr)}
+ .four,.meta{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .panel,.three .panel{height:420px}
+ .panel.stage,.panel.wide,.panel.text{height:auto}
+ .cols{gap:32px;margin-top:48px}.nums{gap:32px;margin-top:64px}
+ blockquote{margin-top:88px}
+ .scene{padding-top:56px}.scene+.scene{margin-top:56px}.si{padding:0 16px}.sh{display:block}.sh small{display:block;margin-top:10px}
+ .ctrl{gap:8px}.seg{gap:2px}
+ .bar{grid-template-columns:minmax(0,1fr);gap:8px}
+ table,thead,tbody,tr,td{display:block}thead{display:none}
+ td{padding:4px 0;border:0}td:first-child{width:auto;padding-top:16px;border-top:1px solid var(--line)}
+ .resp li{grid-template-columns:minmax(0,1fr);gap:8px}
+ .t-top,.t-bar{padding-left:16px;padding-right:16px}.t-bar{gap:12px}.t-btn{min-width:0;padding:0 14px}.t-btn .lbl{display:none}
+ .slide{padding:24px 16px}.t-split,.t-cols{grid-template-columns:minmax(0,1fr)!important;gap:32px}
+ .t-stages{grid-template-columns:repeat(2,minmax(0,1fr))}.t-stages .shot,.t-phones .shot{max-height:none;width:100%}.tour .si{max-width:none}
+}
+
+/* portfolio frame */
+.pf-bar{height:64px;display:flex;align-items:center;justify-content:space-between;padding:0 max(24px,4vw);background:#fff;border-bottom:1px solid rgba(14,14,14,.08);font-family:"Funnel Sans","Helvetica Neue",system-ui,sans-serif}
+.pf-bar .pf-name{font:600 18px "Funnel Display","Helvetica Neue",system-ui,sans-serif;display:flex;gap:10px;align-items:center;color:#0e0e0e;text-decoration:none}
+.pf-bar .pf-dot{width:10px;height:10px;border-radius:50%;background:#1f44ff}
+.pf-bar nav{display:flex;gap:24px;font-size:15px}.pf-bar nav a{color:#4a4a4a;text-decoration:none}.pf-bar nav a:hover{color:#1f44ff}
+@media (max-width:640px){.pf-bar nav a.pf-opt{display:none}}
+.pf-next{display:block;background:#0e0e0e;color:#fff;text-decoration:none;font-family:"Funnel Sans","Helvetica Neue",system-ui,sans-serif}
+.pf-next .pf-in{max-width:1400px;margin:0 auto;padding:110px max(24px,4vw);display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center}
+.pf-next small{color:rgba(255,255,255,.6);font-size:15px}
+.pf-next h2{font:600 clamp(56px,8vw,128px)/.9 "Funnel Display","Helvetica Neue",system-ui,sans-serif;letter-spacing:-.06em;margin-top:12px;transition:color .25s}
+.pf-next:hover h2{color:#8fa2ff}
+.pf-next .pf-im{border-radius:20px;overflow:hidden;aspect-ratio:3/2}.pf-next .pf-im img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .8s cubic-bezier(.2,.7,.2,1)}.pf-next:hover .pf-im img{transform:scale(1.04)}
+@media (max-width:800px){.pf-next .pf-in{grid-template-columns:1fr;padding:72px 24px}}
+</style>
+</head>
+<body>
+<div class="pf-bar"><a class="pf-name" href="index.html"><img class="logo" src="images/logo-blue.svg" alt="Designs by Sajedah" style="height:30px;width:auto;display:block"></a><nav aria-label="Main"><a href="gallery.html">Gallery</a><a class="pf-opt" href="index.html#community">Community</a><a href="index.html#about">About</a><a href="index.html#contact">Contact</a></nav></div>
+<nav class="top" aria-label="Sections"><div class="wrap">
+ <div class="links" id="links">
+  <a href="#people">People</a><a href="#problem">Problem</a><a href="#research">Research</a><a href="#principles">Principles</a><a href="#onboarding">Onboarding</a><a href="#moments">Moments</a><a href="#navigator">Navigator</a><a href="#over-time">Over time</a><a href="#trust">Trust</a><a href="#impact">Impact</a><a href="#feedback">Feedback</a>
+ </div>
+</div></nav>
+
+<header class="wrap intro" id="top">
+ <div class="mid"><p class="label">A case study by Sajedah Andalsi</p><h1>Beside, for the one doing the caring.</h1></div>
+ <div class="foot"><p class="aside">A redesign of KUMC’s Dementia CareAssist app, built to keep caregivers from burning out. Maria gets less to do and a real person one tap away. Robert runs his own day for as long as he can.</p>
+ <button class="more" type="button" id="tour-open">Short on time? See the whole story in 15 steps<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
+</header>
+
+<section class="sec" id="people"><div class="wrap">
+ <div class="split"><div><p class="label">01 · People</p><h2>After a long day, would Maria open this app?</h2></div>
+ <p class="aside">Beside is designed for two people at once, on two phones, and for how their roles change over the years.</p></div>
+ <div class="panels two g64">
+  <div class="panel text rose"><h3 class="m">Maria</h3><p class="role">His wife and full-time caregiver</p><ul><li>Does nearly everything herself</li><li>Rarely asks for help, even when family offers</li><li>Checks her phone in short, tired moments</li></ul></div>
+  <div class="panel text blue"><h3 class="r">Robert, 74</h3><p class="role">Living with Alzheimer’s, recently diagnosed</p><ul><li>Still wants to run his own day</li><li>Needs more help as time goes on</li><li>Hands more of his care to Maria over the years</li></ul></div>
+ </div>
+</div></section>
+
+<div class="wrap">
+ <div class="panels two">
+  <figure><div class="panel"><img class="phone" src="beside-cs/screens/260.png" alt="Maria’s Today screen: two things left this morning, each with its action" width="390" height="844"></div><figcaption><b><span class="who m">Maria’s phone</span></b>Today shows only what’s left, each with its fix built in</figcaption></figure>
+  <figure><div class="panel blue"><img class="phone" src="beside-cs/screens/257.png" alt="Robert’s home screen with four big buttons: My day, My people, About me and I need help" width="390" height="844"></div><figcaption><b><span class="who r">Robert’s phone</span></b>Four big buttons, on a phone he set up himself</figcaption></figure>
+ </div>
+ <dl class="meta">
+  <div><dt>Designer</dt><dd>Sajedah Andalsi, Center for Design Research</dd></div>
+  <div><dt>Partner</dt><dd>KU Medical Center and its Cognitive Care Network</dd></div>
+  <div><dt>Made for</dt><dd>Maria’s phone, Robert’s phone and display, Jordan’s dashboard</dd></div>
+  <div><dt>Built on</dt><dd>KUMC guides, KU ADRC support groups and CuidaTEXT</dd></div>
+ </dl>
+</div>
+
+<section class="band dusk" id="problem"><div class="wrap">
+ <p class="label">02 · The problem</p>
+ <h2>Caring for someone with dementia wears people down.</h2>
+ <p class="lead">Most dementia care at home is done by family, unpaid, often by one person who rarely asks for help.</p>
+ <div class="nums">
+  <div><b>11M+</b><p>unpaid caregivers for people living with Alzheimer’s or another dementia in the US</p></div>
+  <div><b>18B</b><p>hours of unpaid care given in a single year</p></div>
+  <div><b>~60%</b><p>rate the emotional stress of caregiving as high or very high</p></div>
+ </div>
+ <p class="src">Alzheimer’s Association, 2024 Alzheimer’s Disease Facts and Figures</p>
+</div></section>
+
+<section class="sec" id="research"><div class="wrap">
+ <div class="split"><div><p class="label">03 · Research</p><h2>The help exists. It’s hard to find in time.</h2></div>
+ <p class="aside">I heard from Kelly G. Loeb, MSW, Community Engagement Coordinator, and Theresa Butel, a hospital Alzheimer’s caregiver who used to work in home health. I also read the caregiver-burden literature and went through KUMC’s own material.</p></div>
+ <blockquote>Don’t bring them back to your reality.”<cite>Theresa Butel, hospital Alzheimer’s caregiver</cite></blockquote>
+ <div class="cols c4">
+  <div><span class="num">01</span><p>Most families don’t know how to care for someone with dementia, and it exhausts them.</p><p class="in">Answers from KUMC guides, any time</p></div>
+  <div><span class="num">02</span><p>No one wants to ask for help, even when they badly need it.</p><p class="in">The app does the asking</p></div>
+  <div><span class="num">03</span><p>By stages 4–5, phones and remotes stop working for the patient.</p><p class="in">Robert’s screen asks less over time</p></div>
+  <div><span class="num">04</span><p>In-home help runs $22–25 an hour with a 4-hour minimum.</p><p class="in">Family and free KU groups come first</p></div>
+ </div>
+ <h3 class="g96">What KU already offers, and where it lives in Beside</h3>
+ <div class="cols c3" style="margin-top:32px">
+  <div><b>People</b><ul><li>Cognitive Care Network navigators</li><li>KU Med memory clinic</li><li>CuidaTEXT coaching by text, in English or Spanish</li></ul><p class="in">Jordan, one tap from any screen</p></div>
+  <div><b>Learning</b><ul><li>KUMC caregiver guides</li><li>KU ADRC weekly webinars</li><li>Mindful Minutes videos</li><li>KU Health System podcasts</li></ul><p class="in">Help answers, to listen, watch or read</p></div>
+  <div><b>Community</b><ul><li>Alzheimer’s Care Partner Support Group</li><li>Spouse/Care Partner Dementia Support Group</li><li>Early-stage Care Partner Support Group</li></ul><p class="in">Groups picked for Maria, with Robert covered</p></div>
+ </div>
+</div></section>
+
+
+
+<section class="sec" id="principles"><div class="wrap">
+ <div class="split"><div><p class="label">04 · Principles</p><h2>Maria doesn’t need another to-do list.</h2></div>
+ <p class="aside">Left out on purpose: <s>mood check-ins</s>, <s>streaks and scores</s>, <s>to-do lists</s>, <s>daily logging</s> and <s>a community feed</s>.</p></div>
+ <div class="cols c3">
+  <div><span class="num">01</span><b>Less to do, not more</b><p>At most two things on Today, each with its action built in. Everything else is handled quietly.</p></div>
+  <div><span class="num">02</span><b>Help comes to her</b><p>The app asks family for her, finds the right KU group, and sends reminders to Robert.</p></div>
+  <div><span class="num">03</span><b>A person is always one tap away</b><p>Help is the center tab. Jordan, the helpline and 988 are never far.</p></div>
+ </div>
+ <div class="panels three g96">
+  <figure><div class="panel"><video class="phone loop" src="beside-cs/videos/loops/today.mp4" poster="beside-cs/posters/loop-today.jpg" muted loop playsinline preload="metadata" width="390" height="844" aria-label="Today tab: tapping Remind him, then recording the reminder"></video></div><figcaption><b>Today</b>What needs her today, with the fix built in</figcaption></figure>
+  <figure><div class="panel blue"><video class="phone loop" src="beside-cs/videos/loops/help.mp4" poster="beside-cs/posters/loop-help.jpg" muted loop playsinline preload="metadata" width="390" height="844" aria-label="Help tab: Maria asks out loud and gets an answer from KUMC"></video></div><figcaption><b>Help</b>Talk or type. Answers from KUMC, or a real person</figcaption></figure>
+  <figure><div class="panel rose"><video class="phone loop" src="beside-cs/videos/loops/circle.mp4" poster="beside-cs/posters/loop-circle.jpg" muted loop playsinline preload="metadata" width="390" height="844" aria-label="Asking Leila to cover Saturday afternoon"></video></div><figcaption><b>Circle</b>Family and helpers, asked for her</figcaption></figure>
+ </div>
+</div></section>
+
+<section class="band" id="onboarding">
+ <div class="wrap">
+  <div class="split"><div><p class="label">05 · Onboarding</p><h2>Each of them sets up their own phone.</h2></div>
+  <p class="aside">Maria starts with a code from the clinic. Then she shows Robert a code, and he sets up his own phone, choosing what she can see while Jordan is there.</p></div>
+  <dl class="cols c4">
+   <div><dt>Day 0</dt><dd>Jordan joins the clinic visit. Maria scans the code before they leave.</dd></div>
+   <div><dt>Before leaving</dt><dd>A named navigator and the first call booked for Thursday</dd></div>
+   <div><dt>Weeks 1–4</dt><dd>Robert records what matters to him in his own voice</dd></div>
+   <div><dt>Day 90</dt><dd>A plan, a care team, and a home that’s ready</dd></div>
+  </dl>
+ </div>
+ <div class="scene" data-w="handoff"></div>
+</section>
+<section class="band" id="moments">
+ <div class="wrap" style="padding-top:144px;border-top:1px solid #f3f5fa1f"><p class="label">06 · Moments</p><h2>Four moments from Maria’s week.</h2><p class="lead">Each video plays when you reach it. Tap a step in the bar to jump to it.</p></div>
+ <div class="scene" id="m1" data-w="m1"></div>
+ <div class="scene" id="m2" data-w="m2"></div>
+ <div class="scene" id="m3" data-w="m3"></div>
+ <div class="scene" id="m4" data-w="m4"></div>
+</section>
+
+<section class="sec" id="navigator"><div class="wrap">
+ <div class="split"><div><p class="label">07 · Navigator</p><h2>KUMC checks in on both of them.</h2></div>
+ <p class="aside">Everything from the four moments lands on Jordan’s dashboard. Robert’s hard nights sit next to Maria’s stress check-in, and each flag comes with a next step.</p></div>
+ <figure class="g64"><div class="panel wide blue"><img src="beside-cs/screens/dashboard.png" alt="Navigator dashboard for Robert and Maria: hard nights this week, Maria’s stress, suggested next steps and recent activity" width="1440" height="1120" loading="lazy"></div><figcaption>Jordan’s view, as a Cognitive Care Network navigator</figcaption></figure>
+</div></section>
+
+<section class="sec" id="over-time"><div class="wrap">
+ <div class="split"><div><p class="label">08 · Over time</p><h2>Robert’s app gets simpler as Maria takes on more.</h2></div>
+ <p class="aside">The app follows the Global Deterioration Scale. At each stage, Robert’s screen asks less of him.</p></div>
+ <div class="panels four g64">
+  <figure><div class="panel stage"><img class="phone" src="beside-cs/screens/stage-3.png" alt="Stage 3–4 home screen" width="390" height="844" loading="lazy"></div><figcaption><b>Stages 3–4: just diagnosed</b>Mild decline to mild dementia</figcaption></figure>
+  <figure><div class="panel stage"><img class="phone" src="beside-cs/screens/stage-5.png" alt="Stage 5 screen asking whether he took his pills" width="390" height="844" loading="lazy"></div><figcaption><b>Stage 5: needs prompts</b>Can no longer live alone without help</figcaption></figure>
+  <figure><div class="panel stage"><img class="phone" src="beside-cs/screens/stage-6.png" alt="Stage 6 screen with Maria and Adam to call" width="390" height="844" loading="lazy"></div><figcaption><b>Stage 6: needs someone nearby</b>Needs help with bathing and dressing</figcaption></figure>
+  <figure><div class="panel stage"><img class="phone" src="beside-cs/screens/stage-7.png" alt="Stage 7 comfort screen with music and a recorded story" width="390" height="844" loading="lazy"></div><figcaption><b>Stage 7: comfort</b>Speech and walking are lost</figcaption></figure>
+ </div>
+ <div class="panels two pair g96">
+  <figure><div class="panel"><img src="beside-cs/screens/262.png" alt="Robert’s smart display playing Maria’s reminder" width="1024" height="600" loading="lazy"></div><figcaption><b>Her voice, on his display</b>Robert hears Maria’s reminders in her own voice, and can answer “done”</figcaption></figure>
+  <figure><div class="panel rose"><div class="notif"><div class="app"><svg viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" rx="6" fill="#2F4F8F"/><path d="M5.6 16.1L10.4 7.3C11.3 5.5 12.7 5.5 13.6 7.3L18.3 15.1" fill="none" stroke="#fff" stroke-width="2.8" stroke-linecap="round"/></svg>Beside, now</div><b>Some of Robert’s day is moving to you</b>Robert has been missing more of his reminders. From Monday, his pill reminders come to you too. Jordan can talk it through with you both.</div></div><figcaption><b>Never a surprise</b>When a stage changes, Maria hears it gently, with a person to talk to</figcaption></figure>
+ </div>
+ <div class="g96">
+  <h3>Control shifts gradually, never all at once</h3>
+  <div class="legend"><span class="who r">Robert</span><span class="who m">Maria and the care circle</span></div>
+  <div class="bars" id="bars"></div>
+  <p class="src">Stages 1–2 show no decline, so Robert runs the app himself.</p>
+ </div>
+</div></section>
+
+<section class="sec" id="trust"><div class="wrap">
+ <div class="split"><div><p class="label">09 · Trust</p><h2>Built to be trusted by families and by KUMC.</h2></div>
+ <p class="aside">Robert chooses what Maria can see while he still can. Maria’s notes stay hers.</p></div>
+ <div class="cols c4">
+  <div><b>Answers only from KUMC</b><p>Every answer shows its source, and clinicians review the content.</p></div>
+  <div><b>Says when it doesn’t know</b><p>No guessing. The question goes to Jordan or a pharmacist.</p></div>
+  <div><b>Hands off to people</b><p>Jordan, the Alzheimer’s helpline (800-272-3900) and 988 are always close.</p></div>
+  <div><b>Consent and privacy</b><p>Robert’s consent first. Family get tasks, not records.</p></div>
+ </div>
+ <h3 class="g96">Robert’s health information, wherever it goes</h3>
+ <table>
+  <thead><tr><th scope="col">Where it goes</th><th scope="col">How the design handles it</th></tr></thead>
+  <tbody>
+   <tr><td>Texts to Leila</td><td>Only the time and place. No diagnosis or medicines, and Robert agreed to share with her.</td></tr>
+   <tr><td>Reminders on Robert’s speaker</td><td>Said without medicine names, on a device KUMC has approved</td></tr>
+   <tr><td>Asking Help by voice</td><td>The AI company signs an agreement with KUMC, keeps nothing and never trains on it</td></tr>
+   <tr><td>Robert’s voice recordings</td><td>Encrypted, and shared only with the people he picks</td></tr>
+   <tr><td>Joining the research pool</td><td>A separate consent for each study, never bundled into sign-up</td></tr>
+  </tbody>
+ </table>
+ <p class="src">KUMC also needs business associate agreements, encryption everywhere, Face ID or a passcode, an access log and a lost-phone plan. Still to confirm with KUMC’s privacy office and IRB.</p>
+</div></section>
+
+<section class="band dusk" id="impact"><div class="wrap">
+ <p class="label">10 · Impact</p>
+ <h2>What KUMC gets.</h2>
+ <dl class="cols c3">
+  <div><dt>Two people in care</dt><dd>The caregiver is supported, not just the patient</dd></div>
+  <div><dt>Fewer crises</dt><dd>Patterns caught between visits, before an ER trip</dd></div>
+  <div><dt>Builds on the CCN</dt><dd>Navigators, protocols and monthly care management</dd></div>
+  <div><dt>Every stage</dt><dd>One product from diagnosis through grief support</dd></div>
+  <div><dt>Documented care</dt><dd>Check-ins and flags may support care management billing <small>(to confirm)</small></dd></div>
+  <div><dt>Research</dt><dd>A consented pool of families for ADRC studies</dd></div>
+ </dl>
+</div></section>
+
+<section class="sec" id="feedback"><div class="wrap split" style="align-items:start">
+ <div><p class="label">11 · Feedback</p><h2>Thoughts, comments, concerns?</h2><p class="lead">This is a student project, and I’m still working on it. Tell me what worked and what you would change.</p></div>
+ <div>
+ <form class="fb" id="fb" name="feedback" method="POST" data-netlify="true" netlify-honeypot="bot-field" novalidate>
+  <input type="hidden" name="form-name" value="feedback"><p hidden><label>Leave empty <input name="bot-field"></label></p>
+  <fieldset><legend>How clear was Maria and Robert’s story?</legend>
+   <div class="rate">
+    <label><input type="radio" name="rating" value="1"><span>1</span></label><label><input type="radio" name="rating" value="2"><span>2</span></label><label><input type="radio" name="rating" value="3"><span>3</span></label><label><input type="radio" name="rating" value="4"><span>4</span></label><label><input type="radio" name="rating" value="5"><span>5</span></label>
+    <small>1 is confusing, 5 is very clear</small>
+   </div>
+  </fieldset>
+  <div><label for="fb-worked">What worked for you?</label><textarea id="fb-worked" name="worked" maxlength="2000"></textarea></div>
+  <div><label for="fb-change">What would you change?</label><textarea id="fb-change" name="change" maxlength="2000"></textarea></div>
+  <div class="send"><button class="btn" type="submit" id="fb-send" disabled>Send feedback<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button><span class="status" id="fb-status" role="status" aria-live="polite"></span></div>
+  <p class="fine">Your answer comes to me without your name. Only I can read it.</p>
+ </form>
+ </div>
+</div>
+<div class="wrap"><div class="resp" id="resp" hidden><h3>Responses</h3><p class="aside" id="resp-n" style="margin-top:8px;max-width:none"></p><ol id="resp-list"></ol></div></div>
+</section>
+<a class="pf-next" href="checkup.html"><div class="pf-in"><div><small>Next project</small><h2>CheckUp</h2></div><div class="pf-im"><img src="images/checkup/card.jpg" alt="CheckUp app screens" loading="lazy"></div></div></a>
+<footer><div class="wrap"><span>Beside, a case study by Sajedah Andalsi</span><span>Center for Design Research, University of Kansas</span></div></footer>
+
+<div class="tour" id="tour" role="dialog" aria-modal="true" aria-label="Beside walkthrough" hidden>
+ <div class="t-top"><span class="logo">Beside</span><button class="t-close" type="button" id="t-close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>Close</button></div>
+ <div class="t-stage">
+  <section class="slide" data-name="Who it’s for"><div class="sl t-split">
+   <div><h2 class="t-big">Maria and Robert</h2><p class="t-sub">Robert, 74, was recently diagnosed with Alzheimer’s. He still wants to run his own day. Maria, his wife, is becoming his full-time caregiver. She does nearly everything herself and rarely asks for help.</p><p class="t-sub">After a long day, would Maria open this app?</p></div>
+   <div class="t-phones"><figure><img class="shot" src="beside-cs/screens/260.png" alt="Maria’s Today screen" width="390" height="844" loading="lazy"><figcaption><span class="who m">Maria’s phone</span></figcaption></figure><figure><img class="shot" src="beside-cs/screens/257.png" alt="Robert’s home screen with four big buttons" width="390" height="844" loading="lazy"><figcaption><span class="who r">Robert’s phone</span></figcaption></figure></div>
+  </div></section>
+  <section class="slide" data-name="The problem" data-tone="dark"><div class="sl t-num">
+   <b>11 million+</b><p>unpaid caregivers look after someone with Alzheimer’s or another dementia in the US</p>
+   <p class="t-sub">Together they give 18 billion hours of care a year, and about 60% rate the emotional stress as high or very high. Source: Alzheimer’s Association, 2024 Facts and Figures</p>
+  </div></section>
+  <section class="slide" data-name="Research"><div class="sl">
+   <p class="t-quote">Don’t bring them back to your reality.”</p>
+   <p class="t-sub">Theresa Butel, hospital Alzheimer’s caregiver, formerly in home health</p>
+   <div class="t-cols" style="grid-template-columns:repeat(4,minmax(0,1fr))">
+    <div><p>Most families don’t know how to care for someone with dementia, and it exhausts them.</p><p class="in">Answers from KUMC guides, any time</p></div>
+    <div><p>No one wants to ask for help, even when they badly need it.</p><p class="in">The app does the asking</p></div>
+    <div><p>By stages 4–5, phones and remotes stop working for the patient.</p><p class="in">Robert’s screen asks less over time</p></div>
+    <div><p>In-home help runs $22–25 an hour with a 4-hour minimum.</p><p class="in">Family and free KU groups come first</p></div>
+   </div>
+  </div></section>
+  <section class="slide" data-name="What KU already has"><div class="sl">
+   <h2 class="t-big">The help exists. It can just be hard to find in time.</h2>
+   <div class="t-cols">
+    <div><b>People</b><p>Cognitive Care Network navigators, the KU Med memory clinic, and CuidaTEXT coaching by text</p><p class="in">In Beside: Jordan, one tap from any screen</p></div>
+    <div><b>Learning</b><p>KUMC caregiver guides, KU ADRC webinars, Mindful Minutes videos and KU Health System podcasts</p><p class="in">In Beside: Help answers, to listen, watch or read</p></div>
+    <div><b>Community</b><p>Three KU ADRC support groups, in Fairway or online</p><p class="in">In Beside: groups picked for Maria, with Robert covered</p></div>
+   </div>
+  </div></section>
+  <section class="slide" data-name="Principles"><div class="sl t-split">
+   <div><h2 class="t-big">Maria doesn’t need another to-do list</h2>
+    <ol class="principles"><li><b>Less to do, not more</b><span>At most two things on Today, each with its action built in</span></li><li><b>Help comes to her</b><span>The app asks family for her and finds the right KU group</span></li><li><b>A person is always one tap away</b><span>Jordan, the helpline and 988 are never far</span></li></ol></div>
+   <div class="t-phones t-phones3"><figure><img class="shot" src="beside-cs/screens/260.png" alt="Today tab" width="390" height="844" loading="lazy"><figcaption><b>Today</b></figcaption></figure><figure><img class="shot" src="beside-cs/screens/275.png" alt="Help tab" width="390" height="844" loading="lazy"><figcaption><b>Help</b></figcaption></figure><figure><img class="shot" src="beside-cs/screens/circle.png" alt="Circle tab" width="390" height="844" loading="lazy"><figcaption><b>Circle</b></figcaption></figure></div>
+  </div></section>
+  <section class="slide" data-name="Onboarding" data-tone="dark"><div class="sl"><div class="scene" data-w="handoff" data-tour></div></div></section>
+  <section class="slide" data-name="Moment 1" data-tone="dark" data-who="m"><div class="sl"><div class="scene" data-w="m1" data-tour></div></div></section>
+  <section class="slide" data-name="Moment 2" data-tone="dark" data-who="m"><div class="sl"><div class="scene" data-w="m2" data-tour></div></div></section>
+  <section class="slide" data-name="Moment 3" data-tone="dark" data-who="m"><div class="sl"><div class="scene" data-w="m3" data-tour></div></div></section>
+  <section class="slide" data-name="Moment 4" data-tone="dark" data-who="m"><div class="sl"><div class="scene" data-w="m4" data-tour></div></div></section>
+  <section class="slide" data-name="Jordan’s view"><div class="sl t-split" style="grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr)">
+   <div><h2 class="t-big">KUMC checks in on both of them</h2><p class="t-sub">Robert’s hard nights sit next to Maria’s stress check-in, and each flag comes with a next step: a care call for Robert, respite for Maria, a medication review.</p></div>
+   <img class="shot flat" src="beside-cs/screens/dashboard.png" alt="Navigator dashboard for Robert and Maria" width="1440" height="1120" loading="lazy">
+  </div></section>
+  <section class="slide" data-name="Over time" data-who="r"><div class="sl">
+   <h2 class="t-big">Robert’s app gets simpler as Maria takes on more</h2>
+   <div class="t-stages">
+    <figure><img class="shot" src="beside-cs/screens/stage-3.png" alt="Stage 3–4 home screen" width="390" height="844" loading="lazy"><figcaption><b>Stages 3–4</b>Just diagnosed</figcaption></figure>
+    <figure><img class="shot" src="beside-cs/screens/stage-5.png" alt="Stage 5 pill prompt" width="390" height="844" loading="lazy"><figcaption><b>Stage 5</b>Needs prompts</figcaption></figure>
+    <figure><img class="shot" src="beside-cs/screens/stage-6.png" alt="Stage 6 screen with Maria and Adam" width="390" height="844" loading="lazy"><figcaption><b>Stage 6</b>Needs someone nearby</figcaption></figure>
+    <figure><img class="shot" src="beside-cs/screens/stage-7.png" alt="Stage 7 comfort screen" width="390" height="844" loading="lazy"><figcaption><b>Stage 7</b>Comfort</figcaption></figure>
+   </div>
+  </div></section>
+  <section class="slide" data-name="Over time" data-who="r"><div class="sl">
+   <h2 class="t-big">Control shifts gradually, never all at once</h2>
+   <div class="legend"><span class="who r">Robert</span><span class="who m">Maria and the care circle</span></div>
+   <div class="bars" id="t-bars"></div>
+  </div></section>
+  <section class="slide" data-name="Trust"><div class="sl t-split">
+   <h2 class="t-big">Built to be trusted by families and by KUMC</h2>
+   <ul class="plain"><li><b>Answers only from KUMC content.</b> Every answer shows its source.</li><li><b>Says when it doesn’t know.</b> The question goes to Jordan or a pharmacist.</li><li><b>Hands off to people.</b> Jordan, the Alzheimer’s helpline and 988 are always close.</li><li><b>Robert’s consent, Maria’s privacy.</b> Robert chooses what Maria can see while he still can.</li></ul>
+  </div></section>
+  <section class="slide" data-name="What KUMC gets" data-tone="dark"><div class="sl">
+   <h2 class="t-big">Two people in care, from diagnosis through every stage</h2>
+   <p class="t-sub">The caregiver is supported, not just the patient. Patterns are caught between visits, before an ER trip. And it builds on the navigators KUMC already has.</p>
+   <div class="t-end"><button class="cta main" type="button" data-go="#feedback">Leave feedback<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button class="cta" type="button" data-go="#problem">Read the full case study</button></div>
+  </div></section>
+ </div>
+ <div class="t-bar">
+  <button class="t-btn" type="button" id="t-back"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="lbl">Back</span></button>
+  <div><div class="t-meta"><b id="t-name"></b><span id="t-count" aria-live="polite"></span></div><div class="t-prog" id="t-prog" aria-hidden="true"></div></div>
+  <button class="t-btn next" type="button" id="t-next"><span class="lbl">Next</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+ </div>
+</div>
+
+<script>
+{
+const W={
+ handoff:{d:44.5,title:'The handoff',sub:'Maria sets up first, then hands Robert a code',steps:[[1.1,'m','Maria starts on her own phone, with the code from the clinic'],[4.2,'m','The code links the family to Jordan at KU'],[6.95,'m','She tells it she’s the one caring for Robert'],[9.7,'m','She meets Jordan, her navigator'],[12.65,'m','She adds who else helps: Adam, Leila and Nora'],[15.6,'m','Last, she shows Robert a code'],[19.6,'r','Robert scans it with his own phone. No password.'],[23.15,'r','He chooses what Maria can see, with Jordan there'],[27.3,'r','He picks a size that’s easy to read'],[30.25,'r','His people are already there'],[33.2,'r','He practices the help button. No one gets called.'],[36.35,'r','He ends on four big buttons'],[38.85,'m','Back on Maria’s phone, she finishes'],[41.2,'b','Both phones are set. Each of them did their own part.']]},
+ m1:{d:26.1,n:1,title:'Her morning',sub:'Two things, each with the fix built in',steps:[[1.1,'m','A pill reminder arrives on her lock screen'],[4.1,'m','Today shows the only two things left'],[7.85,'m','She records the reminder in her own voice'],[12.3,'r','It plays in her voice on Robert’s kitchen display'],[16.75,'r','He taps done, and gets a thank-you'],[20,'m','Maria hears back on her lock screen'],[23.05,'m','Nothing else needs her this morning']]},
+ m2:{d:23.7,n:2,title:'A break',sub:'A break, without having to ask',steps:[[1.1,'m','In the evening, Today offers a few hours for herself'],[4.4,'m','It suggests who could cover, starting with Leila'],[7.95,'m','One tap, and the app does the asking'],[11,'b','Leila gets a plain text, no app needed'],[14.75,'b','She says yes in one tap'],[17.8,'m','Maria hears back on her lock screen'],[20.85,'m','Saturday afternoon is hers']]},
+ m3:{d:12.8,n:3,title:'Help',sub:'Help any time, from KUMC or a real person',steps:[[1.1,'m','Maria asks out loud: he won’t take his pills'],[4.8,'m','The answer comes from KUMC guides, with its source'],[9.75,'m','She can listen, watch or read more']]},
+ m4:{d:17.4,n:4,title:'Support groups',sub:'Real KU groups, picked for her',steps:[[1.1,'m','Someone to talk to: Jordan or a group'],[4.4,'m','Groups from KU ADRC, picked to fit her'],[7.75,'m','Saving a spot asks Leila to be with Robert'],[11.2,'m','On group day, it shows up on Today'],[14.55,'m','Everything coming up, in one calm list']]}};
+const WHO={m:'Maria',r:'Robert',b:''};
+const ICON={play:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l13-7.5z" fill="currentColor"/></svg>',pause:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h4v16H6zM14 4h4v16h-4z" fill="currentColor"/></svg>',replay:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5V2L7 6l5 4V7a6 6 0 1 1-6 6H4a8 8 0 1 0 8-8z" fill="currentColor"/></svg>',full:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>'};
+const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+if(!calm)document.querySelectorAll('video.loop').forEach(v=>{v.autoplay=true;v.play().catch(()=>{})});
+const vids=[];
+const seen=new IntersectionObserver(es=>{for(const e of es){const w=e.target._w;if(e.isIntersecting&&e.intersectionRatio>=.55&&document.getElementById('tour').hidden){if(!calm&&!w.held&&!w.v.ended)w.v.play().catch(()=>{})}else if(!w.v.paused)w.v.pause()}},{threshold:[0,.55]});
+document.querySelectorAll('.scene').forEach(el=>{const id=el.dataset.w,d=W[id],D=d.d;
+ const both=d.steps.some(s=>s[1]==='r');
+ el.innerHTML=`<div class="si"><div class="sh"><div><h3>${d.title}</h3><p>${d.sub}</p></div>${d.n?`<small>Moment ${d.n} of 4</small>`:''}</div>
+ <div class="vbox"><video src="beside-cs/videos/${id}.mp4" poster="beside-cs/posters/${id}.jpg" muted playsinline preload="none" aria-label="${d.title}, walkthrough video"></video><button class="big" aria-label="Play">${ICON.play}</button></div>
+ <p class="cap" aria-live="polite"></p>
+ <div class="ctrl"><button class="ic pp" aria-label="Play">${ICON.play}</button><div class="seg">${d.steps.map(([,w,c],i)=>`<button class="b${w}" data-i="${i}" aria-label="Step ${i+1}: ${c}"><span><i></i></span></button>`).join('')}</div><span class="cnt"></span><button class="ic fs" aria-label="Full screen">${ICON.full}</button></div>
+ ${both?'<div class="legend-s"><span class="who m">Maria’s phone</span><span class="who r">Robert’s phone or display</span></div>':''}</div>`;
+ const v=el.querySelector('video'),cap=el.querySelector('.cap'),cnt=el.querySelector('.cnt'),pp=el.querySelector('.pp'),big=el.querySelector('.big');
+ const segs=[...el.querySelectorAll('.seg button')],fills=segs.map(b=>b.querySelector('i'));
+ const w={v,held:false};el._w=w;vids.push(v);if(!('tour' in el.dataset))seen.observe(el);
+ d.steps.forEach((s,i)=>{const end=(d.steps[i+1]||[])[0]??D;segs[i].style.flexGrow=end-s[0]});
+ let last=-1,raf=0;
+ const show=k=>{if(k===last)return;last=k;const[,who,c]=d.steps[k];cap.textContent=(WHO[who]?WHO[who]+': ':'')+c;cnt.textContent=(k+1)+' / '+d.steps.length};
+ const draw=()=>{const T=v.currentTime,dur=v.duration||D;let k=0;
+  d.steps.forEach((s,i)=>{const a=s[0],b=(d.steps[i+1]||[])[0]??dur;if(T+.05>=a)k=i;fills[i].style.width=Math.max(0,Math.min(1,(T-a)/(b-a)))*100+'%'});
+  if(T<d.steps[0][0])fills[0].style.width=0;show(k)};
+ const loop=()=>{draw();raf=requestAnimationFrame(loop)};
+ const state=()=>{const on=!v.paused&&!v.ended;el.classList.toggle('playing',on);
+  const ic=v.ended?'replay':on?'pause':'play',lb=v.ended?'Replay':on?'Pause':'Play';pp.innerHTML=ICON[ic];pp.setAttribute('aria-label',lb);big.innerHTML=ICON[ic==='pause'?'play':ic];big.setAttribute('aria-label',lb)};
+ v.addEventListener('play',()=>{vids.forEach(o=>{if(o!==v)o.pause()});cancelAnimationFrame(raf);loop();state()});
+ v.addEventListener('pause',()=>{cancelAnimationFrame(raf);draw();state()});
+ v.addEventListener('ended',()=>{cancelAnimationFrame(raf);draw();state()});
+ v.addEventListener('seeked',draw);
+ const toggle=()=>{if(v.paused||v.ended){w.held=false;v.play().catch(()=>{})}else{w.held=true;v.pause()}};
+ pp.onclick=toggle;big.onclick=toggle;v.onclick=toggle;
+ el.querySelector('.fs').onclick=()=>{const b=el.querySelector('.vbox');if(document.fullscreenElement)document.exitFullscreen();else if(b.requestFullscreen)b.requestFullscreen().catch(()=>{});else v.webkitEnterFullscreen?.()};
+ el.querySelector('.seg').addEventListener('click',e=>{const b=e.target.closest('button[data-i]');if(!b)return;w.held=false;v.currentTime=d.steps[+b.dataset.i][0]+.01;draw();v.play().catch(()=>{})});
+ show(0);state();
+});
+const B=[['Stage 3','Mild decline',90],['Stage 4','Moderate decline',70],['Stage 5','Moderately severe decline',45],['Stage 6, early','Severe decline',20],['Stage 6, late','Severe decline',8],['Stage 7','Very severe decline',0]];
+document.getElementById('bars').innerHTML=B.map(([s,d,r])=>`<div class="bar"><div><b>${s}</b><small>${d}</small></div><div class="track" role="img" aria-label="${s}: Robert ${r}%, Maria and the care circle ${100-r}%">${r?`<i style="width:${r}%">${r>=15?r+'%':''}</i>`:''}<em>${100-r>=15?(100-r)+'%':''}</em></div></div>`).join('');
+document.getElementById('t-bars').innerHTML=document.getElementById('bars').innerHTML;
+// guided walkthrough
+{const T=document.getElementById('tour'),S=[...T.querySelectorAll('.slide')],prog=document.getElementById('t-prog'),nm=document.getElementById('t-name'),ct=document.getElementById('t-count'),back=document.getElementById('t-back'),next=document.getElementById('t-next'),opener=document.getElementById('tour-open');
+ prog.innerHTML=S.map(s=>`<i class="${s.dataset.who||''}"></i>`).join('');const bits=[...prog.children];let at=0,from=null;
+ const go=i=>{at=Math.max(0,Math.min(S.length-1,i));vids.forEach(v=>v.pause());
+  S.forEach((s,k)=>{s.classList.toggle('on',k===at);s.inert=k!==at});const s=S[at];
+  T.classList.toggle('dark',s.dataset.tone==='dark');nm.textContent=s.dataset.name;ct.textContent=(at+1)+' of '+S.length;
+  bits.forEach((b,k)=>b.classList.toggle('done',k<=at));back.disabled=at===0;next.hidden=at===S.length-1;
+  s.scrollTop=0;const sc=s.querySelector('.scene');if(sc&&!calm){const w=sc._w;w.held=false;if(w.v.ended)w.v.currentTime=0;w.v.play().catch(()=>{})}};
+ const open=()=>{from=document.activeElement;T.hidden=false;document.documentElement.style.overflow='hidden';vids.forEach(v=>v.pause());go(0);next.focus()};
+ const close=(to)=>{vids.forEach(v=>v.pause());T.hidden=true;document.documentElement.style.overflow='';if(to)document.querySelector(to).scrollIntoView();else from?.focus()};
+ opener.onclick=open;document.getElementById('t-close').onclick=()=>close();back.onclick=()=>go(at-1);next.onclick=()=>go(at+1);
+ T.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>close(b.dataset.go));
+ T.addEventListener('keydown',e=>{if(e.key==='Escape')return close();
+  if((e.key==='ArrowRight'||e.key==='ArrowLeft')&&!e.target.closest('.seg')){e.preventDefault();go(at+(e.key==='ArrowRight'?1:-1))}
+  if(e.key==='Tab'){const f=[...T.querySelectorAll('button:not([disabled]):not([hidden]),a[href],video')].filter(x=>!x.closest('[inert]')&&x.offsetParent);if(!f.length)return;const i=f.indexOf(document.activeElement);
+   if(e.shiftKey&&i<=0){e.preventDefault();f.at(-1).focus()}else if(!e.shiftKey&&i===f.length-1){e.preventDefault();f[0].focus()}}});
+}
+const links=[...document.querySelectorAll('#links a')];
+const io=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting)links.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+e.target.id))},{rootMargin:'-40% 0px -55% 0px'});
+links.forEach(a=>{const s=document.querySelector(a.getAttribute('href'));if(s)io.observe(s)});
+// feedback: Netlify Forms
+(()=>{
+ const form=document.getElementById('fb'),send=document.getElementById('fb-send'),st=document.getElementById('fb-status');
+ send.disabled=false;
+ form.addEventListener('submit',async e=>{e.preventDefault();
+  if(!form.querySelector('input[name=rating]:checked')&&!form.worked.value.trim()&&!form.change.value.trim()){st.textContent='Add a rating or a comment first';return}
+  send.disabled=true;st.textContent='Sending…';
+  try{await fetch('https://besidecasestudy.netlify.app/',{method:'POST',mode:'no-cors',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:new URLSearchParams(new FormData(form)).toString()});form.reset();st.textContent='Thank you, your feedback was sent'}
+  catch{st.textContent='That didn’t send. Check your connection and try again.'}
+  send.disabled=false});
+})();
+}
+</script>
+</body>
+</html>

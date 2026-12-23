@@ -1,0 +1,1209 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Picmates · Sajedah Andalsi</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Funnel+Display:wght@500;600;700&family=Funnel+Sans:wght@400;500&family=Outfit:wght@500;600&family=Geist:wght@400;500;600&display=swap">
+<style>
+/* Caffeine Collectiv case study. All content comes from Sajedah's Figma file (Project 4). */
+:root {
+  --bg: #ffffff; --soft: #f4f4f5; --ink: #0e0e0e; --sec: #4a4a4a; --mut: #6b6b6b;
+  --line: rgba(14, 14, 14, 0.12); --accent: #1f44ff;
+  --display: "Funnel Display", "Helvetica Neue", system-ui, sans-serif;
+  --body: "Funnel Sans", "Helvetica Neue", system-ui, sans-serif;
+  --gut: max(40px, env(safe-area-inset-left, 0px)); --gutr: max(40px, env(safe-area-inset-right, 0px));
+  color-scheme: light;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 18px/1.65 var(--body); -webkit-font-smoothing: antialiased; overflow-x: clip; }
+img { display: block; max-width: 100%; }
+a { color: inherit; text-decoration: none; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
+h1, h2, h3, p, blockquote, figure { margin: 0; }
+h1, h2, h3 { font-family: var(--display); font-weight: 600; }
+@view-transition { navigation: auto; }
+
+/* Header + reading progress */
+header { position: fixed; top: 0; left: 0; right: 0; z-index: 20; height: 68px; display: flex; align-items: center; justify-content: space-between; padding: 0 var(--gutr) 0 var(--gut); background: rgba(255, 255, 255, .92); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); box-shadow: 0 1px 0 var(--line); }
+header .name { font: 600 18px var(--display); display: flex; gap: 10px; align-items: center; }
+header .dot { width: 10px; height: 10px; border-radius: 50%; background: var(--accent); }
+header nav { display: flex; gap: 24px; font-size: 15px; color: var(--sec); }
+header nav a:hover { color: var(--accent); }
+.progress { position: fixed; top: 68px; left: 0; height: 2px; width: 100%; background: var(--accent); transform-origin: 0 50%; transform: scaleX(0); z-index: 21; }
+
+/* Hero */
+.hero { padding: 140px var(--gutr) 0 var(--gut); max-width: 1400px; margin: 0 auto; }
+.back { font-size: 15px; color: var(--mut); display: inline-flex; gap: 8px; }
+.back:hover { color: var(--accent); }
+.meta { margin-top: 32px; font-size: 15px; color: var(--mut); display: flex; flex-wrap: wrap; gap: 4px 0; }
+.meta span + span::before { content: "·"; margin: 0 10px; }
+.hero h1 { font-size: clamp(64px, 11vw, 176px); line-height: .86; letter-spacing: -0.065em; font-weight: 700; margin-top: 16px; }
+.hero .sub { display: grid; grid-template-columns: 1fr auto; gap: 24px 48px; align-items: end; margin-top: 28px; }
+.hero .sub p { font-size: clamp(20px, 2vw, 26px); color: var(--sec); max-width: 36ch; line-height: 1.4; }
+.pill { display: inline-flex; align-items: center; height: 50px; padding: 0 24px; border-radius: 99px; background: var(--accent); color: #fff; font-weight: 500; font-size: 16px; white-space: nowrap; transition: background-color .25s; }
+.pill:hover { background: var(--ink); }
+.cover { margin: 56px auto 0; max-width: 1400px; padding: 0 var(--gutr) 0 var(--gut); }
+.cover .im { border-radius: 24px; overflow: hidden; aspect-ratio: 16 / 9; background: var(--soft); position: relative; }
+.cover .im > img { position: absolute; left: 0; top: -10%; width: 100%; height: 120%; object-fit: cover; will-change: transform; }
+.stats { max-width: 1400px; margin: 0 auto; padding: 48px var(--gutr) 0 var(--gut); display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; }
+.stat { border-top: 2px solid var(--ink); padding-top: 16px; }
+.stat .n { font: 700 clamp(44px, 5vw, 72px)/1 var(--display); letter-spacing: -0.05em; font-variant-numeric: tabular-nums; }
+.stat .l { font-size: 15px; color: var(--sec); margin-top: 8px; }
+
+/* Body: sticky contents + sections */
+.body { max-width: 1400px; margin: 0 auto; padding: 120px var(--gutr) 0 var(--gut); display: grid; grid-template-columns: 220px 1fr; gap: 64px; }
+.toc { position: sticky; top: 108px; align-self: start; }
+.toc p { font-size: 14px; color: var(--mut); margin-bottom: 14px; }
+.toc ol { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; font-size: 15px; }
+.toc a { display: flex; align-items: center; gap: 12px; color: var(--mut); transition: color .25s; }
+.toc a i { width: 16px; height: 2px; background: var(--line); transition: width .35s cubic-bezier(.2, .7, .2, 1), background-color .25s; }
+.toc a.on { color: var(--ink); font-weight: 500; }
+.toc a.on i { width: 32px; background: var(--accent); }
+section { padding-bottom: 140px; scroll-margin-top: 100px; }
+.eyebrow { font-size: 15px; color: var(--accent); font-weight: 500; }
+section h2 { font-size: clamp(36px, 4.4vw, 64px); line-height: 1; letter-spacing: -0.045em; margin-top: 12px; max-width: 18ch; }
+.lead { font-size: 21px; color: var(--sec); max-width: 60ch; margin-top: 24px; line-height: 1.55; }
+.grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-top: 48px; }
+.grid3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin-top: 48px; }
+.item { border-top: 1px solid var(--line); padding-top: 18px; }
+.item b { display: block; font: 600 21px/1.25 var(--display); letter-spacing: -0.02em; }
+.item p { color: var(--sec); font-size: 16px; margin-top: 8px; }
+.item .num { font: 600 14px var(--display); color: var(--accent); display: block; margin-bottom: 8px; }
+figure { margin-top: 48px; }
+figure .im { border-radius: 18px; overflow: hidden; background: var(--soft); position: relative; }
+figure img { width: 100%; height: 100%; object-fit: cover; }
+figcaption { font-size: 15px; color: var(--mut); margin-top: 12px; }
+.figs2 { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+.figs2 figure { margin-top: 48px; }
+
+/* Placeholders */
+.todo { color: var(--accent); }
+.ph { display: flex; flex-direction: column; justify-content: flex-end; gap: 2px; padding: 18px; font-size: 14px; color: var(--mut); background: var(--soft); }
+.ph b { color: var(--accent); font-weight: 600; }
+
+/* Constraints: can vs can't */
+.split { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-top: 48px; }
+.split > div { border-radius: 20px; padding: 28px; }
+.split .yes { background: var(--soft); }
+.split .no { border: 1px solid var(--line); }
+.split h3 { font-size: 22px; letter-spacing: -0.02em; display: flex; align-items: center; gap: 10px; }
+.split h3 i { width: 10px; height: 10px; border-radius: 50%; background: var(--accent); }
+.split .no h3 i { background: transparent; border: 2px solid var(--mut); }
+.split ul { margin: 16px 0 0; padding: 0; list-style: none; display: grid; gap: 10px; font-size: 16px; color: var(--sec); }
+
+/* Survey bars */
+.bars { margin-top: 48px; display: grid; gap: 18px; max-width: 860px; }
+.bars h3 { font-size: 20px; letter-spacing: -0.02em; margin-top: 16px; }
+.bar { display: grid; grid-template-columns: 80px 1fr; gap: 20px; align-items: center; }
+.bar .f { font: 700 26px var(--display); letter-spacing: -0.03em; font-variant-numeric: tabular-nums; }
+.bar .t { font-size: 16px; color: var(--sec); }
+.bar .track { grid-column: 2; height: 8px; border-radius: 99px; background: var(--soft); overflow: hidden; margin-top: 8px; }
+.bar .track i { display: block; height: 100%; width: var(--w); background: var(--accent); border-radius: 99px; transform-origin: 0 50%; transition: transform 1.1s cubic-bezier(.2, .7, .2, 1); }
+.anim .bar .track i { transform: scaleX(0); }
+.anim .bars.in .bar .track i { transform: scaleX(1); }
+
+/* Quotes */
+blockquote { margin-top: 48px; font: 500 clamp(28px, 3.2vw, 44px)/1.18 var(--display); letter-spacing: -0.03em; max-width: 26ch; padding-left: 28px; border-left: 4px solid var(--accent); }
+blockquote cite { display: block; font: 400 15px var(--body); letter-spacing: 0; color: var(--mut); margin-top: 16px; font-style: normal; }
+.qpair { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-top: 48px; }
+.q { border-radius: 20px; padding: 28px; background: var(--soft); }
+.q.miss { background: var(--ink); color: #fff; }
+.q span { font: 600 14px var(--display); color: var(--accent); }
+.q.miss span { color: #8fa2ff; }
+.q p { font: 500 22px/1.35 var(--display); letter-spacing: -0.02em; margin-top: 12px; }
+
+/* Persona */
+.persona { display: grid; grid-template-columns: 280px 1fr; gap: 40px; margin-top: 48px; align-items: start; }
+.persona .im { aspect-ratio: 4 / 5; border-radius: 20px; overflow: hidden; }
+.persona blockquote { margin-top: 0; font-size: clamp(24px, 2.4vw, 32px); }
+.tags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 24px; }
+.tags span { border: 1px solid var(--line); border-radius: 99px; padding: 6px 14px; font-size: 14px; }
+
+/* Prototype versions */
+.versions { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 24px; }
+.v { border: 1px solid var(--line); border-radius: 18px; padding: 22px; transition: border-color .25s, transform .35s cubic-bezier(.2, .7, .2, 1); }
+.v:hover { border-color: var(--accent); transform: translateY(-4px); }
+.v span { font: 700 32px var(--display); color: var(--accent); letter-spacing: -0.04em; }
+.v b { display: block; font: 600 18px var(--display); margin-top: 8px; }
+.v p { font-size: 15px; color: var(--sec); margin-top: 6px; }
+
+/* Next project */
+.next { display: block; background: var(--ink); color: #fff; margin-top: 40px; position: relative; overflow: hidden; }
+.next .in { max-width: 1400px; margin: 0 auto; padding: 120px var(--gutr) 120px var(--gut); display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: center; }
+.next small { color: rgba(255, 255, 255, .6); font-size: 15px; }
+.next h2 { font-size: clamp(56px, 8vw, 128px); line-height: .9; letter-spacing: -0.06em; margin-top: 12px; transition: color .25s; }
+.next:hover h2 { color: #8fa2ff; }
+.next .im { border-radius: 20px; overflow: hidden; aspect-ratio: 1150 / 759; }
+.next .im img { width: 100%; height: 100%; object-fit: cover; transition: transform .8s cubic-bezier(.2, .7, .2, 1); }
+.next:hover .im img { transform: scale(1.04); }
+footer { background: var(--ink); color: rgba(255, 255, 255, .6); padding: 0 var(--gutr) 40px var(--gut); font-size: 15px; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 16px; }
+footer nav { display: flex; gap: 20px; flex-wrap: wrap; }
+footer a:hover { color: #fff; }
+
+/* Reveal */
+.rv { transition: opacity .9s cubic-bezier(.2, .7, .2, 1), transform .9s cubic-bezier(.2, .7, .2, 1); }
+.anim .rv:not(.in) { opacity: 0; transform: translateY(36px); }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .cover .im > img { transform: none !important; }
+  .anim .bar .track i { transform: none; }
+  @view-transition { navigation: none; }
+}
+
+@media (max-width: 1024px) {
+  .body { grid-template-columns: 1fr; gap: 0; padding-top: 88px; }
+  .toc { display: none; }
+  .stats { grid-template-columns: 1fr 1fr; }
+  .next .in { grid-template-columns: 1fr; }
+}
+@media (max-width: 720px) {
+  :root { --gut: max(16px, env(safe-area-inset-left, 0px)); --gutr: max(16px, env(safe-area-inset-right, 0px)); }
+  body { font-size: 17px; }
+  header nav { gap: 16px; font-size: 14px; }
+  header nav a.opt { display: none; }
+  .hero { padding-top: 104px; }
+  .hero .sub { grid-template-columns: 1fr; }
+  .cover .im { aspect-ratio: 4 / 3; border-radius: 18px; }
+  .grid2, .grid3, .split, .figs2, .qpair, .versions { grid-template-columns: 1fr; }
+  .persona { grid-template-columns: 1fr; }
+  .persona .im { max-width: 240px; }
+  section { padding-bottom: 96px; }
+  .lead { font-size: 18px; }
+  .bar { grid-template-columns: 64px 1fr; gap: 14px; }
+  .bar .f { font-size: 22px; }
+}
+
+/* Caffeine Collectiv: one calm reading column */
+.cc .hero h1 { font-size: clamp(52px, 8.4vw, 132px); line-height: .9; }
+.cc .body { grid-template-columns: 200px minmax(0, 760px); justify-content: start; gap: 80px; }
+.cc section { padding-bottom: 120px; }
+.cc section h2 { font-size: clamp(32px, 3.6vw, 48px); line-height: 1.08; letter-spacing: -0.035em; max-width: 22ch; }
+.cc .lead { font-size: 19px; line-height: 1.7; color: var(--sec); max-width: 64ch; }
+.cc .note { margin-top: 28px; padding: 20px 24px; border-radius: 16px; background: var(--soft); font-size: 16px; color: var(--sec); max-width: 64ch; }
+.cc .note b { color: var(--ink); font-weight: 600; }
+.cc figure .im { border-radius: 16px; border: 1px solid var(--line); }
+.cc .bars h3 { font: 500 17px var(--body); color: var(--ink); letter-spacing: 0; margin-top: 28px; }
+.cc .bars h3 small { color: var(--mut); font-size: 15px; margin-left: 8px; }
+.cc .bar { grid-template-columns: 64px 1fr; row-gap: 4px; }
+.cc .bar .f { font-size: 20px; }
+.cc .bar .t { font-size: 16px; }
+.cc .stats { grid-template-columns: repeat(4, 1fr); }
+.cc .stat { border-top-width: 1px; }
+.cc .stat .n { font-size: clamp(40px, 4.4vw, 60px); }
+.feat { display: grid; grid-template-columns: 220px 1fr; gap: 40px; align-items: start; padding: 40px 0; border-top: 1px solid var(--line); }
+.feat:first-of-type { margin-top: 40px; }
+.feat .shot { border-radius: 22px; overflow: hidden; border: 1px solid var(--line); aspect-ratio: 390 / 844; background: var(--soft); }
+.feat .shot img { width: 100%; height: 100%; object-fit: cover; object-position: top; }
+.feat .num { font: 600 14px var(--display); color: var(--accent); }
+.feat h3 { font-size: 24px; letter-spacing: -0.02em; margin-top: 6px; }
+.feat p { color: var(--sec); font-size: 17px; margin-top: 10px; }
+.feat ul { margin: 14px 0 0; padding-left: 18px; color: var(--sec); font-size: 16px; display: grid; gap: 6px; }
+.shots3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 40px; }
+.shots3 figure { margin: 0; }
+.shots3 .im { aspect-ratio: 390 / 844; border-radius: 18px !important; }
+.shots3 img { object-position: top; }
+.before { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 40px; }
+.before > div { border: 1px solid var(--line); border-radius: 16px; padding: 22px 24px; }
+.before span { font: 600 13px var(--display); letter-spacing: .04em; text-transform: uppercase; color: var(--mut); }
+.before .after span { color: var(--accent); }
+.before p { margin-top: 8px; font-size: 17px; }
+.cc .cover .im { aspect-ratio: 2300 / 1518; border-radius: 20px; }
+@media (max-width: 1024px) { .cc .body { grid-template-columns: 1fr; } }
+@media (max-width: 720px) {
+  .cc .stats { grid-template-columns: 1fr 1fr; }
+  .feat { grid-template-columns: 1fr; gap: 20px; }
+  .feat .shot { max-width: 220px; }
+  .shots3 { grid-template-columns: repeat(3, 1fr); gap: 8px; }
+  .before { grid-template-columns: 1fr; }
+}
+
+/* ===== Picmates ===== */
+.pm-logo { height: 22px; width: auto; display: inline-block; vertical-align: -3px; margin-right: 8px; }
+.cc .hero h1 { display: flex; align-items: center; gap: .14em; }
+.cc .hero h1 img { height: .78em; width: auto; flex: none; }
+
+/* Cover: live app composition */
+.pm .cover .im { aspect-ratio: 16 / 9; background: #F5F2EB; border: 0; }
+.stage { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; gap: 0; perspective: 1400px; }
+.stage .ph { position: absolute; pointer-events: none; transition: transform .6s cubic-bezier(.2,.7,.2,1); }
+.stage .p1 { transform: translate3d(calc(-108% + var(--mx,0px) * -1), calc(4% + var(--my,0px) * -1), 0) rotate(-6deg); }
+.stage .p2 { transform: translate3d(calc(var(--mx,0px) * .6), calc(-2% + var(--my,0px) * .6), 0); z-index: 2; }
+.stage .p3 { transform: translate3d(calc(108% + var(--mx,0px) * -1.4), calc(6% + var(--my,0px) * -1.4), 0) rotate(6deg); }
+.stage .ph { width: min(26%, 300px); }
+
+/* Phone */
+.ph { --cr: #F5F2EB; --sd: #E5DFD5; --es: #2B211C; --st: #857A70; --s: 1; width: 244px; aspect-ratio: 390 / 844; border-radius: 34px; background: var(--cr); color: var(--es); position: relative; overflow: hidden; flex: none; font-family: "Geist", var(--body); font-size: 10.5px; line-height: 1.35; box-shadow: 0 0 0 1px rgba(43,33,28,.08), 0 30px 60px -30px rgba(43,33,28,.45); container-type: inline-size; user-select: none; -webkit-user-select: none; }
+.ph * { box-sizing: border-box; }
+.ph .sb { position: absolute; top: 0; left: 0; right: 0; height: 34px; display: flex; align-items: center; justify-content: space-between; padding: 6px 22px 0 26px; font: 600 11px "Geist", sans-serif; z-index: 5; }
+.ph .sb svg { height: 9px; width: auto; }
+.ph .hi { position: absolute; bottom: 7px; left: 50%; width: 36%; height: 4px; border-radius: 4px; background: var(--es); transform: translateX(-50%); z-index: 9; }
+.ph .scr { position: absolute; inset: 34px 0 0; padding: 6px 12px 0; display: flex; flex-direction: column; }
+.ph .bk { width: 14px; height: 14px; margin: 4px 0 8px; }
+.ph h4 { font: 600 17px/1.15 "Outfit", var(--display); letter-spacing: -0.01em; margin: 0; }
+.ph .sm { color: var(--st); font-size: 9.5px; margin-top: 3px; }
+.ph .lbl { color: var(--st); font-size: 8.5px; margin: 12px 0 6px; }
+.ph .btn { display: flex; align-items: center; justify-content: center; gap: 6px; height: 30px; border-radius: 99px; background: var(--es); color: var(--cr); font: 600 10px "Geist", sans-serif; border: 0; width: 100%; cursor: pointer; transition: background-color .25s, opacity .25s, transform .2s; }
+.ph .btn:active { transform: scale(.97); }
+.ph .btn.l { background: var(--sd); color: var(--es); }
+.ph .btn.w { background: #fff; color: var(--es); }
+.ph .btn.off { background: var(--sd); color: var(--st); }
+.ph .btn.sm2 { height: 22px; width: auto; padding: 0 10px; font-size: 8.5px; display: inline-flex; }
+.ph .foot { margin-top: auto; padding-bottom: 22px; display: grid; gap: 6px; }
+.ph .card { background: #fff; border-radius: 14px; }
+.ph .av { width: 30px; height: 30px; border-radius: 50%; object-fit: cover; flex: none; }
+.ph .ph-img { border-radius: 10px; object-fit: cover; width: 100%; height: 100%; display: block; }
+.ph .row { display: flex; align-items: center; gap: 8px; padding: 8px; }
+.ph .row b { font-weight: 500; font-size: 10px; display: block; }
+.ph .row small { color: var(--st); font-size: 8px; display: block; margin-top: 1px; }
+.ph .chip { margin-left: auto; background: var(--sd); border-radius: 99px; padding: 4px 8px; font-size: 8px; white-space: nowrap; transition: background-color .25s, color .25s; }
+.ph .chip.dk { background: var(--es); color: var(--cr); }
+.ph .stack-av { display: flex; } .ph .stack-av img { width: 14px; height: 14px; border-radius: 50%; border: 1.5px solid #fff; margin-left: -4px; object-fit: cover; }
+.ph .sheet { position: absolute; left: 0; right: 0; bottom: 0; background: var(--cr); border-radius: 22px 22px 0 0; padding: 16px 12px 22px; transform: translateY(102%); transition: transform .45s cubic-bezier(.2,.7,.2,1); z-index: 7; text-align: center; }
+.ph .sheet::before { content: ""; display: block; width: 26px; height: 3px; border-radius: 3px; background: var(--sd); margin: -8px auto 10px; }
+.ph .dim { position: absolute; inset: 0; background: rgba(43,33,28,.35); opacity: 0; pointer-events: none; transition: opacity .35s; z-index: 6; }
+.ph.open .sheet { transform: none; } .ph.open .dim { opacity: 1; pointer-events: auto; }
+.ph .toast { position: absolute; left: 50%; top: 46px; transform: translate(-50%, -10px); background: var(--es); color: var(--cr); padding: 6px 12px; border-radius: 99px; font-size: 9px; opacity: 0; transition: opacity .3s, transform .3s; z-index: 8; white-space: nowrap; pointer-events: none; }
+.ph .toast.on { opacity: 1; transform: translate(-50%, 0); }
+.ph.dark { --cr: #2B211C; background: #2B211C; color: #F5F2EB; } .ph.dark .hi { background: #F5F2EB; }
+
+/* Welcome */
+.mos { display: grid; grid-template-columns: repeat(3, 1fr); gap: 5px; height: 47%; overflow: hidden; margin: 0 -2px; -webkit-mask: linear-gradient(#000 82%, transparent); mask: linear-gradient(#000 82%, transparent); }
+.mos > div { display: grid; gap: 5px; align-content: start; }
+.mos img { width: 100%; border-radius: 9px; object-fit: cover; }
+.mos > div:nth-child(2) { margin-top: -18px; }
+.mos > div { animation: drift 16s ease-in-out infinite alternate; }
+.mos > div:nth-child(2) { animation-direction: alternate-reverse; }
+@keyframes drift { to { transform: translateY(-14%); } }
+.wel h4 { font-size: 19px; margin-top: 6px; }
+
+/* Photo access + alert */
+.g3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 5px; margin-top: 12px; }
+.g3 img { aspect-ratio: 3/4; }
+.checks { margin-top: -18px; position: relative; padding: 4px 10px; }
+.checks div { display: flex; gap: 8px; align-items: center; padding: 7px 0; font-size: 8.5px; }
+.checks div + div { border-top: 1px solid var(--cr); }
+.checks i { width: 14px; height: 14px; border-radius: 50%; background: var(--sd); flex: none; display: grid; place-items: center; font-style: normal; font-size: 7px; }
+.ios { position: absolute; left: 50%; top: 40%; width: 64%; transform: translate(-50%, -50%) scale(1.08); opacity: 0; transition: opacity .25s, transform .25s; background: rgba(250,250,250,.96); border-radius: 12px; text-align: center; z-index: 8; pointer-events: none; font-family: -apple-system, "Helvetica Neue", sans-serif; color: #000; }
+.ios.on { opacity: 1; transform: translate(-50%, -50%); pointer-events: auto; }
+.ios p { padding: 10px 10px 8px; font-size: 7.5px; margin: 0; line-height: 1.3; } .ios p b { display: block; font-size: 9px; margin-bottom: 3px; }
+.ios button { display: block; width: 100%; border: 0; border-top: 1px solid rgba(0,0,0,.12); background: none; color: #0a7aff; font-size: 9px; padding: 7px 0; cursor: pointer; font-family: inherit; }
+.ph.alert .dim { opacity: 1; pointer-events: auto; }
+
+/* Finding trips */
+.pills { display: grid; gap: 5px; margin: 12px -12px 0; overflow: hidden; }
+.pills div { display: flex; gap: 4px; }
+.pills span { height: 30px; min-width: 14px; border-radius: 99px; background: var(--sd); flex: none; transition: width .6s cubic-bezier(.2,.7,.2,1), background-color .4s; width: 14px; overflow: hidden; }
+.pills span.d { background: var(--es); } .pills span.w { width: 60px; }
+.pills span.p { width: 64px; background-size: cover; background-position: center; }
+.pills div:nth-child(1) { animation: slide 7s linear infinite alternate; } .pills div:nth-child(2) { animation: slide 9s linear infinite alternate-reverse; } .pills div:nth-child(3) { animation: slide 8s linear infinite alternate; }
+@keyframes slide { from { transform: translateX(0); } to { transform: translateX(-60px); } }
+.trip { cursor: pointer; } .trip .rad { width: 14px; height: 14px; border-radius: 50%; border: 1.5px solid var(--sd); margin-left: 6px; flex: none; display: grid; place-items: center; transition: background-color .25s, border-color .25s; }
+.trip.on .rad { background: var(--es); border-color: var(--es); } .trip.on .rad::after { content: ""; width: 5px; height: 5px; border-radius: 50%; background: #fff; }
+
+/* Calendar */
+.cal { display: grid; grid-template-columns: repeat(7, 1fr); row-gap: 4px; text-align: center; font-size: 8.5px; margin-top: 6px; }
+.cal span { height: 22px; display: grid; place-items: center; position: relative; }
+.cal .h { color: var(--st); font-size: 7px; height: 14px; }
+.cal .in { background: var(--sd); } .cal .s { background: linear-gradient(90deg, transparent 50%, var(--sd) 50%); } .cal .e { background: linear-gradient(90deg, var(--sd) 50%, transparent 50%); }
+.cal .s b, .cal .e b { width: 22px; height: 22px; border-radius: 50%; background: var(--es); color: var(--cr); display: grid; place-items: center; font-weight: 500; }
+
+/* Name faces */
+.faces { display: flex; justify-content: space-between; margin-top: 12px; }
+.faces button { border: 0; background: none; padding: 0; display: grid; justify-items: center; gap: 4px; cursor: pointer; font: inherit; color: var(--st); font-size: 7.5px; position: relative; }
+.faces img { width: 36px; height: 36px; border-radius: 50%; object-fit: cover; transition: box-shadow .25s, transform .25s; }
+.faces button.cur img { box-shadow: 0 0 0 2px var(--cr), 0 0 0 3.5px var(--es); transform: scale(1.05); }
+.faces button.ok { color: var(--es); font-weight: 500; }
+.faces button.ok::after { content: "✓"; position: absolute; top: 25px; right: -2px; width: 12px; height: 12px; border-radius: 50%; background: var(--es); color: #fff; font-size: 6.5px; display: grid; place-items: center; border: 1.5px solid var(--cr); }
+.namebox { display: flex; align-items: center; gap: 8px; margin-top: 12px; padding: 6px 6px 6px 6px; border-radius: 99px; background: #fff; }
+.namebox img { width: 22px; height: 22px; border-radius: 50%; object-fit: cover; }
+.namebox span { flex: 1; font-size: 9.5px; color: var(--st); }
+.namebox span.t { color: var(--es); }
+.namebox span.t::after { content: ""; display: inline-block; width: 1px; height: 10px; background: var(--es); margin-left: 1px; vertical-align: -1px; animation: blink 1s steps(1) infinite; }
+@keyframes blink { 50% { opacity: 0; } }
+.namebox i { width: 20px; height: 20px; border-radius: 50%; background: var(--sd); color: #fff; display: grid; place-items: center; font-style: normal; font-size: 9px; transition: background-color .25s; }
+.namebox.ready i { background: var(--es); }
+
+/* Send albums + QR */
+.friends { display: grid; gap: 6px; margin-top: 14px; }
+.friends .row { cursor: pointer; }
+.friends .row.sent .chip { background: var(--es); color: var(--cr); }
+.qr { width: 62%; margin: 12px auto 8px; padding: 10px; background: #fff; border-radius: 14px; }
+.qr svg { display: block; width: 100%; height: auto; }
+
+/* Swipe */
+.swtop { display: flex; justify-content: space-between; align-items: center; font-size: 9px; margin-top: 2px; }
+.swbar { height: 2px; background: var(--sd); border-radius: 2px; margin: 8px 0 10px; overflow: hidden; } .swbar i { display: block; height: 100%; background: var(--es); width: 75%; transition: width .4s; }
+.stack { position: relative; height: 58%; }
+.sc { position: absolute; inset: 0; border-radius: 16px; overflow: hidden; background: #ddd center / cover; box-shadow: 0 10px 24px -14px rgba(43,33,28,.6); touch-action: pan-y; cursor: grab; transition: transform .45s cubic-bezier(.2,.7,.2,1), opacity .45s; }
+.sc:nth-last-child(2) { transform: translateY(6px) scale(.96); } .sc:nth-last-child(n+3) { transform: translateY(12px) scale(.92); opacity: 0; }
+.sc .tag { position: absolute; left: 8px; top: 8px; background: rgba(255,255,255,.92); padding: 3px 7px; border-radius: 99px; font-size: 7.5px; }
+.sc .tag.b { top: auto; bottom: 10px; display: flex; gap: 4px; align-items: center; } .sc .tag.b img { width: 11px; height: 11px; border-radius: 50%; object-fit: cover; }
+.sc .stamp { position: absolute; top: 40%; left: 50%; transform: translate(-50%,-50%) scale(.6); background: rgba(255,255,255,.95); border-radius: 99px; padding: 6px 12px; font-size: 10px; font-weight: 600; opacity: 0; transition: opacity .2s, transform .2s; }
+.swhint { text-align: center; color: var(--st); font-size: 7.5px; margin-top: 14px; } .swfav { text-align: center; font-size: 8.5px; margin-top: 8px; font-weight: 500; }
+.swbtns { display: grid; grid-template-columns: 30px 1fr; gap: 8px; margin-top: auto; padding-bottom: 22px; }
+.swbtns .skip { width: 30px; height: 30px; border-radius: 50%; border: 0; background: var(--sd); cursor: pointer; font-size: 11px; color: var(--es); }
+
+/* Album */
+.fav { display: flex; gap: 8px; margin-top: 10px; }
+.fav button { border: 0; background: none; padding: 0; cursor: pointer; display: grid; justify-items: center; gap: 3px; font: inherit; font-size: 7px; color: var(--es); transition: opacity .25s; }
+.fav img { width: 30px; height: 30px; border-radius: 50%; object-fit: cover; transition: box-shadow .25s, filter .25s; }
+.fav.f button:not(.on) { opacity: .45; } .fav.f button:not(.on) img { filter: grayscale(1); }
+.fav button.on img { box-shadow: 0 0 0 2px var(--cr), 0 0 0 3.5px var(--es); }
+.fbar { display: flex; justify-content: space-between; font-size: 8px; margin-top: 10px; min-height: 11px; } .fbar a { color: var(--st); cursor: pointer; }
+.masn { columns: 3; column-gap: 5px; margin-top: 8px; flex: 1; overflow: hidden; -webkit-mask: linear-gradient(#000 80%, transparent); mask: linear-gradient(#000 80%, transparent); }
+.masn div { break-inside: avoid; margin-bottom: 5px; position: relative; transition: opacity .3s; }
+.masn div.hide { display: none; }
+.masn img.p { width: 100%; border-radius: 9px; display: block; }
+.masn img.f { position: absolute; left: 4px; bottom: 4px; width: 12px; height: 12px; border-radius: 50%; border: 1.5px solid #fff; object-fit: cover; }
+.save { position: absolute; left: 50%; bottom: 20px; transform: translateX(-50%); width: auto; padding: 0 16px; z-index: 4; box-shadow: 0 8px 18px -8px rgba(43,33,28,.6); }
+
+/* Vote */
+.big { position: relative; height: 31%; margin-top: 10px; } .big img { border-radius: 14px; }
+.big .tag { position: absolute; left: 8px; top: 8px; background: rgba(255,255,255,.92); padding: 3px 7px; border-radius: 99px; font-size: 7.5px; }
+.thumbs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-top: 8px; }
+.thumbs button { border: 0; padding: 0; background: none; cursor: pointer; border-radius: 10px; height: 44px; overflow: hidden; outline: 0; box-shadow: 0 0 0 0 var(--es); transition: box-shadow .2s; }
+.thumbs button.on { box-shadow: 0 0 0 2px var(--cr), 0 0 0 3.5px var(--es); }
+.thumbs img { width: 100%; height: 100%; object-fit: cover; }
+.thumbs button:nth-child(1) img { object-position: 30% 60%; } .thumbs button:nth-child(3) img { object-position: 80% 50%; }
+.voters { display: flex; align-items: center; gap: 8px; margin-top: 10px; font-size: 8px; color: var(--st); }
+.voters .stack-av img { width: 16px; height: 16px; }
+.link { text-align: center; font-size: 9px; font-weight: 500; background: none; border: 0; cursor: pointer; color: inherit; font-family: inherit; padding: 6px; }
+
+/* Home */
+.greet { display: flex; justify-content: space-between; align-items: center; margin-top: 4px; }
+.resume { background: var(--es); color: var(--cr); border-radius: 14px; padding: 8px 9px 9px; margin-top: 10px; }
+.resume small { font-size: 7px; opacity: .7; }
+.resume .row { padding: 6px 0 0; }
+.resume .mini { display: flex; } .resume .mini img { width: 18px; height: 26px; border-radius: 5px; object-fit: cover; margin-right: -7px; border: 1.5px solid var(--es); }
+.resume .pg { height: 2px; background: rgba(245,242,235,.2); border-radius: 2px; margin-top: 8px; } .resume .pg i { display: block; height: 100%; width: 75%; background: var(--cr); border-radius: 2px; }
+.spot { padding: 8px; margin-top: 6px; }
+.spot .two { display: grid; grid-template-columns: 1fr 1fr; gap: 5px; margin-top: 8px; }
+.spot .btn { height: 24px; font-size: 8.5px; } .spot .btn.o { background: #fff; color: var(--es); box-shadow: inset 0 0 0 1px var(--sd); }
+.recaps { display: flex; gap: 6px; margin-top: 2px; }
+.recaps div { position: relative; flex: none; width: 60%; height: 54px; border-radius: 12px; overflow: hidden; }
+.recaps span { position: absolute; left: 6px; top: 6px; background: rgba(43,33,28,.7); color: #fff; font-size: 6.5px; padding: 2px 6px; border-radius: 99px; }
+.fab { position: absolute; left: 50%; bottom: 26px; transform: translateX(-50%); width: auto; padding: 0 14px; box-shadow: 0 8px 18px -8px rgba(43,33,28,.7); }
+
+/* Recap story */
+.story { position: absolute; inset: 0; }
+.story .sl { position: absolute; inset: 0; background: center / cover; opacity: 0; transition: opacity .8s; }
+.story .sl.on { opacity: 1; animation: kb 4s linear both; }
+@keyframes kb { from { transform: scale(1.08); } to { transform: scale(1); } }
+.story::after { content: ""; position: absolute; inset: 0; background: linear-gradient(rgba(0,0,0,.35), transparent 30%, transparent 55%, rgba(0,0,0,.6)); }
+.story .bars2 { position: absolute; top: 40px; left: 12px; right: 12px; display: flex; gap: 3px; z-index: 3; }
+.story .bars2 i { flex: 1; height: 2px; background: rgba(255,255,255,.35); border-radius: 2px; overflow: hidden; } .story .bars2 i b { display: block; height: 100%; width: 0; background: #fff; }
+.story .bars2 i.done b { width: 100%; } .story .bars2 i.cur b { animation: fill 4s linear forwards; }
+@keyframes fill { to { width: 100%; } }
+.story .cap { position: absolute; left: 14px; bottom: 44px; color: #fff; z-index: 3; }
+.story .cap small { font-size: 8px; opacity: .85; } .story .cap h5 { font: 600 24px/1 "Outfit", sans-serif; margin: 4px 0; }
+.story .top { position: absolute; top: 50px; left: 14px; right: 14px; color: #fff; z-index: 3; font-size: 8.5px; display: flex; justify-content: space-between; }
+.ph.story-ph .sb { color: #fff; }
+.ph.story-ph .hi { background: #fff; }
+
+/* Site-side pieces */
+.rail { display: flex; gap: 20px; margin-top: 40px; overflow-x: auto; padding: 10px 2px 26px; scroll-snap-type: x mandatory; scrollbar-width: none; }
+.rail::-webkit-scrollbar { display: none; }
+.rail > div { scroll-snap-align: start; flex: none; }
+.rail .cap2 { font-size: 14px; color: var(--mut); margin-top: 14px; max-width: 244px; }
+.rail .cap2 b { color: var(--ink); font-weight: 500; }
+.try { display: inline-flex; align-items: center; gap: 8px; font-size: 14px; color: var(--accent); font-weight: 500; margin-top: 18px; }
+.try::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--accent); animation: pulse 1.6s ease-in-out infinite; }
+@keyframes pulse { 50% { opacity: .3; } }
+.fr { display: flex; align-items: baseline; gap: 14px; margin-top: 24px; padding: 16px 20px; border-radius: 16px; background: var(--soft); max-width: 64ch; }
+.fr b { font: 700 32px/1 var(--display); letter-spacing: -0.04em; flex: none; }
+.fr span { font-size: 15px; color: var(--sec); }
+.fr small { display: block; font-size: 12px; color: var(--mut); letter-spacing: .04em; text-transform: uppercase; margin-bottom: 2px; }
+.hmw { display: grid; gap: 12px; margin-top: 32px; }
+.hmw div { padding: 20px 24px; border-radius: 16px; border: 1px solid var(--line); font: 500 20px/1.35 var(--display); letter-spacing: -0.015em; }
+.hmw div span { color: var(--accent); }
+.personas { display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px; margin-top: 32px; }
+.personas div { border-radius: 16px; background: var(--soft); padding: 16px 14px; }
+.personas i { width: 34px; height: 34px; border-radius: 50%; background: var(--ink); color: #fff; display: grid; place-items: center; font: 600 15px var(--display); font-style: normal; }
+.personas b { display: block; font: 600 16px var(--display); margin-top: 12px; }
+.personas span { display: block; font-size: 13px; color: var(--sec); line-height: 1.4; margin-top: 4px; }
+.tiles4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-top: 40px; }
+.tiles4 div { border-radius: 16px; padding: 18px; background: var(--soft); }
+.tiles4 b { display: block; font: 700 34px/1 var(--display); letter-spacing: -0.04em; }
+.tiles4 span { display: block; font-size: 14px; color: var(--sec); margin-top: 10px; line-height: 1.4; }
+.tiles4 .dk { background: var(--ink); color: #fff; } .tiles4 .dk span { color: rgba(255,255,255,.7); }
+.comp { margin-top: 40px; border-top: 1px solid var(--line); }
+.comp > div { display: grid; grid-template-columns: 1.1fr 1fr 1fr; gap: 20px; padding: 16px 0; border-bottom: 1px solid var(--line); font-size: 15px; align-items: start; }
+.comp b { font: 600 17px/1.3 var(--display); }
+.comp .y { color: var(--sec); } .comp .n2 { color: var(--sec); }
+.comp .y::before { content: "+ "; color: var(--accent); font-weight: 600; } .comp .n2::before { content: "– "; color: var(--mut); font-weight: 600; }
+.comp .hd { font-size: 12px; color: var(--mut); letter-spacing: .05em; text-transform: uppercase; padding: 10px 0; }
+.comp .hd span::before { content: none; }
+.gap { margin-top: 28px; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.gap > span:first-child { font: 600 17px var(--display); margin-right: 8px; }
+.gap .c { display: inline-flex; align-items: center; gap: 8px; height: 38px; padding: 0 16px; border-radius: 99px; background: var(--accent); color: #fff; font-size: 15px; }
+.tl { display: grid; grid-template-columns: repeat(4, 1fr); margin-top: 40px; position: relative; }
+.tl::before { content: ""; position: absolute; left: 0; right: 0; top: 7px; height: 2px; background: var(--line); }
+.tl div { position: relative; padding-right: 18px; }
+.tl div::before { content: ""; display: block; width: 16px; height: 16px; border-radius: 50%; background: #fff; border: 2px solid var(--ink); margin-bottom: 14px; }
+.tl div:last-child::before { background: var(--ink); }
+.tl b { font: 700 24px var(--display); letter-spacing: -0.03em; } .tl p { font-size: 14px; color: var(--sec); margin-top: 6px; line-height: 1.45; }
+.rules { margin-top: 40px; display: grid; gap: 10px; }
+.rules div { display: grid; grid-template-columns: 1fr 28px 1fr; gap: 12px; align-items: center; padding: 14px 18px; border-radius: 14px; background: var(--soft); font-size: 15px; }
+.rules s { color: var(--mut); text-decoration-color: rgba(14,14,14,.35); }
+.rules i { color: var(--accent); font-style: normal; text-align: center; font-weight: 600; }
+.rules b { font-weight: 500; }
+.steps { display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px; margin-top: 40px; counter-reset: st; }
+.steps div { border-top: 2px solid var(--ink); padding-top: 12px; }
+.steps div:last-child { border-color: var(--accent); }
+.steps b { font: 600 18px var(--display); display: block; }
+.steps span { font-size: 13.5px; color: var(--sec); display: block; margin-top: 6px; line-height: 1.45; }
+.sys { display: grid; grid-template-columns: 1.3fr 1fr; gap: 16px; margin-top: 40px; }
+.sw { display: grid; grid-template-columns: repeat(5, 1fr); border-radius: 18px; overflow: hidden; border: 1px solid var(--line); min-height: 180px; }
+.sw div { padding: 12px; display: flex; flex-direction: column; justify-content: flex-end; font-size: 12px; transition: flex .3s; }
+.sw div b { font: 600 14px var(--display); display: block; }
+.type { border-radius: 18px; background: #F5F2EB; color: #2B211C; padding: 20px; display: grid; gap: 14px; align-content: center; }
+.type div { display: flex; align-items: baseline; gap: 14px; }
+.type .aa { font-size: 44px; line-height: 1; width: 62px; flex: none; }
+.type small { font-size: 13px; color: #857A70; display: block; }
+.type b { font-weight: 600; font-size: 16px; }
+.specs { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+.specs span { font-size: 13px; padding: 6px 12px; border-radius: 99px; border: 1px solid var(--line); color: var(--sec); }
+.flow { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 40px; }
+.flow > div { border-radius: 18px; border: 1px solid var(--line); padding: 20px; }
+.flow h3 { font-size: 19px; letter-spacing: -0.02em; }
+.flow ol { list-style: none; padding: 0; margin: 14px 0 0; display: grid; gap: 8px; }
+.flow li { display: flex; gap: 10px; align-items: center; font-size: 15px; }
+.flow li span { font: 600 12px var(--display); width: 24px; height: 24px; border-radius: 50%; background: var(--soft); display: grid; place-items: center; flex: none; }
+.flow > div:nth-child(2) li span { background: var(--accent); color: #fff; }
+.measure { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin-top: 40px; }
+.measure div { border-radius: 18px; padding: 22px; background: var(--soft); }
+.measure b { font: 700 28px var(--display); letter-spacing: -0.03em; }
+.measure p { font-size: 15px; color: var(--sec); margin-top: 6px; }
+.measure small { display: inline-block; margin-top: 12px; font-size: 13px; color: var(--accent); font-weight: 500; }
+.honest { margin-top: 24px; font-size: 14px; color: var(--mut); max-width: 64ch; padding-left: 14px; border-left: 2px solid var(--line); }
+
+@media (max-width: 1024px) { .stage .ph { width: 27%; } }
+@media (max-width: 720px) {
+  .pm .cover .im { aspect-ratio: 4 / 5; }
+  .stage .ph { width: 46%; }
+  .stage .p1 { transform: translate3d(-62%, 8%, 0) rotate(-6deg); } .stage .p3 { transform: translate3d(62%, 8%, 0) rotate(6deg); }
+  .personas { grid-template-columns: 1fr 1fr; } .tiles4 { grid-template-columns: 1fr 1fr; }
+  .comp > div { grid-template-columns: 1fr; gap: 4px; } .comp .hd { display: none !important; }
+  .tl { grid-template-columns: 1fr 1fr; row-gap: 28px; } .tl::before { display: none; }
+  .rules div { grid-template-columns: 1fr; gap: 4px; } .rules i { text-align: left; transform: rotate(90deg); width: 14px; }
+  .steps { grid-template-columns: 1fr 1fr; row-gap: 20px; } .sys, .flow, .measure { grid-template-columns: 1fr; }
+  .hmw div { font-size: 18px; }
+}
+.pm .body > div { min-width: 0; }
+.ph b { color: inherit; }
+.dsc { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 16px; }
+.ph-k { border-radius: 18px; background: #F5F2EB; color: #2B211C; padding: 16px; font-family: Geist, var(--body); }
+.ph-k small { display: block; font-size: 12px; color: #857A70; margin-bottom: 12px; }
+.kit { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.kit img { width: 36px; height: 36px; border-radius: 50%; object-fit: cover; }
+.kit img.me { box-shadow: 0 0 0 2px #F5F2EB, 0 0 0 3.5px #2B211C; }
+.kb { height: 36px; padding: 0 16px; border-radius: 99px; background: #2B211C; color: #F5F2EB; font-size: 13px; font-weight: 600; display: inline-flex; align-items: center; }
+.kb.l { background: #E5DFD5; color: #2B211C; } .kb.w { background: #fff; color: #2B211C; }
+.kc { background: #E5DFD5; border-radius: 99px; padding: 5px 11px; font-size: 12px; } .kc.dk { background: #2B211C; color: #F5F2EB; }
+.kt { background: #fff; border-radius: 99px; padding: 5px 11px; font-size: 12px; box-shadow: 0 1px 4px rgba(43,33,28,.15); }
+.kr { display: flex; gap: 10px; align-items: center; background: #fff; border-radius: 16px; padding: 10px; }
+.kr img { width: 34px; height: 34px; border-radius: 50%; object-fit: cover; } .kr b { font-size: 13px; font-weight: 500; display: block; } .kr span { font-size: 11px; color: #857A70; }
+.kr em { margin-left: auto; font-style: normal; font-size: 11px; background: #E5DFD5; border-radius: 99px; padding: 4px 9px; white-space: nowrap; }
+.kph { display: grid; grid-template-columns: 1.2fr 1fr 1fr; gap: 6px; } .kph img { width: 100%; height: 64px; object-fit: cover; border-radius: 14px; } .kph img:nth-child(2) { border-radius: 99px; }
+@media (max-width: 720px) { .dsc { grid-template-columns: 1fr; } }
+.kr span { display: block; line-height: 1.3; }
+.proto { display: flex; gap: 40px; align-items: center; margin-top: 40px; flex-wrap: wrap; }
+.proto .frame { width: 340px; aspect-ratio: 390 / 844; border-radius: 44px; overflow: hidden; background: #F5F2EB; box-shadow: 0 0 0 10px #0e0e0e, 0 30px 60px -20px rgba(0,0,0,.4); margin: 10px; flex: none; }
+.proto iframe { width: 390px; height: 844px; border: 0; transform: scale(calc(340 / 390)); transform-origin: 0 0; display: block; }
+.pside { flex: 1; min-width: 220px; } .pside p { color: var(--sec); font-size: 17px; margin-bottom: 18px; max-width: 30ch; }
+@media (max-width: 720px) { .proto .frame { width: 300px; } .proto iframe { transform: scale(calc(300 / 390)); } }
+
+/* Covers: show the whole image, no crop */
+.cover .im img { top: 0 !important; height: 100% !important; transform: none !important; }
+.next .im { aspect-ratio: 3 / 2 !important; }
+
+header .name .logo { height: 30px; width: auto; display: block; }
+@media (max-width: 600px) { header .name .logo { height: 26px; } }
+</style></head>
+<body class="cc pm">
+
+<header><a class="name" href="index.html"><img class="logo" src="images/logo-blue.svg" alt="Designs by Sajedah"></a><nav aria-label="Main"><a href="gallery.html">Gallery</a><a class="opt" href="index.html#community">Community</a><a href="index.html#about">About</a><a href="index.html#contact">Contact</a></nav></header>
+<div class="progress" id="progress" aria-hidden="true"></div>
+
+<main>
+<div class="hero">
+  <a class="back" href="index.html#work">← All projects</a>
+  <p class="meta"><span>iOS app + web link</span><span>Research, UX and UI, prototyping</span><span>2026</span><span>Figma</span></p>
+  <h1><img src="images/picmates/logo.png" alt="" width="190" height="230">Picmates</h1>
+  <div class="sub">
+    <p>Every trip photo, sent to everyone in it. The app finds your group trip, sorts photos by who's in them, and sends each friend just theirs.</p>
+  </div>
+</div>
+<div class="cover"><img src="images/picmates/cover.jpg" alt="Picmates wordmark beside the Albums sent screen" style="width:100%;height:auto;display:block;border-radius:12px"></div>
+<div class="stats">
+  <div class="stat rv"><div class="n">&lt;1 in 3</div><div class="l">people send their photos to friends or family</div></div>
+  <div class="stat rv"><div class="n">80%</div><div class="l">have photos they haven't looked at since</div></div>
+  <div class="stat rv"><div class="n">43%</div><div class="l">of Gen Z plan to travel with friends</div></div>
+  <div class="stat rv"><div class="n">39</div><div class="l">final screens across 11 flows</div></div>
+</div>
+
+<div class="body">
+  <aside class="toc" aria-label="Sections">
+    <p>On this page</p>
+    <ol id="toc">
+      <li><a href="#problem"><i></i>The problem</a></li>
+      <li><a href="#research"><i></i>Research</a></li>
+      <li><a href="#heard"><i></i>What we heard</a></li>
+      <li><a href="#competition"><i></i>Competition</a></li>
+      <li><a href="#principles"><i></i>Principles</a></li>
+      <li><a href="#process"><i></i>Process</a></li>
+      <li><a href="#system"><i></i>Design system</a></li>
+      <li><a href="#prototype"><i></i>Prototype</a></li>
+      <li><a href="#onboarding"><i></i>Onboarding</a></li>
+      <li><a href="#find"><i></i>Find a trip</a></li>
+      <li><a href="#faces"><i></i>Name faces</a></li>
+      <li><a href="#send"><i></i>Send albums</a></li>
+      <li><a href="#yours"><i></i>Photos of you</a></li>
+      <li><a href="#control"><i></i>Group control</a></li>
+      <li><a href="#home"><i></i>Home and recaps</a></li>
+      <li><a href="#launch"><i></i>Launch plan</a></li>
+      <li><a href="#marketing"><i></i>Marketing</a></li>
+    </ol>
+  </aside>
+
+  <div>
+    <section id="problem">
+      <p class="eyebrow rv">The problem</p>
+      <h2 class="rv">On a group trip, everyone takes photos of everyone. Then they stay on the wrong phone.</h2>
+      <p class="lead rv">Every photo sits on whoever's phone took it, and "I'll send them later" rarely happens.</p>
+      <div class="hmw">
+        <div class="rv"><span>How might we</span> get photos to the people in them without anyone having to remember to send them?</div>
+        <div class="rv"><span>How might we</span> make sharing feel automatic instead of a chore after the trip?</div>
+      </div>
+    </section>
+
+    <section id="research">
+      <p class="eyebrow rv">Research</p>
+      <h2 class="rv">Three ways in: the numbers, the competition, and the people on the trip.</h2>
+      <div class="grid3">
+        <div class="item rv"><span class="num">01</span><b>Secondary research</b><p>Booking.com, Mixbook and Pew surveys on travel, photos and face recognition.</p></div>
+        <div class="item rv"><span class="num">02</span><b>Competitive review</b><p>Six products, plus a post-mortem of Facebook Moments.</p></div>
+        <div class="item rv"><span class="num">03</span><b>Interviews</b><p>A 26-question guide in six themes, run with five 18–34 personas.</p></div>
+      </div>
+      <div class="personas">
+        <div class="rv"><i>M</i><b>Maya, 22</b><span>Group photographer. Spring break, Gulf Shores</span></div>
+        <div class="rv"><i>D</i><b>Diego, 27</b><span>Always in the photos. Birthday trip, Mexico City</span></div>
+        <div class="rv"><i>P</i><b>Priya, 31</b><span>Privacy-conscious. Bachelorette, Nashville</span></div>
+        <div class="rv"><i>J</i><b>Jordan, 25</b><span>Photographer. Backpacking Portugal and Spain</span></div>
+        <div class="rv"><i>K</i><b>Kevin, 34</b><span>Organizer, makes photo books. Breckenridge</span></div>
+      </div>
+      <p class="honest rv">Honest note: the five interviews used AI-simulated personas to draft hypotheses quickly. Every percentage here should be re-tested with 5–8 real interviews before launch.</p>
+    </section>
+
+    <section id="heard">
+      <p class="eyebrow rv">What we heard</p>
+      <h2 class="rv">Everyone lost photos of themselves, and every shared album died after the trip.</h2>
+      <div class="bars rv" id="bars">
+        <h3>Pain points<small>share of 5 persona interviews</small></h3>
+        <div class="bar"><span class="f">100%</span><span class="t">Didn't get all the photos of themselves</span><span class="track"><i style="--w:100%"></i></span></div>
+        <div class="bar"><span class="f">100%</span><span class="t">Shared album died after the trip</span><span class="track"><i style="--w:100%"></i></span></div>
+        <div class="bar"><span class="f">100%</span><span class="t">Mixed iPhone and Android caused problems</span><span class="track"><i style="--w:100%"></i></span></div>
+        <div class="bar"><span class="f">100%</span><span class="t">Waited 2+ weeks for some photos</span><span class="track"><i style="--w:100%"></i></span></div>
+        <div class="bar"><span class="f">60%</span><span class="t">The photographer has very few photos of themselves</span><span class="track"><i style="--w:60%"></i></span></div>
+        <div class="bar"><span class="f">40%</span><span class="t">First saw a photo of themselves on someone's Instagram</span><span class="track"><i style="--w:40%"></i></span></div>
+        <div class="bar"><span class="f">40%</span><span class="t">Sharing depends on one organizer who cares</span><span class="track"><i style="--w:40%"></i></span></div>
+      </div>
+      <blockquote class="rv">"I was there, I was in every shot, and I have nothing of it."<cite>Diego, 27 · simulated persona</cite></blockquote>
+      <div class="qpair">
+        <div class="q rv"><span>Maya, 22</span><p>"I'm always the one behind the camera, so those few photos of me are the only ones I'd have."</p></div>
+        <div class="q rv"><span>Kevin, 34</span><p>"I feel like a nag, honestly, and it's my friends, so it's not like I can be mad."</p></div>
+      </div>
+      <p class="note rv"><b>Every failure traced back to one thing:</b> someone had to remember to do it.</p>
+
+      <h2 class="rv" style="margin-top:96px">People want it automatic. They also want control.</h2>
+      <div class="tiles4">
+        <div class="rv"><b>100%</b><span>have trip photos they'd never share</span></div>
+        <div class="rv"><b>80%</b><span>want to approve before anything is shared</span></div>
+        <div class="rv"><b>60%</b><span>want photos processed on the phone</span></div>
+        <div class="dk rv"><b>36%</b><span>of U.S. adults trust tech companies with face recognition (Pew, 2019)</span></div>
+      </div>
+      <p class="note rv"><b>The core design challenge:</b> have every album ready automatically, but let each person decide what leaves their phone.</p>
+    </section>
+
+    <section id="competition">
+      <p class="eyebrow rv">The competition</p>
+      <h2 class="rv">Each app solves one piece. None solve the whole trip.</h2>
+      <div class="comp rv">
+        <div class="hd"><span>App</span><span>What it does</span><span>Where it falls short</span></div>
+        <div><b>Google Photos shared albums</b><span class="y">Anyone can add, any phone</span><span class="n2">Someone has to set it up and upload</span></div>
+        <div><b>iCloud Shared Library</b><span class="y">Shares when people are nearby</span><span class="n2">Apple-only, about 6 people</span></div>
+        <div><b>Facebook Moments</b><span class="y">Face recognition sent friends their photos</span><span class="n2">Shut down in 2019, partly over privacy</span></div>
+        <div><b>POV, Lapse, Dispo</b><span class="y">Group "disposable camera"</span><span class="n2">You have to shoot in their camera</span></div>
+        <div><b>Kwikpic, Waldo</b><span class="y">Finds "photos of you" in a pool</span><span class="n2">Built for photographers and events</span></div>
+        <div><b>AirDrop, Quick Share</b><span class="y">Instant transfer nearby</span><span class="n2">Not across iPhone and Android</span></div>
+      </div>
+      <div class="gap rv"><span>The gap: nobody combines all four.</span><span class="c">Automatic</span><span class="c">Any phone</span><span class="c">Just your photos</span><span class="c">Privacy control</span></div>
+
+      <h2 class="rv" style="margin-top:96px">Facebook Moments tried this in 2015. Its failures became our rules.</h2>
+      <div class="tl rv">
+        <div><b>2015</b><p>Launches as a separate app that scans your camera roll.</p></div>
+        <div><b>2016</b><p>Photo sync pulled from Facebook. Download Moments or lose your photos.</p></div>
+        <div><b>EU</b><p>Launches without face recognition, its main feature.</p></div>
+        <div><b>2019</b><p>Shut down. Not enough people used it.</p></div>
+      </div>
+      <div class="rules">
+        <div class="rv"><s>Scanned everything, so it felt invasive</s><i>→</i><b>Scan only the trip's dates, with clear consent</b></div>
+        <div class="rv"><s>Your friend needed the app too</s><i>→</i><b>Friends receive by web link, no app needed</b></div>
+        <div class="rv"><s>Felt forced on people</s><i>→</i><b>Opt-in: each person chooses to join a trip</b></div>
+        <div class="rv"><s>Depended on face recognition</s><i>→</i><b>Fallback that works on time and place alone</b></div>
+        <div class="rv"><s>An extra review step stalled sharing</s><i>→</i><b>Albums ready by default, one tap to send</b></div>
+      </div>
+    </section>
+
+    <section id="principles">
+      <p class="eyebrow rv">Design principles</p>
+      <h2 class="rv">Six principles, straight from the research.</h2>
+      <div class="grid3">
+        <div class="item rv"><span class="num">01</span><b>Nobody has to remember</b><p>The app spots the trip and prepares every album.</p></div>
+        <div class="item rv"><span class="num">02</span><b>No app needed to receive</b><p>Friends get a link, on any phone, at full quality.</p></div>
+        <div class="item rv"><span class="num">03</span><b>Photos of you, not all the photos</b><p>Each person gets only the photos they're in.</p></div>
+        <div class="item rv"><span class="num">04</span><b>Scan only the trip, review first</b><p>Nothing leaves until you send it.</p></div>
+        <div class="item rv"><span class="num">05</span><b>The app does the asking</b><p>Votes and reminders come from the app, not a friend.</p></div>
+        <div class="item rv"><span class="num">06</span><b>Earn trust on the phone</b><p>Faces match on the device. Anyone can quietly hide a photo.</p></div>
+      </div>
+    </section>
+
+    <section id="process">
+      <p class="eyebrow rv">Design process</p>
+      <h2 class="rv">From three bold directions to one quiet one.</h2>
+      <div class="steps">
+        <div class="rv"><b>Explore</b><span>3 directions × 4 screens: Darkroom, Postcard and Native.</span></div>
+        <div class="rv"><b>Refine</b><span>7 palettes, light and dark, "Sky Aurora" gradients.</span></div>
+        <div class="rv"><b>Prototype</b><span>Live iPhone prototype with real iOS moments.</span></div>
+        <div class="rv"><b>Reset</b><span>Simplified: cream, espresso, soft photos and pills.</span></div>
+        <div class="rv"><b>Ship</b><span>39 screens across 11 flows, as editable layers.</span></div>
+      </div>
+      <div class="flow">
+        <div class="rv"><h3>Set up</h3><ol><li><span>1</span>Sign up</li><li><span>2</span>How it works</li><li><span>3</span>Photo access</li></ol></div>
+        <div class="rv"><h3>Make the albums</h3><ol><li><span>4</span>Find a trip</li><li><span>5</span>Name faces</li><li><span>6</span>Send albums</li></ol></div>
+        <div class="rv"><h3>Live with it</h3><ol><li><span>7</span>Home</li><li><span>8</span>Group vote</li><li><span>9</span>Profile</li><li><span>10</span>Trip recap</li><li><span>11</span>Photos of you</li></ol></div>
+      </div>
+    </section>
+
+    <section id="system">
+      <p class="eyebrow rv">Design system</p>
+      <h2 class="rv">Warm, quiet and photo-first.</h2>
+      <p class="lead rv">Cream and espresso let the trip photos carry the color.</p>
+      <div class="sys">
+        <div class="sw rv">
+          <div style="background:#F5F2EB;color:#2B211C"><b>Cream</b>#F5F2EB</div>
+          <div style="background:#E5DFD5;color:#2B211C"><b>Sand</b>#E5DFD5</div>
+          <div style="background:#2B211C;color:#F5F2EB"><b>Espresso</b>#2B211C</div>
+          <div style="background:#857A70;color:#fff"><b>Stone</b>#857A70</div>
+          <div style="background:#fff;color:#2B211C;box-shadow:inset 1px 0 0 var(--line)"><b>Card</b>#FFFFFF</div>
+        </div>
+        <div class="type rv">
+          <div><span class="aa" style="font-family:Outfit;font-weight:600">Aa</span><span><b style="font-family:Outfit">Outfit</b><small>Titles and numbers</small></span></div>
+          <div><span class="aa" style="font-family:Geist;font-weight:500">Aa</span><span><b style="font-family:Geist">Geist</b><small>Body, labels, buttons</small></span></div>
+        </div>
+      </div>
+      <div class="specs rv"><span>Photos 16–24 radius</span><span>Cards 20</span><span>Buttons and chips fully rounded</span><span>44pt touch targets</span></div>
+      <div class="dsc rv">
+        <div class="ph-k"><small>Buttons</small><div class="kit"><span class="kb">Find photos</span><span class="kb l">Not a trip</span><span class="kb w">Continue</span></div></div>
+        <div class="ph-k"><small>Chips and tags</small><div class="kit"><span class="kc">212 photos</span><span class="kc dk">Vote</span><span class="kt">Shot 2 of 3</span></div></div>
+        <div class="ph-k"><small>People</small><div class="kit"><img src="images/picmates/marcus.jpg" alt=""><img src="images/picmates/tyler.jpg" alt=""><img src="images/picmates/andre.jpg" alt=""><img src="images/picmates/josh.jpg" alt=""><img src="images/picmates/diego.jpg" alt="" class="me"></div></div>
+        <div class="ph-k"><small>List row</small><div class="kr"><img src="images/picmates/marcus.jpg" alt=""><div><b>Marcus</b><span>Tap to send their link</span></div><em>212 photos</em></div></div>
+        <div class="ph-k"><small>Photos</small><div class="kph"><img src="images/picmates/zocalo.jpg" alt=""><img src="images/picmates/calle.jpg" alt=""><img src="images/picmates/lucha.jpg" alt=""></div></div>
+        <div class="ph-k"><small>Logo</small><div class="kit"><img src="images/picmates/logo.png" alt="Picmates logo" style="width:auto;height:44px;border-radius:0"><b style="font:600 26px Outfit">Picmates</b></div></div>
+      </div>
+    </section>
+
+    <section id="prototype">
+      <p class="eyebrow rv">Prototype</p>
+      <h2 class="rv">Try the live iPhone prototype.</h2>
+      <p class="lead rv">The real iOS moments: photo access, notifications, the share sheet and Safari.</p>
+      <div class="proto rv">
+        <div class="frame"><iframe src="prototype/index.html" title="Picmates live prototype" loading="lazy"></iframe></div>
+        <div class="pside"><p>Tap through it here, or open it full screen on your phone.</p><a class="pill" href="prototype/index.html?fs=1">Open full screen ↗</a></div>
+      </div>
+    </section>
+
+    <!-- ===== The product: rebuilt screens ===== -->
+    <section id="onboarding">
+      <p class="eyebrow rv">Onboarding and trust</p>
+      <h2 class="rv">Explain first, then ask.</h2>
+      <p class="lead rv">A short tour, then a permission screen that says plainly: photos are checked on the phone.</p>
+      <div class="fr rv"><b>60%</b><span><small>From the research</small>wanted photos processed on the phone, not uploaded.</span></div>
+      <div class="rail rv">
+        <div>
+          <div class="ph" id="scr-welcome">
+            <div class="sb">9:41<svg viewBox="0 0 44 12"><g fill="currentColor"><rect x="0" y="8" width="3" height="4" rx="1"/><rect x="5" y="6" width="3" height="6" rx="1"/><rect x="10" y="3" width="3" height="9" rx="1"/><rect x="15" y="0" width="3" height="12" rx="1"/><rect x="25" y="1" width="17" height="10" rx="3" fill="none" stroke="currentColor"/><rect x="27" y="3" width="12" height="6" rx="1.5"/></g></svg></div>
+            <div class="scr wel">
+              <div class="mos">
+                <div><img src="images/picmates/zocalo.jpg" alt=""><img src="images/picmates/cake.jpg" alt=""><img src="images/picmates/teotihuacan.jpg" alt=""><img src="images/picmates/garibaldi.jpg" alt=""></div>
+                <div><img src="images/picmates/xochimilco.jpg" alt=""><img src="images/picmates/lucha.jpg" alt=""><img src="images/picmates/taqueria.jpg" alt=""><img src="images/picmates/revolucion.jpg" alt=""></div>
+                <div><img src="images/picmates/churros.jpg" alt=""><img src="images/picmates/casaazul.jpg" alt=""><img src="images/picmates/rooftop.jpg" alt=""><img src="images/picmates/globo.jpg" alt=""></div>
+              </div>
+              <h4>Every trip photo, sent to everyone in it</h4>
+              <p class="sm">Pick a trip, say who was there, and each friend gets an album of themselves.</p>
+              <div class="foot">
+                <button class="btn"><svg width="9" height="11" viewBox="0 0 17 20"><path fill="currentColor" d="M14.1 10.6c0-2.6 2.1-3.8 2.2-3.9-1.2-1.8-3.1-2-3.7-2-1.6-.2-3.1.9-3.9.9-.8 0-2-.9-3.3-.9C3.7 4.8 2.1 5.8 1.3 7.3c-1.8 3.1-.5 7.6 1.3 10.1.8 1.2 1.8 2.6 3.1 2.5 1.2 0 1.7-.8 3.2-.8s1.9.8 3.2.8c1.3 0 2.2-1.2 3-2.4.9-1.4 1.3-2.7 1.3-2.8 0 0-2.6-1-2.6-4.1zM11.6 3c.7-.8 1.1-1.9 1-3-1 0-2.1.7-2.8 1.5-.6.7-1.2 1.8-1 2.9 1.1.1 2.1-.6 2.8-1.4z"/></svg>Continue with Apple</button>
+                <button class="btn w">Continue with phone number</button>
+                <p class="sm" style="text-align:center;font-size:7px">By continuing you agree to our Terms and Privacy Policy</p>
+              </div>
+            </div>
+            <div class="hi"></div>
+          </div>
+          <p class="cap2"><b>Sign up.</b> The trip photos drift behind the promise.</p>
+        </div>
+        <div>
+          <div class="ph" id="scr-access">
+            <div class="sb">9:41<svg viewBox="0 0 44 12"><g fill="currentColor"><rect x="0" y="8" width="3" height="4" rx="1"/><rect x="5" y="6" width="3" height="6" rx="1"/><rect x="10" y="3" width="3" height="9" rx="1"/><rect x="15" y="0" width="3" height="12" rx="1"/><rect x="25" y="1" width="17" height="10" rx="3" fill="none" stroke="currentColor"/><rect x="27" y="3" width="12" height="6" rx="1.5"/></g></svg></div>
+            <div class="scr">
+              <svg class="bk" viewBox="0 0 16 16"><path d="M10 3 5 8l5 5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+              <h4>Find your trips</h4>
+              <p class="sm">Picmates needs your photos to spot trips and faces. It all happens on this phone.</p>
+              <div class="g3"><img class="ph-img" src="images/picmates/zocalo.jpg" alt=""><img class="ph-img" src="images/picmates/xochimilco.jpg" alt=""><img class="ph-img" src="images/picmates/churros.jpg" alt=""><img class="ph-img" src="images/picmates/cake.jpg" alt=""><img class="ph-img" src="images/picmates/lucha.jpg" alt=""><img class="ph-img" src="images/picmates/casaazul.jpg" alt=""></div>
+              <div class="card checks">
+                <div><i>✓</i>Photos are checked on your phone, never in the cloud</div>
+                <div><i>✓</i>Friends only see the photos they're in</div>
+                <div><i>✓</i>Delete a trip and it's gone for everyone</div>
+              </div>
+              <div class="foot"><button class="btn" id="accessBtn">Allow photo access</button></div>
+            </div>
+            <div class="dim"></div>
+            <div class="ios" id="iosAlert"><p><b>"Picmates" Would Like to Access Your Photos</b>We look for trips and faces on your phone. Nothing is uploaded until you send it.</p><button data-a="Limited access">Limit Access…</button><button data-a="Full access">Allow Full Access</button><button data-a="No access">Don't Allow</button></div>
+            <div class="toast" id="accessToast"></div>
+            <div class="hi"></div>
+          </div>
+          <p class="cap2"><b>Photo access.</b> The real iOS alert keeps Limit Access as a choice.</p>
+          <p class="try">Tap Allow photo access</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="find">
+      <p class="eyebrow rv">Find a trip</p>
+      <h2 class="rv">It finds the trip, so nobody has to start an album.</h2>
+      <p class="lead rv">Photos are grouped by place and days. Pick a trip, check the dates, done.</p>
+      <div class="fr rv"><b>100%</b><span><small>From the research</small>said their shared album started strong, then died after the trip.</span></div>
+      <div class="rail rv">
+        <div>
+          <div class="ph" id="scr-finding">
+            <div class="sb">9:41<svg viewBox="0 0 44 12"><g fill="currentColor"><rect x="0" y="8" width="3" height="4" rx="1"/><rect x="5" y="6" width="3" height="6" rx="1"/><rect x="10" y="3" width="3" height="9" rx="1"/><rect x="15" y="0" width="3" height="12" rx="1"/><rect x="25" y="1" width="17" height="10" rx="3" fill="none" stroke="currentColor"/><rect x="27" y="3" width="12" height="6" rx="1.5"/></g></svg></div>
+            <div class="scr">
+              <svg class="bk" viewBox="0 0 16 16"><path d="M10 3 5 8l5 5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+              <h4>Finding your trips</h4>
+              <p class="sm"><span id="chk">2,629</span> of 3,880 photos checked</p>
+              <div class="pills">
+                <div><span class="d"></span><span></span><span class="p" style="background-image:url(images/picmates/zocalo.jpg)"></span><span></span><span></span><span class="d"></span><span></span><span></span><span class="p" style="background-image:url(images/picmates/revolucion.jpg)"></span><span></span><span></span></div>
+                <div><span></span><span></span><span class="d"></span><span></span><span></span><span class="p" style="background-image:url(images/picmates/lucha.jpg)"></span><span></span><span></span><span class="d"></span><span></span><span></span></div>
+                <div><span class="w"></span><span></span><span class="d"></span><span></span><span></span><span></span><span class="w"></span><span></span><span></span></div>
+              </div>
+              <p class="lbl" style="margin-top:22px">Found so far</p>
+              <div class="card row trip" id="tripRow" role="button" tabindex="0"><img class="av" style="border-radius:8px" src="images/picmates/zocalo.jpg" alt=""><div><b>Mexico City</b><small>Mar 14–18 · 1,204 photos</small></div><span class="stack-av" style="margin-left:auto"><img src="images/picmates/marcus.jpg" alt=""><img src="images/picmates/tyler.jpg" alt=""><img src="images/picmates/andre.jpg" alt=""></span><span class="rad"></span></div>
+              <div class="foot"><p class="sm" style="text-align:center;color:var(--es);font-weight:500">Type in dates instead</p><button class="btn off" id="pickBtn">Pick a trip</button></div>
+            </div>
+            <div class="hi"></div>
+          </div>
+          <p class="cap2"><b>Finding your trips.</b> Days fill in as it reads the camera roll.</p>
+          <p class="try">Tap the Mexico City trip</p>
+        </div>
+        <div>
+          <div class="ph">
+            <div class="sb">9:41<svg viewBox="0 0 44 12"><g fill="currentColor"><rect x="0" y="8" width="3" height="4" rx="1"/><rect x="5" y="6" width="3" height="6" rx="1"/><rect x="10" y="3" width="3" height="9" rx="1"/><rect x="15" y="0" width="3" height="12" rx="1"/><rect x="25" y="1" width="17" height="10" rx="3" fill="none" stroke="currentColor"/><rect x="27" y="3" width="12" height="6" rx="1.5"/></g></svg></div>
+            <div class="scr">
+              <svg class="bk" viewBox="0 0 16 16"><path d="M10 3 5 8l5 5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+              <h4>Pick the dates</h4>
+              <p class="sm">We'll only look at photos from these days.</p>
+              <p style="font-weight:500;font-size:9.5px;margin:16px 0 0">March 2026</p>
+              <div class="cal" id="cal"></div>
+              <div class="foot"><p class="sm" style="text-align:center">Mar 14 – Mar 18 · 5 days</p><button class="btn">Find photos from these days</button></div>
+            </div>
+            <div class="hi"></div>
+          </div>
+          <p class="cap2"><b>Pick the dates.</b> Only those days are scanned.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="faces">
+      <p class="eyebrow rv">Name faces</p>
+      <h2 class="rv">Say who was there once. That's all the setup.</h2>
+      <p class="lead rv">Faces lift out of the photos. Tap one, type a name. Matching happens on the phone.</p>
+      <div class="fr rv"><b>60%</b><span><small>From the research</small>already use Apple or Google face grouping to find photos of themselves.</span></div>
+      <div class="rail rv">
+        <div>
+          <div class="ph" id="scr-faces">
+            <div class="sb">9:41<svg viewBox="0 0 44 12"><g fill="currentColor"><rect x="0" y="8" width="3" height="4" rx="1"/><rect x="5" y="6" width="3" height="6" rx="1"/><rect x="10" y="3" width="3" height="9" rx="1"/><rect x="15" y="0" width="3" height="12" rx="1"/><rect x="25" y="1" width="17" height="10" rx="3" fill="none" stroke="currentColor"/><rect x="27" y="3" width="12" height="6" rx="1.5"/></g></svg></div>
+            <div class="scr">
+              <svg class="bk" viewBox="0 0 16 16"><path d="M10 3 5 8l5 5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+              <h4>Who was there?</h4>
+              <p class="sm">Tap a face and type their name. Every photo of them gets sorted.</p>
+              <div class="faces" id="faceRow">
+                <button data-n="Marcus" data-c="212" class="cur"><img src="images/picmates/marcus.jpg" alt=""><span>Add name</span></button>
+                <button data-n="Tyler" data-c="347"><img src="images/picmates/tyler.jpg" alt=""><span>Add name</span></button>
+                <button data-n="Andre" data-c="158"><img src="images/picmates/andre.jpg" alt=""><span>Add name</span></button>
+                <button data-n="Josh" data-c="226"><img src="images/picmates/josh.jpg" alt=""><span>Add name</span></button>
+                <button data-n="You" class="ok"><img src="images/picmates/diego.jpg" alt=""><span>You</span></button>
+              </div>
+              <div class="namebox" id="nameBox"><img id="nbImg" src="images/picmates/marcus.jpg" alt=""><span id="nbTxt">Who's this?</span><i>✓</i></div>
+              <p class="sm" style="margin:8px 4px 0" id="nbCount">This person is in 212 photos</p>
+              <p style="font-size:8.5px;margin:10px 4px 0;font-weight:500">Not someone I know</p>
+              <div class="foot"><button class="btn off" id="faceBtn">Name 4 more</button></div>
+            </div>
+            <div class="hi"></div>
+          </div>
+          <p class="cap2"><b>Who was there?</b> Four taps and every photo is sorted.</p>
+          <p class="try">Tap a face to name it</p>
+        </div>
+        <div>
+          <div class="ph">
+            <div class="sb">9:41<svg viewBox="0 0 44 12"><g fill="currentColor"><rect x="0" y="8" width="3" height="4" rx="1"/><rect x="5" y="6" width="3" height="6" rx="1"/><rect x="10" y="3" width="3" height="9" rx="1"/><rect x="15" y="0" width="3" height="12" rx="1"/><rect x="25" y="1" width="17" height="10" rx="3" fill="none" stroke="currentColor"/><rect x="27" y="3" width="12" height="6" rx="1.5"/></g></svg></div>
+            <div class="scr">
+              <svg class="bk" viewBox="0 0 16 16"><path d="M10 3 5 8l5 5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+              <h4>Photos complete</h4>
+              <p class="sm">1,204 photos · 5 people</p>
+              <div class="pills" style="margin:12px 0 0">
+                <div style="animation:none"><span class="p" style="width:30%;background-image:url(images/picmates/zocalo.jpg)"></span><span class="p" style="width:16%;background-image:url(images/picmates/cake.jpg)"></span><span class="p" style="width:26%;background-image:url(images/picmates/parque.jpg)"></span><span class="p" style="width:20%;background-image:url(images/picmates/calle.jpg)"></span></div>
+                <div style="animation:none"><span class="p" style="width:18%;background-image:url(images/picmates/taqueria.jpg)"></span><span class="p" style="width:32%;background-image:url(images/picmates/reforma.jpg)"></span><span class="p" style="width:16%;background-image:url(images/picmates/mezcal.jpg)"></span><span class="p" style="width:28%;background-image:url(images/picmates/garibaldi.jpg)"></span></div>
+                <div style="animation:none"><span class="p" style="width:28%;background-image:url(images/picmates/lucha.jpg)"></span><span class="p" style="width:16%;background-image:url(images/picmates/suadero.jpg)"></span><span class="p" style="width:22%;background-image:url(images/picmates/bellasartes.jpg)"></span><span class="p" style="width:28%;background-image:url(images/picmates/churros.jpg)"></span></div>
+                <div style="animation:none"><span class="p" style="width:20%;background-image:url(images/picmates/coyoacan.jpg)"></span><span class="p" style="width:36%;background-image:url(images/picmates/revolucion.jpg)"></span><span class="p" style="width:18%;background-image:url(images/picmates/taxi.jpg)"></span><span class="p" style="width:20%;background-image:url(images/picmates/antropologia.jpg)"></span></div>
+              </div>
+              <p class="lbl">People in this trip</p>
+              <div style="display:flex;justify-content:space-between"><img class="av" src="images/picmates/marcus.jpg" alt=""><img class="av" src="images/picmates/tyler.jpg" alt=""><img class="av" src="images/picmates/andre.jpg" alt=""><img class="av" src="images/picmates/josh.jpg" alt=""><img class="av" src="images/picmates/diego.jpg" alt=""></div>
+              <div class="foot"><button class="btn">Name your friends</button></div>
+            </div>
+            <div class="hi"></div>
+          </div>
+          <p class="cap2"><b>Photos complete.</b> Screenshots and receipts are set aside.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="send">
+      <p class="eyebrow rv">Send albums</p>
+      <h2 class="rv">Every friend gets only their photos. No app needed.</h2>
+      <p class="lead rv">Each friend gets a link to just their photos, full quality, on any phone. Nothing sends on its own.</p>
+      <div class="fr rv"><b>100%</b><span><small>From the research</small>had a mixed iPhone and Android group, which broke AirDrop and shared albums.</span></div>
+      <div class="rail rv">
+        <div>
+          <div class="ph" id="scr-send">
+            <div class="sb">9:41<svg viewBox="0 0 44 12"><g fill="currentColor"><rect x="0" y="8" width="3" height="4" rx="1"/><rect x="5" y="6" width="3" height="6" rx="1"/><rect x="10" y="3" width="3" height="9" rx="1"/><rect x="15" y="0" width="3" height="12" rx="1"/><rect x="25" y="1" width="17" height="10" rx="3" fill="none" stroke="currentColor"/><rect x="27" y="3" width="12" height="6" rx="1.5"/></g></svg></div>
+            <div class="scr">
+              <svg class="bk" viewBox="0 0 16 16"><path d="M10 3 5 8l5 5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+              <h4>Send their albums</h4>
+              <p class="sm">Each friend gets only the photos they're in.</p>
+              <div class="friends" id="friends">
+                <div class="card row" role="button" tabindex="0"><img class="av" src="images/picmates/marcus.jpg" alt=""><div><b>Marcus</b><small>Tap to send their link</small></div><span class="chip">212 photos</span></div>
+                <div class="card row" role="button" tabindex="0"><img class="av" src="images/picmates/tyler.jpg" alt=""><div><b>Tyler</b><small>Tap to send their link</small></div><span class="chip">347 photos</span></div>
+                <div class="card row" role="button" tabindex="0"><img class="av" src="images/picmates/andre.jpg" alt=""><div><b>Andre</b><small>Tap to send their link</small></div><span class="chip">158 photos</span></div>
+                <div class="card row" role="button" tabindex="0"><img class="av" src="images/picmates/josh.jpg" alt=""><div><b>Josh</b><small>Tap to send their link</small></div><span class="chip">226 photos</span></div>
+              </div>
+              <div class="foot"><button class="btn" id="sendAll">Send to 4 friends</button><button class="btn l" id="qrBtn">Everyone here? Show a QR code</button></div>
+            </div>
+            <div class="dim"></div>
+            <div class="sheet"><h4 style="font-size:14px">Scan to get your photos</h4><p class="sm">Each person only gets the photos they're in.</p><div class="qr" id="qr"></div><p style="font-size:8px;margin:0 0 10px">picmates.app/t/mexico-city</p><button class="btn" data-close>Done</button></div>
+            <div class="hi"></div>
+          </div>
+          <p class="cap2"><b>Send their albums.</b> One link per friend, or one QR code for the room.</p>
+          <p class="try">Tap a friend or the QR button</p>
+        </div>
+        <div>
+          <div class="ph">
+            <div class="sb">9:41<svg viewBox="0 0 44 12"><g fill="currentColor"><rect x="0" y="8" width="3" height="4" rx="1"/><rect x="5" y="6" width="3" height="6" rx="1"/><rect x="10" y="3" width="3" height="9" rx="1"/><rect x="15" y="0" width="3" height="12" rx="1"/><rect x="25" y="1" width="17" height="10" rx="3" fill="none" stroke="currentColor"/><rect x="27" y="3" width="12" height="6" rx="1.5"/></g></svg></div>
+            <div class="scr" style="padding:0;font-family:-apple-system,'Helvetica Neue',sans-serif;background:#fff">
+              <div style="display:flex;justify-content:space-between;padding:10px 12px;font-size:10px;border-bottom:1px solid #eee"><span style="color:#0a7aff">Cancel</span><b style="font-weight:600">New Message</b><span style="width:30px"></span></div>
+              <div style="padding:8px 12px;border-bottom:1px solid #eee;font-size:9px;color:#888">To: <span style="background:#e6f0ff;color:#0a7aff;border-radius:99px;padding:2px 7px">Marcus</span></div>
+              <p style="font-size:7.5px;color:#999;margin:8px 12px 2px">Pick the group chat, people, or both</p>
+              <div class="row" style="padding:6px 12px"><span class="av" style="background:#9a9aa0;color:#fff;display:grid;place-items:center;font-size:9px;width:24px;height:24px">4</span><div><b>Mexico City</b><small>Group chat · 4 people</small></div></div>
+              <div class="row" style="padding:6px 12px"><img class="av" style="width:24px;height:24px" src="images/picmates/tyler.jpg" alt=""><div><b>Tyler</b><small>iMessage</small></div></div>
+              <div class="row" style="padding:6px 12px"><img class="av" style="width:24px;height:24px" src="images/picmates/andre.jpg" alt=""><div><b>Andre</b><small>iMessage</small></div></div>
+              <div class="row" style="padding:6px 12px"><img class="av" style="width:24px;height:24px" src="images/picmates/josh.jpg" alt=""><div><b>Josh</b><small>iMessage</small></div></div>
+              <div style="margin-top:auto;padding:8px 8px 24px;border-top:1px solid #eee;display:flex;gap:6px;align-items:center">
+                <div style="flex:1;border:1px solid #ddd;border-radius:12px;padding:5px;display:flex;gap:6px;align-items:center"><img src="images/picmates/zocalo.jpg" alt="" style="width:24px;height:24px;border-radius:6px;object-fit:cover"><div style="font-size:8px"><b style="font-weight:600">Your Mexico City photos</b><br><span style="color:#999;font-size:7px">picmates.app · only the ones you're in</span></div></div>
+                <span style="width:20px;height:20px;border-radius:50%;background:#0a7aff;color:#fff;display:grid;place-items:center;font-size:10px">↑</span>
+              </div>
+            </div>
+            <div class="hi"></div>
+          </div>
+          <p class="cap2"><b>Compose message.</b> Check the message, then send. A web link, so any phone opens it.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="yours">
+      <p class="eyebrow rv">Photos of you</p>
+      <h2 class="rv">Go through your photos at your own pace.</h2>
+      <p class="lead rv">Swipe right to favorite, left to put back. Then filter your album by who sent the photos.</p>
+      <div class="fr rv"><b>100%</b><span><small>From the research</small>had ignored or abandoned a big batch of photos someone sent them.</span></div>
+      <div class="rail rv">
+        <div>
+          <div class="ph" id="scr-swipe">
+            <div class="sb">9:41<svg viewBox="0 0 44 12"><g fill="currentColor"><rect x="0" y="8" width="3" height="4" rx="1"/><rect x="5" y="6" width="3" height="6" rx="1"/><rect x="10" y="3" width="3" height="9" rx="1"/><rect x="15" y="0" width="3" height="12" rx="1"/><rect x="25" y="1" width="17" height="10" rx="3" fill="none" stroke="currentColor"/><rect x="27" y="3" width="12" height="6" rx="1.5"/></g></svg></div>
+            <div class="scr">
+              <div class="swtop"><span>❚❚ Pause</span><b style="font-weight:500" id="swCount">36 of 48</b><span>See all</span></div>
+              <div class="swbar"><i id="swBar"></i></div>
+              <div class="stack" id="stack"></div>
+              <p class="swhint">Swipe right to favorite · left for the next one</p>
+              <p class="swfav">♥ <span id="favN">7</span> favorites so far</p>
+              <div class="swbtns"><button class="skip" id="skipBtn" aria-label="Next photo">→</button><button class="btn" id="favBtn">♥ Favorite</button></div>
+            </div>
+            <div class="hi"></div>
+          </div>
+          <p class="cap2"><b>Review.</b> Pause anytime and pick up later from Home.</p>
+          <p class="try">Drag the photo, or tap Favorite</p>
+        </div>
+        <div>
+          <div class="ph" id="scr-album">
+            <div class="sb">9:41<svg viewBox="0 0 44 12"><g fill="currentColor"><rect x="0" y="8" width="3" height="4" rx="1"/><rect x="5" y="6" width="3" height="6" rx="1"/><rect x="10" y="3" width="3" height="9" rx="1"/><rect x="15" y="0" width="3" height="12" rx="1"/><rect x="25" y="1" width="17" height="10" rx="3" fill="none" stroke="currentColor"/><rect x="27" y="3" width="12" height="6" rx="1.5"/></g></svg></div>
+            <div class="scr">
+              <svg class="bk" viewBox="0 0 16 16"><path d="M10 3 5 8l5 5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+              <h4>48 photos of you</h4>
+              <p class="sm">From Mexico City, sent by 4 friends</p>
+              <div class="fav" id="fav">
+                <button data-f="andre" data-c="21"><img src="images/picmates/andre.jpg" alt="">Andre · 21</button>
+                <button data-f="tyler" data-c="14"><img src="images/picmates/tyler.jpg" alt="">Tyler · 14</button>
+                <button data-f="marcus" data-c="9"><img src="images/picmates/marcus.jpg" alt="">Marcus · 9</button>
+                <button data-f="josh" data-c="4"><img src="images/picmates/josh.jpg" alt="">Josh · 4</button>
+              </div>
+              <div class="fbar"><span id="fTxt"></span><a id="fAll"></a></div>
+              <div class="masn" id="masn">
+                <div data-f="tyler"><img class="p" src="images/picmates/zocalo.jpg" alt=""><img class="f" src="images/picmates/tyler.jpg" alt=""></div>
+                <div data-f="marcus"><img class="p" src="images/picmates/churros.jpg" alt=""><img class="f" src="images/picmates/marcus.jpg" alt=""></div>
+                <div data-f="andre"><img class="p" src="images/picmates/calle.jpg" alt="" style="aspect-ratio:3/4;object-fit:cover"><img class="f" src="images/picmates/andre.jpg" alt=""></div>
+                <div data-f="andre"><img class="p" src="images/picmates/revolucion.jpg" alt="" style="aspect-ratio:4/5;object-fit:cover"><img class="f" src="images/picmates/andre.jpg" alt=""></div>
+                <div data-f="josh"><img class="p" src="images/picmates/taxi.jpg" alt="" style="aspect-ratio:3/4;object-fit:cover"><img class="f" src="images/picmates/josh.jpg" alt=""></div>
+                <div data-f="tyler"><img class="p" src="images/picmates/teotihuacan.jpg" alt="" style="aspect-ratio:4/5;object-fit:cover"><img class="f" src="images/picmates/tyler.jpg" alt=""></div>
+                <div data-f="marcus"><img class="p" src="images/picmates/garibaldi.jpg" alt="" style="aspect-ratio:3/4;object-fit:cover"><img class="f" src="images/picmates/marcus.jpg" alt=""></div>
+                <div data-f="andre"><img class="p" src="images/picmates/parque.jpg" alt="" style="aspect-ratio:3/4;object-fit:cover"><img class="f" src="images/picmates/andre.jpg" alt=""></div>
+                <div data-f="tyler"><img class="p" src="images/picmates/globo.jpg" alt="" style="aspect-ratio:4/5;object-fit:cover"><img class="f" src="images/picmates/tyler.jpg" alt=""></div>
+                <div data-f="andre"><img class="p" src="images/picmates/chapultepec.jpg" alt="" style="aspect-ratio:3/4;object-fit:cover"><img class="f" src="images/picmates/andre.jpg" alt=""></div>
+                <div data-f="josh"><img class="p" src="images/picmates/rooftop.jpg" alt="" style="aspect-ratio:4/5;object-fit:cover"><img class="f" src="images/picmates/josh.jpg" alt=""></div>
+                <div data-f="marcus"><img class="p" src="images/picmates/lucha.jpg" alt=""><img class="f" src="images/picmates/marcus.jpg" alt=""></div>
+              </div>
+              <button class="btn save" id="saveBtn">Save all 48</button>
+            </div>
+            <div class="hi"></div>
+          </div>
+          <p class="cap2"><b>Photos of you.</b> Filter by the friends who took them.</p>
+          <p class="try">Tap a friend to filter</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="control">
+      <p class="eyebrow rv">Group control</p>
+      <h2 class="rv">Anyone can quietly take out a photo they're in.</h2>
+      <p class="lead rv">Near-identical shots go to a group vote. Hide a photo you're in and it leaves every album, and no one is told it was you.</p>
+      <div class="fr rv"><b>100%</b><span><small>From the research</small>have trip photos they would never want shared with the group.</span></div>
+      <div class="rail rv">
+        <div>
+          <div class="ph" id="scr-vote">
+            <div class="sb">9:41<svg viewBox="0 0 44 12"><g fill="currentColor"><rect x="0" y="8" width="3" height="4" rx="1"/><rect x="5" y="6" width="3" height="6" rx="1"/><rect x="10" y="3" width="3" height="9" rx="1"/><rect x="15" y="0" width="3" height="12" rx="1"/><rect x="25" y="1" width="17" height="10" rx="3" fill="none" stroke="currentColor"/><rect x="27" y="3" width="12" height="6" rx="1.5"/></g></svg></div>
+            <div class="scr">
+              <svg class="bk" viewBox="0 0 16 16"><path d="M10 3 5 8l5 5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+              <h4>Pick the best one</h4>
+              <p class="sm">3 almost identical shots from lucha libre night. The most votes stays in everyone's album.</p>
+              <div class="big"><img class="ph-img" id="voteBig" src="images/picmates/lucha-l.jpg" alt="" style="object-position:50% 45%"><span class="tag" id="voteTag">Shot 2 of 3</span></div>
+              <div class="thumbs" id="thumbs">
+                <button aria-label="Shot 1"><img src="images/picmates/lucha-l.jpg" alt=""></button>
+                <button class="on" aria-label="Shot 2"><img src="images/picmates/lucha-l.jpg" alt=""></button>
+                <button aria-label="Shot 3"><img src="images/picmates/lucha-l.jpg" alt=""></button>
+              </div>
+              <div class="voters"><span class="stack-av" style="padding-left:4px"><img src="images/picmates/marcus.jpg" alt=""><img src="images/picmates/tyler.jpg" alt=""><img src="images/picmates/andre.jpg" alt="" id="v3" style="filter:grayscale(1);opacity:.6"></span><span id="voteTxt">2 of 3 voted · ends 9 PM</span></div>
+              <div class="foot"><button class="link" id="hideLink">Hide a photo I'm in</button><button class="btn" id="voteBtn">Vote for shot 2</button></div>
+            </div>
+            <div class="dim"></div>
+            <div class="sheet"><img src="images/picmates/lucha.jpg" alt="" style="width:40%;margin:0 auto;border-radius:10px"><h4 style="font-size:14px;margin-top:8px">Hide this photo?</h4><p class="sm">It's taken out of every album, and no one is told it was you.</p><button class="btn" style="margin-top:12px" id="hideIt">Hide it</button><button class="link" style="margin-top:4px" data-close>Keep it</button></div>
+            <div class="toast" id="voteToast"></div>
+            <div class="hi"></div>
+          </div>
+          <p class="cap2"><b>Group vote.</b> The app does the asking, so no one has to nag.</p>
+          <p class="try">Pick a shot and vote</p>
+        </div>
+        <div>
+          <div class="ph">
+            <div class="sb">9:41<svg viewBox="0 0 44 12"><g fill="currentColor"><rect x="0" y="8" width="3" height="4" rx="1"/><rect x="5" y="6" width="3" height="6" rx="1"/><rect x="10" y="3" width="3" height="9" rx="1"/><rect x="15" y="0" width="3" height="12" rx="1"/><rect x="25" y="1" width="17" height="10" rx="3" fill="none" stroke="currentColor"/><rect x="27" y="3" width="12" height="6" rx="1.5"/></g></svg></div>
+            <div class="scr">
+              <svg class="bk" viewBox="0 0 16 16"><path d="M10 3 5 8l5 5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+              <div style="display:flex;gap:10px;align-items:center"><img class="av" style="width:44px;height:44px" src="images/picmates/diego.jpg" alt=""><div><h4>Diego</h4><p class="sm">(785) 555-0142</p></div></div>
+              <p class="lbl">Finding you</p>
+              <div class="card row"><img class="av" style="width:24px;height:24px" src="images/picmates/diego.jpg" alt=""><div><b>Your face</b><small>Finds you in friends' trips</small></div><span class="chip">Update</span></div>
+              <p class="lbl">Hidden photos</p>
+              <div class="card row"><img class="av" style="width:24px;height:24px;border-radius:6px" src="images/picmates/lucha.jpg" alt=""><div><b>1 hidden photo</b><small>From lucha libre night</small></div><span class="chip">Unhide</span></div>
+              <p class="lbl">Who can send you albums</p>
+              <div style="display:grid;grid-template-columns:1fr 1fr;background:var(--sd);border-radius:99px;padding:2px;font-size:8px;text-align:center"><span style="background:#fff;border-radius:99px;padding:5px">Everyone</span><span style="padding:5px;color:var(--st)">Only contacts</span></div>
+              <p class="lbl">Settings</p>
+              <div class="card row"><span class="av" style="width:24px;height:24px;background:var(--cr);display:grid;place-items:center">🔔</span><div><b>Notifications</b><small>Albums, votes and new trips</small></div><span class="chip" style="background:none">On ›</span></div>
+            </div>
+            <div class="hi"></div>
+          </div>
+          <p class="cap2"><b>Profile.</b> Hidden photos stay here, so you can undo it.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="home">
+      <p class="eyebrow rv">Home and recaps</p>
+      <h2 class="rv">Home picks up where you left off.</h2>
+      <p class="lead rv">Unfinished things come first. Shared trips sit last, each with a story-style recap.</p>
+      <div class="fr rv"><b>80%</b><span><small>From the research</small>of people have photos they haven't looked at since the day they took them (Mixbook).</span></div>
+      <div class="rail rv">
+        <div>
+          <div class="ph" id="scr-home">
+            <div class="sb">9:41<svg viewBox="0 0 44 12"><g fill="currentColor"><rect x="0" y="8" width="3" height="4" rx="1"/><rect x="5" y="6" width="3" height="6" rx="1"/><rect x="10" y="3" width="3" height="9" rx="1"/><rect x="15" y="0" width="3" height="12" rx="1"/><rect x="25" y="1" width="17" height="10" rx="3" fill="none" stroke="currentColor"/><rect x="27" y="3" width="12" height="6" rx="1.5"/></g></svg></div>
+            <div class="scr">
+              <div class="greet"><div><p class="sm" style="margin:0">Good evening, Diego</p><h4>What's new</h4></div><img class="av" src="images/picmates/diego.jpg" alt=""></div>
+              <div class="resume"><small>Pick up where you left off · Mexico City</small><div class="row"><span class="mini"><img src="images/picmates/zocalo.jpg" alt=""><img src="images/picmates/calle.jpg" alt=""><img src="images/picmates/teotihuacan.jpg" alt=""></span><div style="margin-left:8px"><b>Photos of you</b><small style="color:rgba(245,242,235,.7)">36 of 48 seen</small></div><span class="btn w sm2" style="margin-left:auto">Resume</span></div><div class="pg"><i></i></div></div>
+              <div class="card spot" id="spot"><small style="color:var(--st);font-size:7px">We spotted a trip</small><div class="row" style="padding:6px 0 0"><span class="mini" style="display:flex"><img class="av" style="width:20px;height:28px;border-radius:5px" src="images/picmates/breakfast.jpg" alt=""><img class="av" style="width:20px;height:28px;border-radius:5px;margin-left:-6px" src="images/picmates/mercado.jpg" alt=""></span><div><b>Oaxaca?</b><small>Apr 4–7 · 486 photos</small></div><span class="stack-av" style="margin-left:auto"><img src="images/picmates/kevin.jpg" alt=""><img src="images/picmates/josh.jpg" alt=""></span></div><div class="two" id="spotBtns"><button class="btn o">Not a trip</button><button class="btn">Make it a trip</button></div></div>
+              <p class="lbl">Needs you</p>
+              <div class="card row"><img class="av" style="border-radius:8px" src="images/picmates/lucha.jpg" alt=""><div><b>Pick the best lucha libre shot</b><small>Mexico City · closes in 6h</small></div><span class="chip dk">Vote</span></div>
+              <p class="lbl">Your shared trips</p>
+              <div class="recaps"><div><img class="ph-img" src="images/picmates/zocalo.jpg" alt="" style="border-radius:0;object-position:50% 20%"><span>▶ Recap</span></div><div><img class="ph-img" src="images/picmates/xochimilco.jpg" alt="" style="border-radius:0"><span>▶ Recap</span></div></div>
+              <button class="btn fab">＋ New trip</button>
+            </div>
+            <div class="hi"></div>
+          </div>
+          <p class="cap2"><b>Home.</b> The photos you were sorting, a trip it spotted, a vote that needs you.</p>
+          <p class="try">Tap Make it a trip</p>
+        </div>
+        <div>
+          <div class="ph story-ph" id="scr-recap">
+            <div class="story" id="story">
+              <div class="sl on" style="background-image:url(images/picmates/zocalo-l.jpg)"></div>
+              <div class="sl" style="background-image:url(images/picmates/teotihuacan-l.jpg)"></div>
+              <div class="sl" style="background-image:url(images/picmates/lucha-l.jpg)"></div>
+              <div class="bars2"><i class="cur"><b></b></i><i><b></b></i><i><b></b></i></div>
+              <div class="top"><span>Mexico City</span><span>▶ &nbsp; ✕</span></div>
+              <div class="cap"><small>Trip recap</small><h5>Mexico City</h5><small>Mar 14–18</small></div>
+            </div>
+            <div class="sb">9:41<svg viewBox="0 0 44 12"><g fill="currentColor"><rect x="0" y="8" width="3" height="4" rx="1"/><rect x="5" y="6" width="3" height="6" rx="1"/><rect x="10" y="3" width="3" height="9" rx="1"/><rect x="15" y="0" width="3" height="12" rx="1"/><rect x="25" y="1" width="17" height="10" rx="3" fill="none" stroke="currentColor"/><rect x="27" y="3" width="12" height="6" rx="1.5"/></g></svg></div>
+            <div class="hi"></div>
+          </div>
+          <p class="cap2"><b>Trip recap.</b> A story to relive the trip, ending with "That's Mexico City."</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="launch">
+      <p class="eyebrow rv">Launch plan</p>
+      <h2 class="rv">How we'll know it works.</h2>
+      <div class="measure">
+        <div class="rv"><b>Delivered</b><p>Trip photos that reach the people in them within 48 hours.</p><small>Answers: "waited 2+ weeks"</small></div>
+        <div class="rv"><b>Opened</b><p>Friends who open their album link, with or without the app.</p><small>Answers: mixed iPhone and Android</small></div>
+        <div class="rv"><b>Kept</b><p>Albums saved to friends' phones, and favorites per album.</p><small>Answers: big batches get ignored</small></div>
+        <div class="rv"><b>Trusted</b><p>How often people hide a photo or vote, and limit photo access.</p><small>Answers: privacy and control</small></div>
+      </div>
+      <div class="grid3">
+        <div class="item rv"><span class="num">Next · 01</span><b>Interview 5–8 real travelers</b><p>Compare with the persona findings. Where they differ is the interesting part.</p></div>
+        <div class="item rv"><span class="num">Next · 02</span><b>Usability-test the core flow</b><p>Find a trip, name faces, send. Timed, with mixed phones.</p></div>
+        <div class="item rv"><span class="num">Next · 03</span><b>Pilot on real trips</b><p>A few friend groups, tracking the four numbers above.</p></div>
+      </div>
+    </section>
+    <section id="marketing">
+      <p class="eyebrow rv">Marketing</p>
+      <h2 class="rv">"I'll send them later." Everyone's said it.</h2>
+      <figure class="rv" style="margin:32px 0 0"><img src="images/picmates/marketing/ig.jpg" alt="Picmates Instagram profile and launch post" loading="lazy" style="width:100%;height:auto;border-radius:12px;display:block"></figure>
+      <figure class="rv" style="margin:32px 0 0"><img src="images/picmates/marketing/subway.jpg" alt="Three Picmates posters on a subway platform wall" loading="lazy" style="width:100%;height:auto;border-radius:12px;display:block"></figure>
+      <h3 class="rv" style="margin:56px 0 8px">#WeWereAllThere</h3>
+      <p class="rv">The campaign hands the story to the people who lived it. Friend groups post a Reel about a trip they took together, told from the group chat's side, now that everyone finally has the photos. Each post uses #WeWereAllThere and tags Picmates, so the ads are real trips from real groups, and every post shows the problem the app solves.</p>
+      <figure class="rv" style="margin:32px 0 0"><img src="images/picmates/marketing/reels.jpg" alt="Three #WeWereAllThere Reels from different friend groups" loading="lazy" style="width:100%;height:auto;border-radius:12px;display:block"></figure>
+      <figure class="rv" style="margin:32px 0 0"><img src="images/picmates/marketing/billboard.jpg" alt="Picmates highway billboard: Every trip photo, sent to everyone in it" loading="lazy" style="width:100%;height:auto;border-radius:12px;display:block"></figure>
+    </section>
+  </div>
+</div>
+
+<a class="next" href="caffeine-collectiv.html">
+  <div class="in">
+    <div><small>Next project</small><h2>Caffeine Collectiv</h2></div>
+    <div class="im"><img src="images/cc/cover.jpg" alt="Caffeine Collectiv app screens" loading="lazy"></div>
+  </div>
+</a>
+</main>
+<footer><span>© 2026 Sajedah Andalsi · <a href="mailto:sandalsi@ku.edu">sandalsi@ku.edu</a></span><nav aria-label="Social"><a href="https://linkedin.com/in/sajedah-andalsi" target="_blank" rel="noopener">LinkedIn</a><a href="https://www.behance.net/sajedahandalsi" target="_blank" rel="noopener">Behance</a><a href="Sajedah_Andalsi_Resume.pdf" target="_blank" rel="noopener">Résumé</a><a href="#">Back to top</a></nav></footer>
+<script>
+(() => {
+  const $ = s => document.querySelector(s), I = 'images/picmates/';
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  // Cover: clones of real screens
+  const stage = $('#stage'); if (stage) {
+  ['scr-welcome', 'scr-home', 'scr-album'].forEach((id, i) => { const c = document.getElementById(id).cloneNode(true); c.removeAttribute('id'); c.querySelectorAll('[id]').forEach(e => e.removeAttribute('id')); c.classList.add('p' + (i + 1)); c.setAttribute('aria-hidden', 'true'); c.inert = true; stage.appendChild(c); });
+  var box = $('#coverBox');
+  if (!reduce) box.addEventListener('pointermove', e => { const r = box.getBoundingClientRect(); box.style.setProperty('--mx', ((e.clientX - r.left) / r.width - .5) * 24 + 'px'); box.style.setProperty('--my', ((e.clientY - r.top) / r.height - .5) * 18 + 'px'); }); }
+  const toast = (el, t) => { el.textContent = t; el.classList.add('on'); clearTimeout(el._t); el._t = setTimeout(() => el.classList.remove('on'), 1800); };
+  document.querySelectorAll('[data-close], .ph .dim').forEach(b => b.addEventListener('click', () => b.closest('.ph').classList.remove('open', 'alert')));
+  // Photo access
+  const acc = $('#scr-access'), ab = $('#accessBtn');
+  ab.onclick = () => { if (ab.dataset.done) return; acc.classList.add('alert'); $('#iosAlert').classList.add('on'); };
+  $('#iosAlert').querySelectorAll('button').forEach(b => b.onclick = () => { acc.classList.remove('alert'); $('#iosAlert').classList.remove('on'); toast($('#accessToast'), b.dataset.a); if (b.dataset.a !== 'No access') { ab.textContent = 'Continue'; ab.dataset.done = 1; } });
+  // Finding trips
+  let n = 2629; setInterval(() => { n = n >= 3880 ? 2629 : n + 37; $('#chk').textContent = n.toLocaleString(); }, 120);
+  const tr = $('#tripRow'), pb = $('#pickBtn');
+  tr.onclick = () => { tr.classList.toggle('on'); pb.classList.toggle('off', !tr.classList.contains('on')); };
+  // Calendar
+  let h = 'SMTWTFS'.split('').map(d => `<span class="h">${d}</span>`).join('');
+  for (let d = 1; d <= 31; d++) { const c = d === 14 ? 's' : d === 18 ? 'e' : d > 14 && d < 18 ? 'in' : ''; h += `<span class="${c}">${c === 's' || c === 'e' ? `<b>${d}</b>` : d}</span>`; }
+  $('#cal').innerHTML = h;
+  // Name faces
+  const fr = [...document.querySelectorAll('#faceRow button')], fb = $('#faceBtn'), nb = $('#nameBox'), nt = $('#nbTxt');
+  let typing = false;
+  const left = () => fr.filter(b => !b.classList.contains('ok')).length;
+  const sel = b => { fr.forEach(x => x.classList.toggle('cur', x === b)); $('#nbImg').src = b.querySelector('img').src; nt.textContent = "Who's this?"; nt.className = ''; nb.classList.remove('ready'); $('#nbCount').textContent = `This person is in ${b.dataset.c} photos`; };
+  const name = b => { if (typing || b.classList.contains('ok')) return; sel(b); typing = true; let i = 0; const s = b.dataset.n; nt.className = 't'; nt.textContent = '';
+    const t = setInterval(() => { nt.textContent = s.slice(0, ++i); if (i >= s.length) { clearInterval(t); nb.classList.add('ready'); setTimeout(() => { b.classList.add('ok'); b.querySelector('span').textContent = s; typing = false; const L = left(); fb.textContent = L ? `Name ${L} more` : 'Continue'; fb.classList.toggle('off', !!L); const nx = fr.find(x => !x.classList.contains('ok')); if (nx) sel(nx); else { nt.textContent = 'Everyone has a name'; nt.className = ''; $('#nbCount').textContent = 'Sorting 1,204 photos into 5 albums'; fr.forEach(x => x.classList.remove('cur')); } }, 350); } }, 90); };
+  fr.forEach(b => b.onclick = () => name(b));
+  fb.onclick = () => { const nx = fr.find(x => !x.classList.contains('ok')); if (nx) name(nx); else { fr.slice(0, 4).forEach(x => { x.classList.remove('ok'); x.querySelector('span').textContent = 'Add name'; }); fb.textContent = 'Name 4 more'; fb.classList.add('off'); sel(fr[0]); } };
+  // Send albums + QR
+  const sp = $('#scr-send');
+  document.querySelectorAll('#friends .row').forEach(r => r.onclick = () => { r.classList.add('sent'); r.querySelector('small').textContent = 'Link sent'; r.querySelector('.chip').textContent = 'Sent ✓'; });
+  $('#sendAll').onclick = () => document.querySelectorAll('#friends .row').forEach((r, i) => setTimeout(() => r.click(), i * 180));
+  $('#qrBtn').onclick = () => sp.classList.add('open');
+  { const N = 25; let s = 7, r = ''; const rnd = () => (s = (s * 9301 + 49297) % 233280) / 233280; const fin = (x, y) => [[0, 0], [N - 7, 0], [0, N - 7]].some(([a, b]) => x >= a && x < a + 7 && y >= b && y < b + 7);
+    const finOn = (x, y) => { for (const [a, b] of [[0, 0], [N - 7, 0], [0, N - 7]]) { const i = x - a, j = y - b; if (i >= 0 && i < 7 && j >= 0 && j < 7) return i === 0 || j === 0 || i === 6 || j === 6 || (i > 1 && i < 5 && j > 1 && j < 5); } };
+    for (let y = 0; y < N; y++) for (let x = 0; x < N; x++) { const on = fin(x, y) ? finOn(x, y) : rnd() > .52; if (on) r += `<rect x="${x}" y="${y}" width="1" height="1"/>`; }
+    $('#qr').innerHTML = `<svg viewBox="0 0 ${N} ${N}" fill="#2B211C" shape-rendering="crispEdges">${r}</svg>`; }
+  // Swipe stack
+  const deck = [['teotihuacan-l', 'Teotihuacan · Sat 10:40 AM', 'tyler', 'Tyler'], ['zocalo-l', 'Zócalo · Fri 7:12 PM', 'marcus', 'Marcus'], ['churros', 'El Moro · Sun 9:05 AM', 'andre', 'Andre'], ['xochimilco', 'Xochimilco · Sun 1:30 PM', 'josh', 'Josh'], ['globo', 'Teotihuacan · Sat 6:50 AM', 'tyler', 'Tyler'], ['lucha-l', 'Arena México · Fri 9:40 PM', 'marcus', 'Marcus']];
+  const st = $('#stack'); let k = 0, seen = 36, favs = 7;
+  const add = () => { const [im, t, f, fn] = deck[k++ % deck.length]; const c = document.createElement('div'); c.className = 'sc'; c.style.backgroundImage = `url(${I}${im}.jpg)`; c.innerHTML = `<span class="tag">${t}</span><span class="tag b"><img src="${I}${f}.jpg" alt="">From ${fn}</span><span class="stamp"></span>`; st.prepend(c); };
+  add(); add(); add();
+  const fly = (dir) => { const c = st.lastElementChild; if (!c || c._gone) return; c._gone = 1; c.style.transform = `translate(${dir * 140}%, 10%) rotate(${dir * 18}deg)`; c.style.opacity = 0; if (dir > 0) favs++; seen = seen >= 48 ? 1 : seen + 1; $('#favN').textContent = favs; $('#swCount').textContent = `${seen} of 48`; $('#swBar').style.width = seen / 48 * 100 + '%'; setTimeout(() => { c.remove(); add(); }, 420); };
+  $('#favBtn').onclick = () => fly(1); $('#skipBtn').onclick = () => fly(-1);
+  let sx = null, cur = null;
+  st.addEventListener('pointerdown', e => { cur = st.lastElementChild; if (!cur) return; sx = e.clientX; cur.style.transition = 'none'; cur.setPointerCapture(e.pointerId); });
+  st.addEventListener('pointermove', e => { if (sx === null) return; const dx = e.clientX - sx; cur.style.transform = `translateX(${dx}px) rotate(${dx / 14}deg)`; const sp2 = cur.querySelector('.stamp'); sp2.textContent = dx > 0 ? '♥ Favorite' : 'Next'; sp2.style.opacity = Math.min(1, Math.abs(dx) / 60); });
+  const end = e => { if (sx === null) return; const dx = e.clientX - sx; sx = null; cur.style.transition = ''; if (Math.abs(dx) > 60) fly(dx > 0 ? 1 : -1); else { cur.style.transform = ''; cur.querySelector('.stamp').style.opacity = 0; } };
+  st.addEventListener('pointerup', end); st.addEventListener('pointercancel', end);
+  // Album filter
+  const fav = $('#fav'), fbtn = [...fav.querySelectorAll('button')];
+  const upd = () => { const on = fbtn.filter(b => b.classList.contains('on')); fav.classList.toggle('f', on.length > 0); const set = new Set(on.map(b => b.dataset.f)); document.querySelectorAll('#masn > div').forEach(d => d.classList.toggle('hide', set.size > 0 && !set.has(d.dataset.f))); const c = on.reduce((a, b) => a + +b.dataset.c, 0);
+    const names = on.map(b => b.textContent.split(' ·')[0]); $('#fTxt').textContent = on.length ? `${c} photos from ${names.length > 1 ? names.slice(0, -1).join(', ') + ' and ' + names.at(-1) : names[0]}` : ''; $('#fAll').textContent = on.length ? 'Show everyone' : ''; $('#saveBtn').textContent = on.length ? `Save these ${c}` : 'Save all 48'; };
+  fbtn.forEach(b => b.onclick = () => { b.classList.toggle('on'); upd(); }); $('#fAll').onclick = () => { fbtn.forEach(b => b.classList.remove('on')); upd(); };
+  // Vote + hide
+  const vp = $('#scr-vote'), th = [...document.querySelectorAll('#thumbs button')], vb = $('#voteBtn'), pos = ['30% 60%', '50% 45%', '80% 50%']; let pick = 1, voted = false;
+  th.forEach((b, i) => b.onclick = () => { if (voted) return; pick = i; th.forEach(x => x.classList.toggle('on', x === b)); $('#voteBig').style.objectPosition = pos[i]; $('#voteTag').textContent = `Shot ${i + 1} of 3`; vb.textContent = `Vote for shot ${i + 1}`; });
+  vb.onclick = () => { voted = !voted; vb.textContent = voted ? 'Voted ✓ · tap to change' : `Vote for shot ${pick + 1}`; vb.classList.toggle('l', voted); $('#voteTxt').textContent = voted ? '3 of 3 voted · shot ' + (pick + 1) + ' stays' : '2 of 3 voted · ends 9 PM'; $('#v3').style.cssText = voted ? '' : 'filter:grayscale(1);opacity:.6'; };
+  $('#hideLink').onclick = () => vp.classList.add('open');
+  $('#hideIt').onclick = () => { vp.classList.remove('open'); toast($('#voteToast'), 'Hidden from every album'); };
+  // Home: spotted trip
+  $('#spotBtns').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; $('#spotBtns').innerHTML = `<button class="btn l" style="grid-column:1/-1">${b.textContent === 'Make it a trip' ? 'Oaxaca added ✓ · name faces next' : 'Got it, not a trip'}</button>`; setTimeout(() => { $('#spotBtns').innerHTML = '<button class="btn o">Not a trip</button><button class="btn">Make it a trip</button>'; }, 2600); });
+  // Recap story
+  const sls = [...document.querySelectorAll('#story .sl')], bs = [...document.querySelectorAll('#story .bars2 i')]; let si = 0;
+  const go = i => { si = (i + sls.length) % sls.length; sls.forEach((s, j) => s.classList.toggle('on', j === si)); bs.forEach((b, j) => { b.className = j < si ? 'done' : j === si ? 'cur' : ''; void b.offsetWidth; }); };
+  if (!reduce) setInterval(() => go(si + 1), 4000);
+  $('#story').onclick = () => go(si + 1);
+
+  // Progress, toc, cover drift, reveal (shared with other case studies)
+  const bar = $('#progress'), links = [...document.querySelectorAll('#toc a')], secs = links.map(a => $(a.getAttribute('href')));
+  let tick = false;
+  function frame() { tick = false; const hh = document.documentElement.scrollHeight - innerHeight; bar.style.transform = `scaleX(${hh > 0 ? scrollY / hh : 0})`;
+    if (!reduce && stage) { const r = box.getBoundingClientRect(); stage.style.transform = `translate3d(0, ${Math.max(-40, Math.min(40, (innerHeight / 2 - r.top - r.height / 2) * -0.08)).toFixed(1)}px, 0)`; }
+    let on = 0; secs.forEach((s, i) => { if (s.getBoundingClientRect().top < innerHeight * 0.4) on = i; }); links.forEach((a, i) => a.classList.toggle('on', i === on)); }
+  addEventListener('scroll', () => { if (!tick) { tick = true; requestAnimationFrame(frame); } }, { passive: true });
+  frame();
+  if (reduce || !('IntersectionObserver' in window)) return;
+  const items = [...document.querySelectorAll('.rv')].filter(el => el.getBoundingClientRect().top > innerHeight * 0.9);
+  document.documentElement.classList.add('anim');
+  document.querySelectorAll('.rv').forEach(el => { if (!items.includes(el)) el.classList.add('in'); });
+  items.forEach((el, i) => { el.style.transitionDelay = (i % 4) * 70 + 'ms'; });
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: 0.15 });
+  items.forEach(el => io.observe(el));
+})();
+</script>
+</body></html>

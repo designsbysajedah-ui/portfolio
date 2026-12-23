@@ -1,0 +1,949 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Sajedah Andalsi, deck</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="Sajedah Andalsi is an interaction and UX designer in Kansas City, studying Interaction Design at KU.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Funnel+Display:wght@500;600;700&family=Funnel+Sans:wght@400;500&display=swap">
+<style>
+/* Layout: parallax hero with floating work, then a sticky deck of project cards that stack as you scroll. White, black, one electric blue. */
+:root {
+  --bg: #ffffff;
+  --soft: #f4f4f5;
+  --ink: #0e0e0e;
+  --sec: #4a4a4a;
+  --mut: #6b6b6b;
+  --line: rgba(14, 14, 14, 0.12);
+  --accent: #1f44ff;
+  --on: #ffffff;
+  --display: "Funnel Display", "Helvetica Neue", system-ui, sans-serif;
+  --body: "Funnel Sans", "Helvetica Neue", system-ui, sans-serif;
+  --gut: max(40px, env(safe-area-inset-left, 0px));
+  --gutr: max(40px, env(safe-area-inset-right, 0px));
+  color-scheme: light;
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 17px/1.6 var(--body); -webkit-font-smoothing: antialiased; overflow-x: clip; }
+img { display: block; max-width: 100%; }
+a { color: inherit; text-decoration: none; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
+h1, h2, h3, p { margin: 0; }
+h1, h2, h3 { font-family: var(--display); font-weight: 600; }
+.px { will-change: transform; }
+
+/* Header */
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 30; background: var(--bg); }
+header { position: fixed; top: env(safe-area-inset-top, 0px); left: 0; right: 0; z-index: 20; display: flex; justify-content: space-between; align-items: center; height: 68px; padding-left: var(--gut); padding-right: var(--gutr); transition: background-color .3s, box-shadow .3s; }
+header.solid { background: rgba(255, 255, 255, 0.9); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); box-shadow: 0 1px 0 var(--line); }
+header .name { font: 600 18px var(--display); letter-spacing: -0.02em; display: flex; align-items: center; gap: 10px; }
+header .dot { width: 10px; height: 10px; border-radius: 50%; background: var(--accent); }
+header nav { display: flex; gap: 24px; font-size: 15px; color: var(--sec); }
+header nav a { transition: color .2s; }
+header nav a:hover, header nav a.on { color: var(--accent); }
+
+/* Hero with layered parallax */
+.hero { position: relative; min-height: 100vh; min-height: 100svh; overflow: hidden; display: flex; align-items: center; padding: 120px var(--gutr) 80px var(--gut); }
+.ghost { position: absolute; left: 50%; top: 50%; translate: -50% -50%; font: 700 clamp(160px, 28vw, 420px)/.8 var(--display); letter-spacing: -0.07em; color: transparent; -webkit-text-stroke: 1.5px rgba(14, 14, 14, 0.08); white-space: nowrap; pointer-events: none; user-select: none; }
+.float { position: absolute; border-radius: 16px; overflow: hidden; box-shadow: 0 30px 60px -30px rgba(14, 14, 14, .45); }
+.float img { width: 100%; height: 100%; object-fit: cover; }
+.f1 { width: 26vw; max-width: 380px; aspect-ratio: 1150/759; right: 6vw; top: 14vh; }
+.f2 { width: 15vw; max-width: 220px; aspect-ratio: 4/5; right: 30vw; bottom: 8vh; }
+.f3 { width: 18vw; max-width: 260px; aspect-ratio: 4/5; right: 3vw; bottom: 4vh; }
+.f4 { width: 12vw; max-width: 170px; aspect-ratio: 1; left: 44vw; top: 12vh; border-radius: 50%; }
+.hero-copy { position: relative; z-index: 2; max-width: 760px; }
+.hero .k { font-size: 16px; color: var(--mut); display: flex; flex-wrap: wrap; gap: 4px 20px; }
+.hero .k b { color: var(--ink); font-weight: 500; }
+.hero h1 { font-size: clamp(54px, 8.4vw, 128px); line-height: .9; letter-spacing: -0.055em; font-weight: 700; margin-top: 20px; }
+.hero h1 em { font-style: normal; color: var(--accent); }
+.hero p.l { font-size: 20px; color: var(--sec); max-width: 40ch; margin-top: 28px; }
+.scrollcue { position: absolute; left: var(--gut); bottom: 32px; display: flex; align-items: center; gap: 12px; font-size: 14px; color: var(--mut); z-index: 2; }
+.scrollcue i { width: 1px; height: 40px; background: var(--line); position: relative; overflow: hidden; }
+.scrollcue i::after { content: ""; position: absolute; inset: 0; background: var(--accent); animation: cue 1.8s cubic-bezier(.6, 0, .2, 1) infinite; }
+@keyframes cue { from { transform: translateY(-100%); } to { transform: translateY(100%); } }
+
+/* Deck */
+.deck-wrap { background: var(--soft); padding: 120px var(--gutr) 160px var(--gut); border-radius: 32px 32px 0 0; position: relative; z-index: 3; }
+.deck-grid { display: grid; grid-template-columns: 300px 1fr; gap: 56px; max-width: 1400px; margin: 0 auto; }
+.side { position: sticky; top: 120px; align-self: start; }
+.side .k { color: var(--mut); font-size: 15px; }
+.side h2 { font-size: 44px; letter-spacing: -0.04em; line-height: 1; margin-top: 10px; }
+.side ol { list-style: none; padding: 0; margin: 40px 0 0; display: grid; gap: 10px; font-size: 16px; }
+.side li a { display: flex; gap: 14px; align-items: center; color: var(--mut); transition: color .3s; }
+.side li a i { width: 24px; height: 2px; background: var(--line); transition: width .4s cubic-bezier(.2, .7, .2, 1), background-color .3s; }
+.side li a.on { color: var(--ink); font-weight: 500; }
+.side li a.on i { width: 44px; background: var(--accent); }
+.deck { display: grid; gap: 40vh; padding-bottom: 10vh; }
+.card { position: sticky; top: calc(110px + var(--i) * 26px); height: min(560px, 74vh); background: var(--bg); border-radius: 28px; padding: 20px; display: grid; grid-template-columns: 1.35fr 1fr; gap: 32px; align-items: center; box-shadow: 0 1px 0 var(--line), 0 30px 60px -36px rgba(14, 14, 14, .45); transform-origin: 50% 0; will-change: transform; }
+.card .shade { position: absolute; inset: 0; border-radius: inherit; background: var(--ink); opacity: 0; pointer-events: none; }
+.card .im { width: 100%; aspect-ratio: 3 / 2; max-height: 100%; align-self: center; border-radius: 18px; overflow: hidden; position: relative; background: var(--soft); }
+.card .im img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center; }
+.card .n { font: 600 15px var(--display); color: var(--accent); }
+.card h3 { font-size: clamp(34px, 3.6vw, 56px); letter-spacing: -0.045em; line-height: .98; margin: 10px 0 14px; }
+.card p { color: var(--sec); font-size: 17px; max-width: 34ch; }
+.card .go { display: inline-flex; align-items: center; gap: 8px; margin-top: 24px; height: 44px; padding: 0 20px; border-radius: 99px; background: var(--ink); color: #fff; font-size: 15px; transition: background-color .25s; }
+.card .go:hover { background: var(--accent); }
+.card.soon .im { background: var(--accent); display: grid; place-content: center; color: #fff; text-align: center; font: 600 28px/1.1 var(--display); letter-spacing: -0.02em; }
+.card.soon .im span { display: block; font: 400 15px var(--body); opacity: .85; margin-top: 8px; letter-spacing: 0; }
+
+/* Community */
+.community { position: relative; background: var(--accent); color: var(--on); overflow: hidden; z-index: 3; }
+.community .inner { display: grid; grid-template-columns: 1fr 1fr; min-height: 100vh; }
+.community .txt { padding: 120px 48px 120px var(--gut); display: flex; flex-direction: column; justify-content: center; }
+.community .k { opacity: .85; font-size: 15px; }
+.community .big { font: 700 clamp(96px, 14vw, 220px)/.85 var(--display); letter-spacing: -0.065em; margin: 16px 0 24px; font-variant-numeric: tabular-nums; }
+.community h2 { font-size: clamp(28px, 3vw, 42px); letter-spacing: -0.03em; line-height: 1.08; max-width: 18ch; }
+.community p { font-size: 18px; opacity: .9; margin-top: 18px; max-width: 40ch; }
+.community .ph { position: relative; overflow: hidden; }
+.community .ph img { position: absolute; left: 0; top: -15%; width: 100%; height: 130%; object-fit: cover; }
+
+/* About */
+.about { padding: 80px var(--gutr) 120px var(--gut); display: grid; grid-template-columns: 1.3fr 1fr; gap: 64px; max-width: 1400px; margin: 0 auto; position: relative; z-index: 3; background: var(--bg); }
+.about .lead { font: 500 clamp(28px, 3vw, 42px)/1.15 var(--display); letter-spacing: -0.03em; }
+.about .lead em { font-style: normal; color: var(--accent); }
+.about .more { font-size: 18px; color: var(--sec); margin-top: 24px; max-width: 52ch; }
+.facts div { display: flex; justify-content: space-between; gap: 16px; padding: 14px 0; border-bottom: 1px solid var(--line); font-size: 16px; }
+.facts div:first-child { border-top: 1px solid var(--line); }
+.facts span:first-child { color: var(--mut); }
+.facts span:last-child { text-align: right; }
+.btn { display: inline-flex; align-items: center; height: 48px; margin-top: 24px; background: var(--ink); color: #fff; border-radius: 99px; padding: 0 22px; font-size: 15px; transition: background-color .25s; }
+.btn:hover { background: var(--accent); }
+
+/* Footer */
+footer { background: var(--ink); color: #fff; padding: 120px var(--gutr) 40px var(--gut); position: relative; z-index: 3; overflow: hidden; }
+footer .say { color: rgba(255, 255, 255, .6); font-size: 16px; }
+footer .mail { display: inline-block; font: 700 clamp(40px, 8vw, 128px)/1 var(--display); letter-spacing: -0.055em; margin-top: 16px; word-break: break-all; transition: color .25s; }
+footer .mail:hover { color: var(--accent); }
+.fl { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 16px; margin-top: 80px; font-size: 15px; color: rgba(255, 255, 255, .6); }
+.fl nav { display: flex; flex-wrap: wrap; gap: 20px; }
+.fl nav a:hover { color: #fff; }
+.todo { color: #8fa2ff; }
+
+/* Reveal */
+.rv { transition: opacity .9s cubic-bezier(.2, .7, .2, 1), transform .9s cubic-bezier(.2, .7, .2, 1); }
+.anim .rv:not(.in) { opacity: 0; transform: translateY(40px); }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .scrollcue i::after { animation: none; }
+  .px, .card, .card .im img, .community .ph img { transform: none !important; }
+}
+
+/* Tablet */
+@media (max-width: 1024px) {
+  .deck-grid { grid-template-columns: 1fr; gap: 32px; }
+  .side { position: static; }
+  .side ol { display: none; }
+  .community .inner { grid-template-columns: 1fr; min-height: 0; }
+  .community .ph { height: 70vh; }
+  .about { grid-template-columns: 1fr; gap: 40px; }
+}
+/* Phone */
+@media (max-width: 720px) {
+  :root { --gut: max(16px, env(safe-area-inset-left, 0px)); --gutr: max(16px, env(safe-area-inset-right, 0px)); }
+  header nav { gap: 16px; font-size: 14px; }
+  header nav a.opt { display: none; }
+  .hero { align-items: flex-end; padding-top: 96px; padding-bottom: 96px; }
+  .f1 { width: 64vw; right: -8vw; top: 12vh; }
+  .f2 { width: 30vw; right: auto; left: -6vw; top: 22vh; bottom: auto; }
+  .f3, .f4 { display: none; }
+  .hero p.l { font-size: 18px; }
+  .deck-wrap { padding-top: 80px; border-radius: 24px 24px 0 0; }
+  .deck { gap: 24vh; }
+  .card { grid-template-columns: 1fr; grid-template-rows: 1fr auto; height: min(600px, 78vh); top: calc(84px + var(--i) * 16px); padding: 14px; gap: 18px; border-radius: 22px; }
+  .card p { font-size: 15px; }
+  .card .go { margin-top: 14px; }
+  .community .txt { padding: 80px var(--gutr) 64px var(--gut); }
+  .community .ph { height: 56vh; }
+  .about { padding-top: 40px; }
+  footer { padding-top: 88px; }
+}
+@media (max-width: 380px) { header nav { display: none; } }
+/* Landing: headline left, two columns of work scrolling on their own */
+header { background: rgba(255, 255, 255, 0.92); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); }
+.hero { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; align-items: center; height: 100vh; height: 100svh; min-height: 640px; padding: 68px var(--gutr) 0 var(--gut); overflow: hidden; grid-template-rows: minmax(0, 1fr); }
+.hero-copy { max-width: 640px; }
+.hero .k { font-size: 16px; color: var(--mut); display: block; }
+.hero h1 { font-size: clamp(54px, 7.2vw, 112px); }
+.cta { display: inline-flex; align-items: center; height: 50px; padding: 0 24px; margin-top: 32px; border-radius: 99px; background: var(--accent); color: #fff; font-weight: 500; font-size: 16px; transition: background-color .25s; }
+.cta:hover { background: var(--ink); }
+.cols { position: relative; height: 100%; min-height: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 14px; -webkit-mask-image: linear-gradient(transparent, #000 12%, #000 88%, transparent); mask-image: linear-gradient(transparent, #000 12%, #000 88%, transparent); }
+.colwrap { height: 100%; min-height: 0; overflow: hidden; }
+.col { display: flex; flex-direction: column; gap: 14px; }
+.col figure { margin: 0; border-radius: 14px; overflow: hidden; background: var(--soft); flex: none; }
+.col img { width: 100%; height: 100%; object-fit: cover; }
+@media (prefers-reduced-motion: no-preference) {
+  .col.up { animation: colUp 60s linear infinite; }
+  .col.down { animation: colDown 60s linear infinite; }
+}
+@keyframes colUp { from { transform: translateY(0); } to { transform: translateY(calc(-50% - 7px)); } }
+@keyframes colDown { from { transform: translateY(calc(-50% - 7px)); } to { transform: translateY(0); } }
+@media (max-width: 860px) {
+  .hero { grid-template-columns: 1fr; grid-template-rows: auto auto; height: auto; min-height: 0; padding-top: 108px; gap: 40px; }
+  .cols { height: 440px; }
+}
+@media (max-width: 720px) {
+  .hero { padding-top: 96px; }
+  .cols { height: 360px; gap: 10px; }
+  .col { gap: 10px; }
+}
+/* Community: count, marquee, pages I run, events */
+.community .todo { color: #fff; border-bottom-color: rgba(255, 255, 255, .7); }
+.community .sub { padding: 0 var(--gutr) 0 var(--gut); max-width: 1400px; margin: 0 auto 56px; }
+.community .sub h2 { font-size: clamp(40px, 5.4vw, 80px); letter-spacing: -0.045em; line-height: .95; max-width: none; margin-top: 10px; }
+.community .sub p:not(.k) { max-width: 46ch; }
+.follow { display: flex; gap: 12px; margin-top: 32px; }
+.follow a { height: 46px; display: inline-flex; align-items: center; padding: 0 20px; border-radius: 99px; border: 1.5px solid rgba(255, 255, 255, .7); font-weight: 500; font-size: 15px; transition: background-color .25s, color .25s; }
+.follow a:hover { background: #fff; color: var(--accent); }
+.marq { overflow: hidden; border-block: 1.5px solid rgba(255, 255, 255, .35); padding: 22px 0; }
+.mq { display: flex; align-items: center; gap: 40px; width: max-content; font: 700 clamp(56px, 9vw, 140px)/1 var(--display); letter-spacing: -0.05em; white-space: nowrap; will-change: transform; }
+.mq i { font-style: normal; font-size: .5em; opacity: .6; }
+.mq span:nth-of-type(even) { color: transparent; -webkit-text-stroke: 1.5px #fff; }
+.pages { padding: 140px 0 120px; }
+.phones { display: flex; justify-content: center; gap: clamp(20px, 4vw, 64px); padding: 0 var(--gutr) 0 var(--gut); }
+.phone { flex: none; width: clamp(220px, 21vw, 290px); background: #0e0e0e; border-radius: 44px; padding: 10px; box-shadow: 0 0 0 1.5px rgba(255, 255, 255, .25); transform: translate3d(0, var(--fy, 0px), 0) rotate(var(--rot, 0deg)); }
+.phone.mid { margin-top: 64px; }
+.scr { background: #fff; color: var(--ink); border-radius: 34px; overflow: hidden; padding: 18px 0 20px; }
+.scr .todo, .tk .todo { color: var(--accent); border-bottom-color: currentColor; }
+.prow { display: flex; align-items: center; gap: 10px; padding: 0 16px 12px; font-size: 13px; line-height: 1.25; }
+.prow i { width: 30px; height: 30px; border-radius: 50%; background: var(--accent); flex: none; }
+.prow b { display: block; font-weight: 600; }
+.pimg { overflow: hidden; background: var(--soft); }
+.pimg img { width: 100%; height: 100%; object-fit: cover; }
+.ph-box { display: grid; place-items: center; background: repeating-linear-gradient(-45deg, #eef1ff 0 10px, #fff 10px 20px); color: var(--accent); font-size: 14px; }
+.pst { padding: 14px 16px 4px; font-size: 14px; color: var(--sec); }
+.pst b { color: var(--ink); }
+.scr .cap { display: inline; margin: 0 16px; font-size: 13px; }
+.events { padding: 40px 0 160px; }
+.tickets { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; padding: 0 var(--gutr) 0 var(--gut); max-width: 1400px; margin: 0 auto; --p: 1; }
+.tk { position: relative; background: #fff; color: var(--ink); border-radius: 18px; transform: translateX(calc(var(--k) * (-100% - 24px) * (1 - var(--p)))) rotate(calc(var(--k) * 8deg * (1 - var(--p)))); transition: box-shadow .3s; }
+.tk:nth-child(2), .tk:nth-child(3) { z-index: 1; }
+.tk-top { position: relative; aspect-ratio: 4 / 3; border-radius: 18px 18px 0 0; overflow: hidden; }
+.tk-top img { width: 100%; height: 100%; object-fit: cover; }
+.tk .no { position: absolute; top: 12px; left: 12px; background: #fff; color: var(--ink); border-radius: 99px; padding: 4px 12px; font-size: 12px; font-weight: 600; letter-spacing: .02em; }
+.tk-bot { position: relative; padding: 22px 20px 24px; border-top: 2px dashed rgba(14, 14, 14, .18); display: flex; flex-direction: column; gap: 6px; font-size: 14px; }
+.tk-bot::before, .tk-bot::after { content: ""; position: absolute; top: -13px; width: 24px; height: 24px; border-radius: 50%; background: var(--accent); }
+.tk-bot::before { left: -12px; } .tk-bot::after { right: -12px; }
+.tk-bot b { font: 600 22px/1.15 var(--display); letter-spacing: -0.02em; align-self: start; }
+.tk-bot span { align-self: start; color: var(--sec); }
+.tk .att { margin-top: 10px; color: var(--ink); }
+.tk .att em { font: 700 28px var(--display); font-style: normal; letter-spacing: -0.03em; margin-right: 4px; }
+
+/* Beyond UX: pinned, sideways-scrolling gallery */
+.hs { position: relative; z-index: 3; background: var(--bg); }
+.hs-pin { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; display: flex; flex-direction: column; justify-content: center; padding-top: 68px; }
+.hs-track { --h: min(72vh, 680px); display: flex; align-items: center; gap: clamp(24px, 3vw, 48px); width: max-content; padding: 0 var(--gutr) 0 var(--gut); will-change: transform; height: min(72vh, 680px); }
+.hs-intro { flex: none; width: min(560px, 42vw); align-self: center; padding-right: 2vw; }
+.hs-intro .k { color: var(--mut); font-size: 15px; }
+.hs-intro h2 { font-size: clamp(48px, 6.4vw, 104px); letter-spacing: -0.05em; line-height: .92; margin-top: 12px; }
+.hs-intro .hint { margin-top: 28px; color: var(--accent); font-size: 16px; }
+.hs-item { flex: none; height: calc(var(--h) * .8); display: flex; flex-direction: column; align-items: flex-start; gap: 12px; }
+.hs-item:nth-of-type(even) { align-self: flex-end; }
+.hs-item:nth-of-type(odd) { align-self: flex-start; }
+.hs-item .im { position: relative; flex: none; height: calc(var(--h) * .8 - 36px); aspect-ratio: var(--ar); border-radius: 16px; overflow: hidden; background: var(--soft); }
+.hs-item img { position: absolute; top: 0; left: -9%; height: 100%; width: 118%; max-width: none; object-fit: cover; transition: scale .6s cubic-bezier(.2, .7, .2, 1); }
+.hs-item:hover img { scale: 1.04; }
+.hs-item .cap { display: flex; gap: 10px; align-items: baseline; font-size: 14px; color: var(--mut); white-space: nowrap; }
+.hs-item .cap em { font-style: normal; color: var(--accent); font-weight: 500; }
+.hs-item .cap b { color: var(--ink); font-weight: 500; font-size: 16px; }
+.hs-end { flex: none; width: clamp(200px, 22vw, 320px); aspect-ratio: 1; border-radius: 50%; background: var(--accent); color: #fff; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; text-align: center; font: 600 clamp(24px, 2.4vw, 36px)/1.05 var(--display); letter-spacing: -0.03em; transition: background-color .25s, scale .4s cubic-bezier(.2, .7, .2, 1); margin-left: 2vw; }
+.hs-end:hover { background: var(--ink); scale: 1.05; }
+.hs-bar { position: absolute; left: var(--gut); bottom: 32px; width: 160px; height: 2px; background: var(--line); }
+.hs-bar i { display: block; height: 100%; background: var(--accent); transform-origin: left; transform: scaleX(0); }
+/* No pinning on small screens or reduced motion: swipe instead */
+.hs:not(.pin) .hs-pin { position: static; height: auto; padding: 112px 0 96px; }
+.hs:not(.pin) .hs-track { --h: 440px; width: auto; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; height: 440px; transform: none !important; }
+.hs:not(.pin) .hs-track::-webkit-scrollbar { display: none; }
+.hs:not(.pin) .hs-track > * { scroll-snap-align: start; scroll-margin-left: var(--gut); }
+.hs:not(.pin) .hs-bar { display: none; }
+.hs:not(.pin) .hs-item img { width: 100%; left: 0; transform: none !important; }
+
+@media (prefers-reduced-motion: reduce) {
+  .phone { transform: rotate(var(--rot, 0deg)) !important; }
+  .tickets { --p: 1 !important; }
+}
+@media (max-width: 1024px) {
+  .tickets { grid-template-columns: repeat(2, 1fr); --p: 1 !important; }
+  .tk { transform: none; }
+}
+@media (max-width: 820px) {
+  .phones { justify-content: flex-start; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; padding-top: 24px; padding-bottom: 24px; }
+  .phones::-webkit-scrollbar { display: none; }
+  .phone { width: 72vw; max-width: 280px; scroll-snap-align: center; --fy: 0px !important; transform: rotate(calc(var(--rot) * .4)); }
+  .phone.mid { margin-top: 0; }
+  .pages { padding: 96px 0 72px; }
+  .hs-intro { width: 78vw; }
+  .hs-intro h2 { font-size: 44px; }
+}
+@media (max-width: 600px) {
+  .tickets { display: flex; gap: 16px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; padding-top: 4px; padding-bottom: 8px; }
+  .tickets::-webkit-scrollbar { display: none; }
+  .tk { flex: none; width: 78vw; scroll-snap-align: center; }
+  .tk-top { aspect-ratio: 16 / 9; }
+  .events { padding-bottom: 104px; }
+  .hs:not(.pin) .hs-track { height: 360px; --h: 360px; }
+  .mq span:nth-of-type(even) { -webkit-text-stroke-width: 1px; }
+}
+
+/* Community, calm version: white like the case studies, blue only as an accent */
+.community { background: var(--bg); color: var(--ink); border-top: 1px solid var(--line); }
+.community .inner { min-height: 0; align-items: center; max-width: 1400px; margin: 0 auto; }
+.community .txt { padding: 120px 48px 120px var(--gut); }
+.community .k { opacity: 1; color: var(--accent); font-weight: 500; }
+.community .big { color: var(--ink); }
+.community p { opacity: 1; color: var(--sec); }
+.community .ph { margin: 0 var(--gutr) 0 0; height: min(640px, 72vh); border-radius: 24px; }
+.community .todo { color: var(--accent); }
+.follow a { border: 1px solid var(--line); color: var(--ink); }
+.follow a:hover { background: var(--ink); color: #fff; border-color: var(--ink); }
+.marq { border-block: 1px solid var(--line); padding: 18px 0; }
+.mq { font-size: clamp(40px, 6vw, 88px); color: var(--ink); }
+.mq i { color: var(--accent); opacity: 1; }
+.mq span:nth-of-type(even) { -webkit-text-stroke: 1px var(--ink); }
+.phone { box-shadow: none; }
+.ph-box { background: var(--soft); }
+.tk { background: var(--soft); }
+.tk .ph-box { background: #e8e8eb; }
+.tk-bot::before, .tk-bot::after { background: var(--bg); }
+.events { padding-bottom: 140px; }
+@media (max-width: 1024px) { .community .ph { margin: 0 var(--gutr) 0 var(--gut); height: 60vh; } }
+@media (max-width: 720px) { .community .ph { height: 50vh; border-radius: 18px; } .community .txt { padding-bottom: 48px; } }
+.hs-item img{left:0 !important;width:100% !important;transform:none !important;object-fit:contain}
+.hs-item:hover img{scale:1}
+
+.skbtn{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;display:inline-flex;gap:6px;align-items:center;transition:color .2s}
+.skbtn:hover,.skbtn[aria-expanded=true]{color:var(--accent)}
+.skbtn span{font-size:17px;line-height:1;display:inline-block;transition:transform .5s cubic-bezier(.2,.7,.2,1)}
+.skbtn:hover span{transform:rotate(180deg)}
+.skpop{position:absolute;top:64px;right:var(--gutr);width:380px;padding:20px;border-radius:22px;background:#fff;box-shadow:0 24px 60px -20px rgba(0,0,0,.25),0 0 0 1px var(--line)}
+.skpop[hidden]{display:none}
+.sk-k{font-size:13px;color:var(--mut);margin:0}
+.sk-win{margin-top:12px;height:64px;border-radius:14px;background:var(--ink);overflow:hidden;position:relative}
+.sk-reel{position:absolute;left:0;right:0;top:0}
+.sk-reel span{display:flex;align-items:center;justify-content:center;height:64px;color:#fff;font:600 21px var(--display);letter-spacing:-.02em;text-align:center;padding:0 12px}
+.sk-row{display:flex;align-items:center;justify-content:space-between;margin-top:12px}
+.sk-go{font:500 15px var(--body);height:40px;padding:0 22px;border-radius:99px;border:0;background:var(--accent);color:#fff;cursor:pointer;transition:background-color .2s,transform .15s}
+.sk-go:hover{background:var(--ink)}.sk-go:active{transform:scale(.95)}
+.sk-n{font-size:13px;color:var(--mut)}
+.sk-top{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+.sk-card{display:grid;grid-template-columns:120px 1fr;gap:14px;align-items:center;margin-top:12px;padding:10px;border-radius:16px;background:var(--soft);transition:background-color .2s;animation:skin .45s cubic-bezier(.2,.7,.2,1)}
+.sk-card[hidden]{display:none}
+.sk-card:hover{background:#e9ecff}
+.sk-im{aspect-ratio:4/3;border-radius:10px;overflow:hidden;background:#fff}
+.sk-im img{width:100%;height:100%;object-fit:cover}
+.sk-meta b{display:block;font:600 17px/1.2 var(--display);letter-spacing:-.01em}
+.sk-meta span{display:block;font-size:13px;color:var(--mut);margin-top:3px}
+.sk-meta em{display:block;font-style:normal;font-size:13px;color:var(--accent);margin-top:8px}
+.skpop .sk-go{width:100%;margin-top:12px}
+.sk-got{list-style:none;margin:12px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:6px}
+.sk-got li{font-size:12px;padding:4px 10px;border-radius:99px;border:1px solid var(--line);color:var(--sec);animation:skin .4s cubic-bezier(.2,.7,.2,1)}
+@keyframes skin{from{opacity:0;transform:scale(.6)}to{opacity:1;transform:none}}
+@media (max-width:720px){.skpop{position:absolute;top:64px;right:var(--gutr);width:380px;padding:20px;border-radius:22px;background:#fff;box-shadow:0 24px 60px -20px rgba(0,0,0,.25),0 0 0 1px var(--line)}}
+@media (prefers-reduced-motion:reduce){.sk-got li{animation:none}}
+@media (min-width:721px){.card{height:auto}}
+
+/* L'Algérie fi KC: its own green */
+.community.dz { --dz: #0b4a32; --dzd: #073523; --dzr: #e0283c; background: var(--dz); color: #fff; border-top: 0; }
+.dz .k { color: #9fe0bd !important; }
+.dz-hero { position: relative; min-height: 100vh; display: flex; flex-direction: column; justify-content: flex-end; overflow: hidden; }
+.dz-bg { position: absolute; left: 0; top: -6%; width: 100%; height: 112%; object-fit: cover; object-position: 50% 75%; }
+.dz-hero::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(7,53,35,.96) 0%, rgba(7,53,35,.6) 38%, rgba(7,53,35,.15) 75%), linear-gradient(0deg, rgba(7,53,35,.9), transparent 40%); }
+.dz-in { position: relative; z-index: 1; padding: 160px var(--gutr) 48px var(--gut); max-width: 760px; }
+.dz .big { color: #fff !important; }
+.dz-in h2 { color: #fff; }
+.dz-in p:not(.k):not(.big) { color: rgba(255,255,255,.82) !important; }
+.dz .follow a { border-color: rgba(255,255,255,.7); color: #fff; }
+.dz .follow a:hover { background: #fff; color: var(--dz); }
+.dz-stats { position: relative; z-index: 1; display: grid; grid-template-columns: repeat(3, 1fr); border-top: 1px solid rgba(255,255,255,.2); margin: 0 var(--gutr) 0 var(--gut); }
+.dz-stats div { padding: 24px 0 40px; font-size: 15px; color: rgba(255,255,255,.75); }
+.dz-stats b { display: block; font: 700 clamp(36px, 4vw, 56px)/1 var(--display); letter-spacing: -0.04em; color: #fff; margin-bottom: 6px; }
+.dz .marq { border-color: rgba(255,255,255,.25); background: var(--dzd); }
+.dz .marq i { color: #fff; font-size: 1em; }
+.dz .marq span { color: #fff !important; -webkit-text-stroke: 0 !important; }
+.dz .mq { font: 600 clamp(18px, 1.8vw, 24px) var(--display); letter-spacing: -0.01em; gap: 10px; margin-left: var(--gut); }
+.dz .marq { padding: 22px 0; }
+.dz .marq span:nth-child(4n+3) { color: transparent !important; -webkit-text-stroke: 1.5px #fff !important; }
+.dz-moments, .dz .pages, .dz .events { padding-top: 120px; }
+.dz .events { padding-bottom: 140px; }
+.dz .sub h2 { color: #fff; }
+.dz .sub p:not(.k) { color: rgba(255,255,255,.78) !important; }
+.dz-grid { display: grid; grid-template-columns: repeat(4, 1fr); grid-auto-rows: 260px; gap: 16px; padding: 0 var(--gutr) 0 var(--gut); max-width: 1400px; margin: 0 auto; }
+.dz-grid figure { position: relative; overflow: hidden; border-radius: 18px; margin: 0; }
+.dz-grid img { width: 100%; height: 100%; object-fit: cover; transition: transform .6s cubic-bezier(.2,.7,.2,1); }
+.dz-grid figure:hover img { transform: scale(1.04); }
+.dz-grid .g1 { grid-row: span 2; } .dz-grid .g2 { grid-column: span 2; } .dz-grid .g6 img { filter: grayscale(1); } .dz-grid .g7 { grid-column: 1 / -1; grid-row: span 2; }
+.dz-grid figcaption { position: absolute; left: 12px; bottom: 12px; background: #fff; color: var(--dz); font-size: 13px; font-weight: 600; padding: 6px 12px; border-radius: 99px; }
+.dz .phone { display: block; color: inherit; }
+.dz .tk-bot::before, .dz .tk-bot::after { background: var(--dz); }
+.dz .tk .no { background: var(--dzr); color: #fff; }
+@media (max-width: 900px) { .dz-grid { grid-template-columns: repeat(2, 1fr); grid-auto-rows: 200px; } .dz-grid .g2 { grid-column: span 2; } .dz-stats { grid-template-columns: 1fr 1fr 1fr; } .dz-stats div { font-size: 12px; } .dz-hero::after { background: linear-gradient(0deg, rgba(7,53,35,.97) 30%, rgba(7,53,35,.4)); } }
+
+.community.dz { overflow: clip; }
+/* intro: black screen, quote fades in */
+.dz-intro { height: 280vh; background: #0a0a0a; }
+.in-stick { position: sticky; top: 0; height: 100vh; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 0 var(--gut); }
+.in-stick blockquote { margin: 0; font: 600 clamp(44px, 6.4vw, 104px)/.95 var(--display); letter-spacing: -0.05em; color: #fff; max-width: 12ch; opacity: clamp(0, (var(--ip, 1) - .12) * 4, 1); transform: translateY(calc((1 - clamp(0, (var(--ip, 1) - .12) * 4, 1)) * 30px)); }
+.in-stick .by { margin: 28px 0 0; font-size: 16px; color: #fff; font-weight: 600; opacity: clamp(0, (var(--ip, 1) - .38) * 5, 1); }
+.in-stick .when { margin: 56px 0 0; font-size: 20px; color: rgba(255,255,255,.75); opacity: clamp(0, (var(--ip, 1) - .70) * 5, 1); }
+/* the book: dark paper */
+.dz-book { position: relative; background: linear-gradient(#0a0a0a, rgba(10,10,10,0) 240px), radial-gradient(ellipse at 50% 40%, transparent 50%, rgba(0,0,0,.35) 100%), url(images/alg/paper-dark.jpg) 0 0 / 512px; padding: 120px var(--gutr) 120px calc(var(--gut) + 140px); color: #ece6da; }
+.bk-head { max-width: 900px; margin-bottom: 40px; }
+.bk-head .k { color: #fff; font-size: 14px; font-weight: 600; margin: 0 0 12px; }
+.bk-head h2 { font: 600 clamp(44px, 6vw, 88px)/.95 var(--display); letter-spacing: -0.05em; margin: 0 0 24px; color: #fff; }
+.bk-head p:not(.k) { font-size: 20px; line-height: 1.55; color: #c9c1b4; max-width: 52ch; margin: 0; }
+.chap { display: block; font: italic 400 18px Georgia, 'Times New Roman', serif; color: #fff; margin-bottom: 12px; }
+.chapter { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); gap: clamp(40px, 6vw, 96px); padding: 12vh 0; }
+.ch-text { position: sticky; top: 28vh; align-self: start; }
+.ch-text h3 { font: 600 clamp(32px, 3.6vw, 52px)/1.02 var(--display); letter-spacing: -0.035em; margin: 0 0 18px; color: #fff; }
+.ch-text p { font-size: 18px; line-height: 1.6; color: #c9c1b4; margin: 0 0 14px; max-width: 46ch; }
+.ch-media { display: flex; flex-direction: column; gap: 12vh; padding: 6vh 0; }
+.pr { position: relative; margin: 0; background: #f6f2ea; padding: 10px 10px 34px; box-shadow: 0 2px 3px rgba(0,0,0,.4), 0 24px 40px -14px rgba(0,0,0,.7); transform: translateY(var(--fy, 0px)) rotate(var(--r, 1.5deg)); transition: transform .25s linear; width: 82%; }
+.pr:nth-child(2) { --r: -2deg; align-self: flex-end; } .pr:nth-child(3) { --r: .8deg; margin-left: 6%; }
+.pr::before { content: ""; position: absolute; top: -13px; left: 50%; width: 100px; height: 26px; transform: translateX(-50%) rotate(-3deg); background: rgba(225,215,190,.7); box-shadow: 0 1px 2px rgba(0,0,0,.2); }
+.pr img { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; filter: sepia(.1); }
+.pr.slot span { width: 100%; box-sizing: border-box; display: grid; place-items: center; aspect-ratio: 4 / 3; border: 2px dashed #1f44ff; color: #1f44ff; font-size: 15px; font-weight: 500; }
+.crew { list-style: none; padding: 0; margin: 24px 0 0; display: grid; grid-template-columns: 1fr 1fr; gap: 10px 20px; max-width: 46ch; }
+.crew li { font-size: 13px; color: #9d958a; border-top: 1px solid rgba(255,255,255,.12); padding-top: 8px; }
+.crew b { display: block; color: #fff; font-weight: 600; font-size: 14px; }
+/* side roadmap */
+.rail { position: fixed; left: calc(var(--gut) - 8px); top: 50%; transform: translateY(-50%); height: 64vh; width: 130px; z-index: 20; display: flex; flex-direction: column; justify-content: space-between; opacity: 0; pointer-events: none; transition: opacity .4s; }
+.rail.show { opacity: 1; pointer-events: auto; }
+.rail svg { position: absolute; left: 0; top: 0; width: 40px; height: 100%; overflow: visible; }
+.rail path { fill: none; stroke: rgba(255,255,255,.4); stroke-width: 2; stroke-dasharray: 2 9; stroke-linecap: round; vector-effect: non-scaling-stroke; }
+.rail svg { clip-path: inset(0 0 calc((1 - var(--rp, 0)) * 100%) 0); }
+.rail a { position: relative; display: flex; align-items: center; gap: 10px; text-decoration: none; }
+.rail b { width: 40px; height: 40px; flex: none; display: grid; place-items: center; border-radius: 50%; background: #2a2928; border: 1.5px solid rgba(255,255,255,.25); font: 600 12px var(--display); color: rgba(255,255,255,.6); transition: background .3s, transform .3s; }
+.rail span { font-size: 12px; color: #fff; opacity: 0; transform: translateX(-6px); transition: opacity .3s, transform .3s; white-space: nowrap; background: rgba(0,0,0,.6); padding: 4px 8px; border-radius: 99px; }
+.rail a.past b { background: #0b4a32; border-color: transparent; color: #fff; }
+.rail a.on b { background: #1f9d5c; border-color: transparent; color: #fff; transform: scale(1.15); }
+.rail a:hover span { opacity: 1; transform: none; }
+/* news wall: frames pop up as you scroll */
+.wall { height: 340vh; margin: 0 calc(-1 * var(--gutr)) 0 calc(-1 * (var(--gut) + 140px)); }
+.wall-in { position: sticky; top: 0; height: 100vh; overflow: hidden; display: flex; flex-direction: column; justify-content: center; padding: 88px var(--gutr) 24px calc(var(--gut) + 140px); }
+.board { position: relative; height: 62vh; }
+.fr { position: absolute; width: min(320px, 24vw); opacity: 0; transform: scale(.7) rotate(var(--rr)); transition: opacity .45s, transform .55s cubic-bezier(.2, 1.4, .4, 1); }
+.fr.on { opacity: 1; transform: scale(1) rotate(var(--rr)); }
+.fr:nth-child(1) { left: 0%; top: 6%; --rr: -6deg; }
+.fr:nth-child(2) { left: 25%; top: 26%; --rr: 4deg; }
+.fr:nth-child(3) { left: 50%; top: 2%; --rr: -3deg; }
+.fr:nth-child(4) { left: 3%; top: 54%; --rr: 5deg; }
+.fr:nth-child(5) { left: 55%; top: 54%; --rr: -5deg; }
+.fr:nth-child(6) { left: 77%; top: 44%; --rr: 3.5deg; }
+.fr:nth-child(7) { left: 74%; top: 0%; --rr: 6deg; }
+.fr:nth-child(8) { left: 23%; top: -3%; --rr: 3deg; }
+.fr:nth-child(9) { left: 30%; top: 62%; --rr: -4deg; }
+.fr .clip { display: block; background: url(images/alg/newsprint.jpg) 0 0 / 400px; color: #191512; padding: 18px 18px 14px; text-decoration: none; font-family: Georgia, 'Times New Roman', serif; border: 8px solid #f6f2ea; box-shadow: 0 2px 3px rgba(0,0,0,.4), 0 22px 36px -14px rgba(0,0,0,.75); }
+.clip .m { display: block; font: 700 22px/1 Georgia, serif; margin-bottom: 6px; }
+.clip .o { display: block; font: 600 11px var(--display); color: #6b6357; border-bottom: 1px solid #191512; padding-bottom: 8px; margin-bottom: 10px; }
+.clip b { display: block; font-size: 17px; line-height: 1.2; text-shadow: 0 0 .6px rgba(25,21,18,.6); }
+.clip .rd { display: block; margin-top: 10px; font: 500 12px var(--display); color: #1f44ff; }
+.fr.slot span { display: grid; place-items: center; height: 150px; background: #f6f2ea; border: 8px solid #f6f2ea; outline: 2px dashed #1f44ff; outline-offset: -10px; color: #1f44ff; font-size: 14px; }
+.wall-cap { max-width: 720px; margin: 4vh auto 0; text-align: center; opacity: 0; transform: translateY(20px); transition: opacity .6s, transform .6s; }
+.wall-in.done .wall-cap { opacity: 1; transform: none; }
+.wall-cap p { font: 600 clamp(24px, 2.6vw, 36px)/1.2 var(--display); letter-spacing: -0.02em; color: #fff; margin: 0; }
+@media (max-width: 900px) {
+  .rail { display: none; } .dz-book { padding-left: var(--gut); }
+  .chapter { grid-template-columns: 1fr; padding: 48px 0; } .ch-text { position: static; } .ch-media { gap: 40px; } .pr { width: 92%; }
+  .wall { height: auto; margin: 0; } .wall-in { position: static; height: auto; padding: 48px 0; } .board { height: auto; display: grid; grid-template-columns: 1fr 1fr; gap: 16px; } .fr { position: static; width: auto; opacity: 1; transform: none; } .wall-cap { opacity: 1; transform: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .dz-intro { height: auto; } .in-stick { position: static; height: auto; padding: 120px var(--gut); } .in-stick > * { opacity: 1 !important; transform: none !important; }
+  .pr { --fy: 0px; } .fr { opacity: 1; transform: rotate(var(--rr)); } .wall-cap { opacity: 1; transform: none; } .rail svg { clip-path: none; }
+}
+
+.in-stick > :not(.ifl) { position: relative; z-index: 1; }
+.ifl { position: absolute; width: clamp(130px, 13vw, 200px); aspect-ratio: 4 / 3; object-fit: cover; border: 3px solid #f6f2ea; box-shadow: 0 20px 40px -12px rgba(0,0,0,.8); filter: brightness(.55) sepia(.1);
+  opacity: clamp(0, (var(--ip, 1) - var(--t)) * 6, 1); transform: translateY(calc((1 - var(--ip, 1)) * 80px)) rotate(var(--r)); }
+@media (max-width: 900px) { .ifl { width: 110px; } }
+@media (prefers-reduced-motion: reduce) { .ifl { opacity: 1; transform: rotate(var(--r)); } }
+
+/* quote with the crowd inside the letters */
+.in-stick { overflow: hidden; }
+.in-stick > .ibg { position: absolute; z-index: 0; inset: 0; background: url(images/alg/westernauto.jpg) center / cover; filter: brightness(.45); opacity: clamp(0, (var(--ip, 1) - .5) * 5, 1); transform: scale(calc(1.15 - clamp(0, (var(--ip, 1) - .5) * 2, 1) * .15)); }
+.in-stick blockquote { font-weight: 700 !important; max-width: 11ch; background: url(images/alg/westernauto.jpg) 50% calc(60% + var(--ip, 1) * 35%) / 150% auto; -webkit-background-clip: text; background-clip: text;
+  color: color-mix(in srgb, #fff calc(clamp(0, (var(--ip, 1) - .52) * 5, 1) * 100%), transparent) !important;
+  opacity: clamp(0, (var(--ip, 1) - .04) * 8, 1) !important; transform: scale(calc(2.3 - clamp(0, (var(--ip, 1) - .1) * 2.5, 1) * 1.3)) !important; }
+.in-stick .by { opacity: clamp(0, (var(--ip, 1) - .62) * 6, 1) !important; }
+.in-stick .when { opacity: clamp(0, (var(--ip, 1) - .74) * 6, 1) !important; }
+@media (prefers-reduced-motion: reduce) { .in-stick blockquote { transform: none !important; color: #fff !important; } .ibg { opacity: 1; } }
+
+.pr.tall { width: 52%; }
+.pr.tall img, .pr.tall video { display: block; width: 100%; aspect-ratio: 3 / 4; object-fit: cover; filter: none; }
+.pr.tall video { aspect-ratio: 9 / 16; background: #000; }
+.ch-media .pr.tall:nth-child(2n) { align-self: flex-end; } .ch-media .pr.tall:nth-child(2n+1) { margin-left: 8%; }
+@media (max-width: 900px) { .pr.tall { width: 70%; } }
+
+/* photo pile: chapter pins while prints drop onto a stack */
+.chapter { display: block; height: calc(100vh + var(--n, 1) * 55vh); padding: 0; }
+.chapter > .ch-text, .chapter > .pile { position: sticky; top: 0; }
+.chapter { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); gap: clamp(40px, 6vw, 96px); align-items: start; }
+.chapter .ch-text { height: 100vh; display: flex; flex-direction: column; justify-content: center; top: 0; }
+.pile { height: 100vh; display: block; padding: 0; position: sticky; top: 0; overflow: clip; overflow-clip-margin: 40px; }
+.pile .pr { position: absolute; left: 50%; top: 52%; width: min(700px, 90%); margin: 0; padding: 6px 6px 22px;
+  transform: translate(calc(-50% + var(--x)), calc(-50% + var(--y) + 120vh)) rotate(calc(var(--r) * 3)); transition: transform .75s cubic-bezier(.2, .9, .25, 1.05); }
+.pile .pr.in { transform: translate(calc(-50% + var(--x)), calc(-50% + var(--y))) rotate(var(--r)); }
+.pile .pr.tall { align-self: auto; margin: 0; }
+.pile .pr.tall img, .pile .pr.tall video { width: 100%; height: auto; }
+.pile .pr:has(video) { width: min(500px, 68%); } .pile .pr.tall video { aspect-ratio: 4 / 5; object-fit: cover; }
+.pile .pr.tall img { aspect-ratio: 4 / 3; object-fit: cover; }
+.pile .pr::before { width: 80px; height: 22px; top: -11px; }
+@media (max-width: 900px) {
+  .chapter { display: block; height: auto; padding: 40px 0; } .chapter .ch-text { height: auto; position: static; }
+  .pile { position: static; height: auto; display: flex; gap: 14px; overflow-x: auto; padding: 24px 0; }
+  .pile .pr, .pile .pr.in, .pile .pr:has(video) { position: relative; left: 0; top: 0; flex: none; width: 80vw; transform: rotate(var(--r)); }
+}
+@media (prefers-reduced-motion: reduce) { .pile .pr { transform: translate(calc(-50% + var(--x)), calc(-50% + var(--y))) rotate(var(--r)); transition: none; } }
+
+/* real-phone look */
+.dz .phone { position: relative; background: linear-gradient(145deg, #3a3a3c, #111 40%, #2a2a2c); border-radius: 48px; padding: 11px; box-shadow: inset 0 0 0 1.5px rgba(255,255,255,.18), 0 30px 60px -20px rgba(0,0,0,.6); }
+.dz .phone::before { content: ""; position: absolute; top: 22px; left: 50%; width: 84px; height: 24px; transform: translateX(-50%); background: #000; border-radius: 99px; z-index: 2; }
+.dz .phone::after { content: ""; position: absolute; left: -3px; top: 120px; width: 3px; height: 56px; border-radius: 2px 0 0 2px; background: #2a2a2c; box-shadow: 0 70px 0 #2a2a2c, calc(100% + 100cqw) 0 0 transparent; }
+.dz .scr { border-radius: 38px; padding: 0 0 26px; }
+.sbar { display: flex; justify-content: space-between; align-items: center; height: 46px; padding: 0 26px 0 30px; font: 600 13px var(--display); }
+.si { display: flex; gap: 2px; align-items: flex-end; } .si i { width: 3px; background: currentColor; border-radius: 1px; } .si i:nth-child(1) { height: 5px; } .si i:nth-child(2) { height: 8px; } .si i:nth-child(3) { height: 11px; }
+.dz .prow { padding: 6px 16px 12px; }
+.acts { display: flex; gap: 14px; padding: 12px 16px 0; } .acts svg { width: 22px; height: 22px; fill: none; stroke: var(--ink); stroke-width: 1.8; stroke-linejoin: round; } .acts .sv { margin-left: auto; }
+.dz .scr .cap { display: block; margin: 0; padding: 10px 16px 0; font-size: 13px; line-height: 1.4; }
+.dz .phones { align-items: flex-start; padding-top: 24px; } .dz .phone.mid { margin-top: 48px; } .dz .pages { padding-bottom: 80px; }
+
+.pile .pr.port { width: min(440px, 62%); } .pile .pr.port img { aspect-ratio: 4 / 5; object-fit: cover; }
+
+.fr.tv img { display: block; width: 100%; border: 8px solid #f6f2ea; box-shadow: 0 2px 3px rgba(0,0,0,.4), 0 22px 36px -14px rgba(0,0,0,.75); }
+.pile .pr.post img { aspect-ratio: auto; }
+.tickets .tk-top { aspect-ratio: 4 / 5; }
+.events p.ev-mail { text-align: center; max-width: none; margin: 32px 0 0; font-size: 18px; color: rgba(255,255,255,.75); } .events .ev-mail a { color: #fff; font-weight: 600; margin-left: 8px; text-underline-offset: 4px; }
+footer .mail2 { display: block; font-size: clamp(28px, 4.6vw, 72px); margin-top: 8px; }
+.skip-dz { position: fixed; right: 24px; bottom: 24px; z-index: 60; padding: 12px 18px; border-radius: 999px; background: #fff; color: #0e0e0e; font: 600 15px/1 var(--sans, inherit); text-decoration: none; box-shadow: 0 6px 20px rgba(0,0,0,.35); opacity: 0; transform: translateY(12px); pointer-events: none; transition: opacity .3s, transform .3s; }
+.skip-dz.show { opacity: 1; transform: none; pointer-events: auto; }
+.skip-dz:hover { background: #1f9d5c; color: #fff; }
+#ch7 .follow { margin-top: 24px; }
+/* Claw machine (Other skills) */
+.claw { display: grid; grid-template-columns: 1fr minmax(320px, 520px); gap: 64px; align-items: center; padding: 120px var(--gutr) 120px var(--gut); max-width: 1400px; margin: 0 auto; }
+.claw .k { font-size: 15px; color: var(--mut); margin: 0; }
+.claw h2 { font: 700 clamp(40px, 5vw, 72px)/1 var(--display); letter-spacing: -0.045em; margin: 12px 0 20px; }
+.claw .cl-copy > p:not(.k) { font-size: 19px; color: var(--sec); max-width: 40ch; margin: 0; }
+.cl-mach { background: var(--accent); border-radius: 28px; padding: 18px 18px 22px; box-shadow: 0 30px 60px -30px rgba(31,68,255,.6); }
+.cl-top { color: #fff; font: 600 15px var(--display); letter-spacing: .02em; text-align: center; padding: 2px 0 14px; }
+.cl-glass { position: relative; height: 420px; border-radius: 16px; overflow: hidden; background: linear-gradient(180deg, #f6f8ff, #e7ecff); box-shadow: inset 0 0 0 2px rgba(255,255,255,.6); }
+.cl-glass::after { content: ""; position: absolute; inset: 0; background: linear-gradient(115deg, rgba(255,255,255,.55) 0 8%, transparent 8% 18%, rgba(255,255,255,.3) 18% 21%, transparent 21%); pointer-events: none; z-index: 6; }
+.cl-rail { position: absolute; left: 0; right: 0; top: 0; height: 10px; background: #c9d2f5; }
+.cl-claw { position: absolute; top: 0; left: 0; width: 0; z-index: 5; transition: transform .45s cubic-bezier(.3,.7,.3,1); }
+.cl-cable { position: absolute; left: -2px; top: 0; width: 4px; height: var(--len, 40px); background: #111; transition: height .9s cubic-bezier(.4,0,.3,1); }
+.cl-head { position: absolute; left: -28px; top: var(--len, 40px); width: 56px; height: 24px; border-radius: 8px 8px 12px 12px; background: #111; transition: top .9s cubic-bezier(.4,0,.3,1); }
+.cl-claw i { position: absolute; top: calc(var(--len, 40px) + 14px); width: 7px; height: 46px; border-radius: 4px; background: #111; transform-origin: 50% 0; transition: top .9s cubic-bezier(.4,0,.3,1), transform .3s; }
+.cl-l { left: -25px; transform: rotate(var(--open, 12deg)); } .cl-r { left: 18px; transform: rotate(calc(-1 * var(--open, 12deg))); }
+.cl-grip { position: absolute; left: -36px; top: calc(var(--len, 40px) + 26px); width: 72px; transition: top .9s cubic-bezier(.4,0,.3,1); }
+.cl-cap { position: absolute; width: 72px; height: 72px; border-radius: 50%; overflow: hidden; border: 3px solid #fff; box-shadow: 0 6px 14px -4px rgba(10,20,80,.45); background: #fff; transition: top .5s cubic-bezier(.5,0,.8,.4), opacity .3s; }
+.cl-cap img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.cl-cap::after { content: ""; position: absolute; inset: 0; border-radius: 50%; background: radial-gradient(circle at 32% 28%, rgba(255,255,255,.75) 0 12%, transparent 30%); }
+.cl-grip .cl-cap { position: relative; left: 0; top: 0 !important; transition: none; }
+.cl-chute { position: absolute; left: 0; bottom: 0; width: 92px; height: 120px; background: #d3dbfb; border-top: 4px solid #b5c1f2; z-index: 4; display: grid; place-items: end center; padding-bottom: 12px; }
+.cl-chute span { font: 600 12px var(--display); color: var(--accent); letter-spacing: .04em; }
+.cl-ctrl { display: flex; gap: 12px; justify-content: center; margin-top: 18px; }
+.cl-ctrl button { font: 600 18px var(--display); border: 0; border-radius: 999px; height: 52px; min-width: 64px; padding: 0 20px; background: #fff; color: #111; cursor: pointer; transition: transform .1s; }
+.cl-ctrl button:active { transform: translateY(2px); }
+.cl-ctrl .cl-go { background: #ffd23f; min-width: 140px; }
+.cl-ctrl button:disabled { opacity: .5; cursor: default; }
+.cl-prize { display: grid; grid-template-columns: 120px 1fr; gap: 16px; align-items: center; margin-top: 32px; padding: 12px; border-radius: 20px; background: #fff; box-shadow: 0 0 0 1px var(--line), 0 20px 40px -24px rgba(0,0,0,.3); text-decoration: none; color: inherit; max-width: 440px; animation: clpop .5s cubic-bezier(.2,1.4,.4,1); }
+.cl-prize[hidden] { display: none; }
+.cl-pim { aspect-ratio: 1; border-radius: 14px; overflow: hidden; } .cl-pim img { width: 100%; height: 100%; object-fit: cover; }
+.cl-prize span { display: block; font-size: 13px; color: var(--accent); } .cl-prize b { display: block; font: 600 22px var(--display); margin: 4px 0 8px; } .cl-prize em { font-style: normal; font-size: 14px; color: var(--sec); }
+.cl-msg { min-height: 1.4em; margin-top: 16px !important; font-size: 15px !important; color: var(--mut) !important; }
+@keyframes clpop { from { opacity: 0; transform: scale(.85) translateY(10px); } }
+@media (max-width: 860px) { .claw { grid-template-columns: 1fr; gap: 32px; padding: 80px var(--gutr) 80px var(--gut); } .cl-glass { height: 360px; } }
+.new { display: inline-block; margin-left: 8px; padding: 3px 8px; border-radius: 999px; background: var(--accent); color: #fff; font: 600 11px/1.2 var(--sans, inherit); letter-spacing: .02em; vertical-align: middle; }
+.card h3 .new { font-size: 14px; padding: 5px 11px; vertical-align: .6em; letter-spacing: 0; }
+#toc a .new { font-size: 10px !important; padding: 2px 7px !important; margin-left: 8px; line-height: 1.3; }
+.skbtn.fresh { font-weight: 700; background: linear-gradient(90deg, #e0283c, #ff8a00, #f5c400, #2bb673, #1f44ff, #7b5cff, #e0283c) 0 0 / 200% 100%; -webkit-background-clip: text; background-clip: text; color: transparent !important; animation: fresh 6s linear infinite; } @keyframes fresh { to { background-position: 200% 0; } } @media (prefers-reduced-motion: reduce) { .skbtn.fresh { animation: none; } }
+
+header .name .logo { height: 30px; width: auto; display: block; }
+@media (max-width: 600px) { header .name .logo { height: 26px; } }
+.skbtn.fresh { white-space: nowrap; }
+@media (max-width: 600px) { header { gap: 14px; } header nav { gap: 11px !important; font-size: 13px !important; } header .name .logo { height: 24px !important; } }
+@media (max-width: 360px) { header nav a[href$="resume.pdf"], header nav a[href*="Resume"] { display: none; } }
+@media (max-width: 600px) { footer .mail2 { font-size: 21px; word-break: normal; } }
+/* phone and tablet: photos stack like a deck, swipe or tap to send the top one to the back */
+@media (max-width: 900px) {
+  .pile.deck { position: relative !important; display: block !important; height: min(122vw, 640px); overflow: visible; padding: 0; margin: 28px 0 8px; touch-action: pan-y; cursor: pointer; }
+  .pile.deck .pr, .pile.deck .pr.in, .pile.deck .pr:has(video), .pile.deck .pr.port { position: absolute !important; left: 50% !important; top: 50% !important; width: min(78vw, 460px) !important; margin: 0 !important; opacity: 1 !important; transform: translate(-50%, -50%) rotate(var(--r)) !important; transition: transform .45s cubic-bezier(.3,.7,.2,1), opacity .3s; }
+  .pile.deck .pr.out { transform: translate(-150%, -50%) rotate(-14deg) !important; opacity: 0 !important; }
+  .pile-hint { text-align: center; font-size: 13px; color: rgba(255,255,255,.6); margin: 0 0 24px; }
+}
+@media (max-width: 900px) {
+  .board.deck { position: relative !important; display: block !important; height: min(118vw, 620px) !important; margin: 8px 0; touch-action: pan-y; }
+  .board.deck .fr { position: absolute !important; left: 50% !important; top: 50% !important; width: min(80vw, 440px) !important; opacity: 1 !important; transition: transform .45s cubic-bezier(.3,.7,.2,1), opacity .3s; }
+  .pile.deck .pr, .pile.deck .pr.in, .pile.deck .pr:has(video), .pile.deck .pr.port, .board.deck .fr { transform: translate(-50%, calc(-50% + var(--i, 0) * var(--sp, 0px))) rotate(calc(var(--r, var(--rr, 0deg)))) !important; }
+  .pile.deck .pr.out, .board.deck .fr.out { transform: translate(-150%, -50%) rotate(-14deg) !important; opacity: 0 !important; }
+  .wall .pile-hint { color: rgba(255,255,255,.6); }
+}
+@media (max-width: 820px) {
+  .phones { gap: 0 !important; justify-content: center !important; overflow: visible !important; scroll-snap-type: none !important; padding: 24px 0 !important; }
+  .phone { width: 36vw !important; max-width: 240px; margin: 0 -3vw !important; flex: none; }
+  .phone.mid { z-index: 2; transform: translateY(-14px) rotate(0deg) !important; }
+}
+.tk-hint { display: none; }
+@media (max-width: 600px) { .tk-hint { display: block; margin: 16px var(--gutr) 0 var(--gut); color: var(--accent); font-size: 16px; } }
+</style>
+</head><body>
+
+<header id="hdr"><a class="name" href="#top"><img class="logo" src="images/logo-blue.svg" alt="Designs by Sajedah"></a><nav aria-label="Main"><a href="gallery.html">Gallery</a><a class="opt" href="#community" data-s="community">L'Algérie fi KC</a><a href="#about" data-s="about">Contact</a><a href="Sajedah_Andalsi_Resume.pdf" target="_blank" rel="noopener">Résumé</a><a class="skbtn fresh" href="skills.html">Grab somethin' fresh</a></nav>
+</header>
+
+<main id="top">
+<section class="hero" aria-label="Introduction">
+  <div class="hero-copy px" data-speed="0.12">
+    <p class="k">Interaction and UX designer · Kansas City · KU '27</p>
+    <h1>I design products people <em>actually get.</em></h1>
+    <p class="l">Healthcare platforms, fintech apps, posters, photos, and a community of 120,000 people.</p>
+    <a class="cta" href="#work">See my work</a>
+  </div>
+  <div class="cols" aria-label="A selection of work">
+    <div class="colwrap px" data-speed="-0.12"><div class="col up"><figure style="aspect-ratio:3/2"><img src="images/threadline/cover.jpg" alt="Threadline coaching app"></figure><figure style="aspect-ratio:805/1145"><img src="images/aktiv/tile.jpg" alt="Font Forensics poster"></figure><figure style="aspect-ratio:1150/759"><img src="images/checkup/card.jpg" alt="CheckUp dashboard"></figure><figure style="aspect-ratio:1001/1217"><img src="images/photo-tea.jpg" alt="Mint tea being poured"></figure><figure style="aspect-ratio:1150/759"><img src="images/prescripta/cover-sajedah.jpg" alt="Prescripta screens"></figure><figure style="aspect-ratio:805/1145"><img src="images/chai/cover.jpg" alt="Chai and Vibes posters"></figure><figure style="aspect-ratio:3/2"><img src="images/threadline/cover.jpg" aria-hidden="true" alt="" data-x="Threadline coaching app"></figure><figure style="aspect-ratio:805/1145"><img src="images/aktiv/tile.jpg" aria-hidden="true" alt="" data-x="Font Forensics poster"></figure><figure style="aspect-ratio:1150/759"><img src="images/checkup/card.jpg" aria-hidden="true" alt="" data-x="CheckUp dashboard"></figure><figure style="aspect-ratio:1001/1217"><img src="images/photo-tea.jpg" aria-hidden="true" alt="" data-x="Mint tea being poured"></figure><figure style="aspect-ratio:1150/759"><img src="images/ux-prescripta.jpg" aria-hidden="true" alt="" data-x="Prescripta screens"></figure><figure style="aspect-ratio:805/1145"><img src="images/chai/cover.jpg" aria-hidden="true" alt="" data-x="Chai and Vibes posters"></figure></div></div>
+    <div class="colwrap px" data-speed="-0.28"><div class="col down"><figure style="aspect-ratio:900/1152"><img src="images/brand-icjc.jpg" alt="Visual Votes poster"></figure><figure style="aspect-ratio:3/2"><img src="images/credify/cover.jpg" alt="Credify app"></figure><figure style="aspect-ratio:1001/1217"><img src="images/photo-madrid-bikes.jpg" alt="Madrid street"></figure><figure style="aspect-ratio:1318/743"><img src="images/photo-algeria-kc.jpg" alt="Algerian community gathering in Kansas City"></figure><figure style="aspect-ratio:852/1151"><img src="images/brand-canes.jpg" alt="Social posts for Raising Cane's"></figure><figure style="aspect-ratio:3/2"><img src="images/polara/card.jpg" alt="Polara launch website"></figure><figure style="aspect-ratio:900/1152"><img src="images/brand-icjc.jpg" aria-hidden="true" alt="" data-x="Ya Ummah poster"></figure><figure style="aspect-ratio:3/2"><img src="images/credify/cover.jpg" aria-hidden="true" alt="" data-x="Credify app"></figure><figure style="aspect-ratio:1001/1217"><img src="images/photo-madrid-bikes.jpg" aria-hidden="true" alt="" data-x="Madrid street"></figure><figure style="aspect-ratio:1318/743"><img src="images/photo-algeria-kc.jpg" aria-hidden="true" alt="" data-x="Algerian community gathering in Kansas City"></figure><figure style="aspect-ratio:852/1151"><img src="images/brand-canes.jpg" aria-hidden="true" alt="" data-x="Social posts for Raising Cane's"></figure><figure style="aspect-ratio:3/2"><img src="images/polara/card.jpg" aria-hidden="true" alt="" data-x="Polara launch website"></figure></div></div>
+  </div>
+</section>
+
+<section class="deck-wrap" id="work">
+  <div class="deck-grid">
+    <aside class="side">
+      <p class="k">Selected work</p>
+      <h2>Projects</h2>
+      <ol id="toc">
+        <li><a href="#c0" class="on"><i></i>Beside<b class="new">New</b></a></li>
+        <li><a href="#c1"><i></i>Threadline</a></li>
+        <li><a href="#c2"><i></i>Sandouk<b class="new">New</b></a></li>
+        <li><a href="#c3"><i></i>Polara</a></li>
+        <li><a href="#c4"><i></i>Picmates<b class="new">New</b></a></li>
+        <li><a href="#c5"><i></i>Prescripta</a></li>
+        <li><a href="#c6"><i></i>Caffeine Collectiv</a></li>
+        <li><a href="#c7"><i></i>Credify</a></li>
+        <li><a href="#c8"><i></i>CheckUp</a></li>
+      </ol>
+    </aside>
+    <div class="deck" id="deck">
+      <article class="card" id="c0" style="--i:0"><div class="im"><img src="images/beside/cover.jpg" alt="Beside caregiver app" style="object-position:center"></div><div><span class="n">01 · Healthcare · KUMC</span><h3>Beside <b class="new">New</b></h3><p>A dementia care app designed around the caregiver, with a navigator dashboard for KU Medical Center.</p><a class="go" href="beside.html">Read case study</a></div><div class="shade"></div></article>
+      <article class="card" id="c1" style="--i:1"><div class="im"><img loading="lazy" src="images/threadline/cover.jpg" alt="Threadline app on a tablet and phone beside an athlete"></div><div><span class="n">02 · UX, brand and film</span><h3>Threadline</h3><p>Helping coaches monitor performance and make smarter decisions in the moment.</p><a class="go" href="threadline.html">Read case study</a></div><div class="shade"></div></article>
+      <article class="card" id="c2" style="--i:2"><div class="im"><img src="images/sandouk/s1.jpg" alt="Sandouk title screen" loading="lazy" style="object-position:center"></div><div><span class="n">03 · Video game</span><h3>Sandouk <b class="new">New</b></h3><p>A pixel-art game about opening boxes and sorting what's inside, with a real-life Key Clicker.</p><a class="go" href="sandouk.html">Read case study</a></div><div class="shade"></div></article>
+      <article class="card" id="c3" style="--i:3"><div class="im"><img src="images/polara/card.jpg" alt="The Parla One launch website in a browser window" loading="lazy"></div><div><span class="n">04 · Product launch · 2025</span><h3>Polara</h3><p>Brand, launch website and app for Parla One, smart glasses that translate as you talk.</p><a class="go" href="polara.html">Read case study</a></div><div class="shade"></div></article>
+      <article class="card" id="c4" style="--i:4"><div class="im"><img src="images/picmates/cover.jpg" alt="Picmates app screens" loading="lazy" style="object-position:center"></div><div><span class="n">05 · iOS app · 2026</span><h3>Picmates <b class="new">New</b></h3><p>Finds your group trip in your camera roll and sends each friend only the photos they're in.</p><a class="go" href="picmates.html">Read case study</a></div><div class="shade"></div></article>
+      <article class="card" id="c5" style="--i:5"><div class="im"><img src="images/prescripta/cover-sajedah.jpg" alt="Prescripta patient profile screens" loading="lazy"></div><div><span class="n">06 · Healthcare · 2025</span><h3>Prescripta</h3><p>Prescription management for patients and providers, built with a team of four.</p><a class="go" href="prescripta.html">Read case study</a></div><div class="shade"></div></article>
+      <article class="card" id="c6" style="--i:6"><div class="im"><img src="images/cc/cover.jpg" alt="Caffeine Collectiv app screens" loading="lazy" style="object-position:center"></div><div><span class="n">07 · Mobile app · 2026</span><h3>Caffeine Collectiv</h3><p>A coffee review community for Arab coffee lovers and baristas, with a Kansas City café passport.</p><a class="go" href="caffeine-collectiv.html">Read case study</a></div><div class="shade"></div></article>
+      <article class="card" id="c7" style="--i:7"><div class="im"><img src="images/credify/cover.jpg" alt="Credify app screens on navy" loading="lazy"></div><div><span class="n">08 · Fintech · 2025</span><h3>Credify</h3><p>A mobile app that makes credit management and money basics approachable.</p><a class="go" href="credify.html">Read case study</a></div><div class="shade"></div></article>
+      <article class="card" id="c8" style="--i:8"><div class="im"><img src="images/checkup/card.jpg" alt="CheckUp veterinary dashboard" loading="lazy"></div><div><span class="n">09 · Dashboard · 2025</span><h3>CheckUp</h3><p>Patient intake, scheduling and clinic operations in one screen for veterinary teams.</p><a class="go" href="checkup.html">Read case study</a></div><div class="shade"></div></article>
+    </div>
+  </div>
+</section>
+
+<a class="skip-dz" id="skipDz" href="#more">Skip to Beyond UX <span aria-hidden="true">↓</span></a>
+<section class="community dz" id="community">
+  <div class="dz-hero">
+    <img class="dz-bg px" data-speed="-0.12" data-local="1" src="images/alg/westernauto.jpg" alt="Algeria fans in jerseys and flags gathered under the Western Auto sign in Kansas City">
+    <div class="dz-in">
+      <p class="k rv">L'Algérie fi Kansas City · Founder</p>
+      <p class="big rv" id="count" data-to="120">120k+</p>
+      <h2 class="rv">people follow the community I started for Algerians in Kansas City, across Facebook and Instagram.</h2>
+      <p class="rv">I plan the events, design every post, and run the page day to day: helping Kansas Citians discover Algerian culture, and helping Algerian fans find the watch parties and gatherings across the city.</p>
+      <div class="follow rv"><a href="https://www.instagram.com/lalgeriefikansascity/" target="_blank" rel="noopener">Instagram</a><a href="https://www.facebook.com/profile.php?id=61590783831959" target="_blank" rel="noopener">Facebook</a></div>
+    </div>
+    <div class="dz-stats rv"><div><b>97K</b>Facebook followers</div><div><b>31K</b>Instagram followers</div><div><b>274</b>posts and reels</div></div>
+  </div>
+
+  <div class="marq" aria-hidden="true"><div class="mq" id="mq">
+    <span>Keep scrolling for the story</span><i>↓</i>
+  </div></div>
+
+  <div class="dz-intro" id="intro">
+    <div class="in-stick">
+      <div class="ibg" aria-hidden="true"></div>
+      <blockquote>“My two worlds have collided.”</blockquote>
+      <p class="by">Sajedah Andalsi</p>
+      <p class="when">It all started in June 2026.</p>
+    </div>
+  </div>
+  <div class="dz-book" id="story">
+    <nav class="rail" id="rail" aria-label="Story chapters">
+      <svg viewBox="0 0 40 1000" preserveAspectRatio="none" aria-hidden="true"><path d="M20 0 C 36 80, 4 160, 20 250 S 36 420, 20 500 S 4 660, 20 750 S 36 920, 20 1000"/></svg>
+      <a href="#ch1" data-n="1"><b>01</b><span>The Midwest</span></a><a href="#ch2" data-n="2"><b>02</b><span>Olathe → Lawrence</span></a><a href="#ch3" data-n="3"><b>03</b><span>Stan Herd's flag</span></a><a href="#ch4" data-n="4"><b>04</b><span>In the news</span></a><a href="#ch5" data-n="5"><b>05</b><span>City Hall</span></a><a href="#ch6" data-n="6"><b>06</b><span>Algeria</span></a><a href="#ch7" data-n="7"><b>07</b><span>Lawrence ↔ Tipaza</span></a>
+    </nav>
+    <div class="bk-head"><p class="k">The story</p><h2>Two worlds, one community</h2><p>I'm Algerian, I was born and raised in Kansas, and I've spent the last few years in Lawrence. When I found out Algeria's World Cup team chose Lawrence as its home base, I started thinking about how I could help build that connection.</p></div>
+    <article style="--n:3" class="chapter" id="ch1" data-ch="1">
+      <div class="ch-text"><span class="chap">Chapter one · The Midwest</span><h3>Start with the user</h3><p>As a UX designer, and as someone who cares for others, I wanted an Algerian arriving in the Midwest for the first time to feel comfortable. I did my own research, asked what they would need, and started posting about hotels, places to eat, mosques for prayer, and how the area works, especially around KC2026.</p></div>
+      <div class="ch-media pile"><figure style="--r:-5deg;--x:-6%;--y:-4%;z-index:1" class="pr port post"><img src="images/alg/post-food.jpg" alt="Instagram post by lalgeriefikansascity: Where to eat Algerian food in KC" loading="lazy"></figure><figure style="--r:4deg;--x:5%;--y:3%;z-index:2" class="pr port post"><img src="images/alg/post-transit.jpg" alt="Instagram post by lalgeriefikansascity: Guide de pass pour les matches, ConnectKC26 transit guide" loading="lazy"></figure><figure style="--r:-2deg;--x:-1%;--y:5%;z-index:3" class="pr port post"><img src="images/alg/post-matchday.jpg" alt="Instagram post by lalgeriefikansascity: Algeria vs. Austria match day, what you need to know" loading="lazy"></figure></div>
+    </article>
+    <article style="--n:4" class="chapter" id="ch2" data-ch="2">
+      <div class="ch-text"><span class="chap">Chapter two · Olathe → Lawrence</span><h3>Nothing was planned, so I planned it</h3><p>No one had organized anything for the team's arrival. On the day they came, I put together a welcome: a caravan from Olathe to Lawrence. It left with about 50 cars, more people joined as they saw my live posts, and by Lawrence it was over 150. Hundreds of people waited until the team arrived.</p><p>That was the moment Lawrence realized how big its Algerian community is.</p></div>
+      <div class="ch-media pile"><figure style="--r:-5deg;--x:-6%;--y:-4%;z-index:1" class="pr tall"><video src="images/alg/caravan-8383.mp4" poster="images/alg/caravan-8383.jpg" autoplay muted loop playsinline preload="metadata" aria-label="The caravan driving the highway to Lawrence at night"></video></figure><figure style="--r:4deg;--x:5%;--y:3%;z-index:2" class="pr tall"><video src="images/alg/caravan-8439.mp4" poster="images/alg/caravan-8439.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Crowds cheering as the police escort arrives in the rain"></video></figure><figure style="--r:-2deg;--x:-2%;--y:5%;z-index:3" class="pr tall"><img src="images/alg/bus.jpg" alt="Fans filming as the team bus arrives" loading="lazy"></figure><figure style="--r:-3deg;--x:-4%;--y:2%;z-index:5" class="pr tall"><img src="images/alg/night-flags.jpg" alt="Fans waving Algerian flags at night under the trees" loading="lazy"></figure></div>
+    </article>
+    <article style="--n:7" class="chapter" id="ch3" data-ch="3">
+      <div class="ch-text"><span class="chap">Chapter three · Stan Herd's flag</span><h3>The day it blew up</h3><p>Then came the flag event with Stan Herd, the earthwork artist. The first one was big. The second one was even bigger: the flag, then a caravan to the team's hotel the day before their match.</p></div>
+      <div class="ch-media pile"><figure style="--r:-5deg;--x:-6%;--y:-4%;z-index:1" class="pr port"><img src="images/alg/live-flag.jpg" alt="Drone view of hundreds of people in green, white and red forming a living Algerian flag on the lawn" loading="lazy"></figure><figure style="--r:4deg;--x:5%;--y:3%;z-index:2" class="pr port"><img src="images/alg/herd-interview.jpg" alt="Sajedah explaining her artwork with Stan Herd while being interviewed" loading="lazy"></figure><figure style="--r:-2deg;--x:-2%;--y:5%;z-index:3" class="pr port"><img src="images/alg/flag-carry.jpg" alt="Fans and camera crews around a giant Algerian flag carried through the crowd" loading="lazy"></figure><figure style="--r:6deg;--x:6%;--y:-3%;z-index:4" class="pr"><img src="images/alg/herd-crowd.jpg" alt="Stan Herd, the KU Jayhawk mascot and a crowd gathered on the lawn at the flag event" loading="lazy"></figure><figure style="--r:-3deg;--x:-4%;--y:2%;z-index:5" class="pr"><img src="images/alg/herd-drum.jpg" alt="Fans drumming and cheering at the flag event" loading="lazy"></figure><figure style="--r:2deg;--x:3%;--y:-5%;z-index:6" class="pr"><img src="images/alg/herd-dress.jpg" alt="Women in traditional Algerian dress dancing with children" loading="lazy"></figure><figure style="--r:-4deg;--x:-5%;--y:3%;z-index:7" class="pr"><img src="images/alg/herd-dance.jpg" alt="Sajedah dancing with kids and friends at the celebration" loading="lazy"></figure></div>
+    </article>
+    <section class="wall" id="ch4" data-ch="4">
+      <div class="wall-in">
+        <div class="board" id="board"><div class="fr" style="--i:0"><a class="clip" href="https://www.theguardian.com/football/2026/jun/16/algeria-lawrence-kansas-world-cup-fans-adopted-team" target="_blank" rel="noopener"><span class="m">The Guardian</span><span class="o">Jun 16, 2026</span><b>How Lawrence fans adopted Algeria’s team</b><span class="rd">Read the story</span></a></div><div class="fr" style="--i:1"><a class="clip" href="https://www.zeit.de/sport/2026-06/algerische-nationalmannschaft-fussball-wm-lawrence-kansas-usa" target="_blank" rel="noopener"><span class="m">Die Zeit</span><span class="o">Jun 2026</span><b>Algeria’s national team in Lawrence, Kansas</b><span class="rd">Read the story</span></a></div><div class="fr" style="--i:2"><a class="clip" href="https://www.kshb.com/sports/world-cup/rock-chalk-algeria-algerian-ku-student-partners-with-lawrence-earthwork-artist-to-celebrate-world-cup-team" target="_blank" rel="noopener"><span class="m">KSHB 41</span><span class="o">Jun 26, 2026</span><b>‘Rock Chalk Algeria’: Algerian KU student partners with Lawrence earthwork artist</b><span class="rd">Read the story</span></a></div><div class="fr" style="--i:3"><a class="clip" href="https://www.kansascity.com/news/state/kansas/article316153245.html" target="_blank" rel="noopener"><span class="m">The Kansas City Star</span><span class="o">2026</span><b>Lawrence and Algeria’s World Cup summer</b><span class="rd">Read the story</span></a></div><div class="fr" style="--i:4"><a class="clip" href="https://kualumni.org/stories/world-cup-lawrence-algeria/" target="_blank" rel="noopener"><span class="m">KU Alumni</span><span class="o">Nov 1, 2026</span><b>How Lawrence and Algeria made the perfect match</b><span class="rd">Read the story</span></a></div><div class="fr" style="--i:5"><a class="clip" href="https://www.aljazeera.com/sports/2026/11/20/kansas-hosts-become-guests-as-algeria-repays-world-cup-welcome" target="_blank" rel="noopener"><span class="m">Al Jazeera</span><span class="o">Nov 20, 2026</span><b>Kansas hosts become guests as Algeria repays World Cup welcome</b><span class="rd">Read the story</span></a></div><div class="fr tv" style="--i:6"><a href="https://www.kshb.com/sports/world-cup/rock-chalk-algeria-algerian-ku-student-partners-with-lawrence-earthwork-artist-to-celebrate-world-cup-team" target="_blank" rel="noopener" aria-label="Watch the KSHB 41 story with Stan Herd"><img src="images/alg/kshb-herd.jpg" alt="KSHB 41 still of Stan Herd and Sajedah talking on the grass where the flag earthwork was made" loading="lazy"></a></div><div class="fr tv" style="--i:7"><a href="https://www.youtube.com/watch?v=dEv4oNjipGE" target="_blank" rel="noopener" aria-label="Watch the KCTV 5 interview on YouTube"><img src="images/alg/kctv5.jpg" alt="KCTV 5 interview still of Sajedah Andalsi, Algerian KU student, in front of the American and Algerian flags" loading="lazy"></a></div><div class="fr tv" style="--i:8"><a href="https://www.youtube.com/watch?v=pH6SZx7MGX0" target="_blank" rel="noopener" aria-label="Watch the KSHB 41 interview on YouTube"><img src="images/alg/kshb-campus.jpg" alt="KSHB 41 still of Sajedah smiling during an interview on the KU campus" loading="lazy"></a></div></div>
+        <div class="wall-cap"><span class="chap">Chapter four · In the news</span><p>News crews and journalists interviewed me and others who were important in making this love story come true.</p></div>
+      </div>
+    </section>
+    <article style="--n:3" class="chapter" id="ch5" data-ch="5">
+      <div class="ch-text"><span class="chap">Chapter five · City Hall</span><h3>A proclamation from the mayor</h3><p>I received a proclamation from the Mayor of Lawrence on behalf of the Algerian community. With about 3,000 followers, I partnered with eXplore Lawrence and the City of Lawrence to host more events.</p></div>
+      <div class="ch-media pile"><figure style="--r:-5deg;--x:-6%;--y:-4%;z-index:1" class="pr"><img src="images/alg/recog-present.jpg" alt="Sajedah receiving the mayor's recognition at Lawrence City Hall as people in Algeria scarves applaud" loading="lazy"></figure><figure style="--r:4deg;--x:5%;--y:3%;z-index:2" class="pr port"><img src="images/alg/recog-doc.jpg" alt="The Office of the Mayor recognition document from Lawrence, Kansas" loading="lazy"></figure><figure style="--r:-2deg;--x:-2%;--y:5%;z-index:3" class="pr"><img src="images/alg/cityhall.jpg" alt="Sajedah holding a recognition from the Office of the Mayor outside Lawrence City Hall" loading="lazy"></figure></div>
+    </article>
+    <article style="--n:9" class="chapter" id="ch6" data-ch="6">
+      <div class="ch-text"><span class="chap">Chapter six · Algeria</span><h3>Invited home</h3><p>In November, the President of Algeria invited a group of more than 30 from Lawrence to be hosted in Algeria, and I was one of them. I got to take my mom back home. Being welcomed by the country I come from, as an Algerian, is something I'm still grateful for.</p><ul class="crew"><li><b>Brad Finkeldei</b>Mayor of Lawrence</li><li><b>Majed Al-Ghafry</b>City Manager</li><li><b>Amber Sellers</b>City Commissioner</li><li><b>Cori Wallace</b>Communications Director</li><li><b>Lt. David Ernst</b>Lawrence Police</li><li><b>Det. Meghan Bardwell</b>Lawrence Police</li><li><b>Ruth DeWitt</b>eXplore Lawrence</li><li><b>Chris Neverve</b>Red Lyon Tavern</li></ul></div>
+      <div class="ch-media pile"><figure style="--r:-5deg;--x:-6%;--y:-4%;z-index:1" class="pr"><img src="images/alg/trip/t3.jpg" alt="The Lawrence group holding a banner on the coast in Algeria" loading="lazy"></figure><figure style="--r:4deg;--x:5%;--y:3%;z-index:2" class="pr"><img src="images/alg/trip/t2.jpg" alt="The Lawrence delegation gathered inside a white marble palace" loading="lazy"></figure><figure style="--r:-2deg;--x:-2%;--y:5%;z-index:3" class="pr port"><img src="images/alg/trip/t4.jpg" alt="Sajedah standing in an ornate palace hall holding flowers" loading="lazy"></figure><figure style="--r:6deg;--x:6%;--y:-3%;z-index:4" class="pr"><img src="images/alg/trip/t6.jpg" alt="Sajedah with fellow travelers under the Martyrs' Memorial in Algiers" loading="lazy"></figure><figure style="--r:-3deg;--x:-4%;--y:2%;z-index:5" class="pr"><img src="images/alg/trip/t1.jpg" alt="Sajedah taking a selfie with travelers on a boat" loading="lazy"></figure><figure style="--r:2deg;--x:3%;--y:-5%;z-index:6" class="pr port"><img src="images/alg/trip/t9.jpg" alt="Travelers posing together on the deck of a boat" loading="lazy"></figure><figure style="--r:-5deg;--x:-6%;--y:-4%;z-index:7" class="pr port"><img src="images/alg/trip/t8.jpg" alt="The group seated together in a traditional sitting room" loading="lazy"></figure><figure style="--r:4deg;--x:5%;--y:3%;z-index:8" class="pr"><img src="images/alg/trip/t5.jpg" alt="Sajedah smiling beside a woman at a dinner in a decorated hall" loading="lazy"></figure><figure style="--r:-2deg;--x:-2%;--y:5%;z-index:9" class="pr port"><img src="images/alg/trip/t7.jpg" alt="Sajedah on a balcony overlooking a city at night" loading="lazy"></figure></div>
+    </article>
+    <article style="--n:1" class="chapter" id="ch7" data-ch="7">
+      <div class="ch-text"><span class="chap">Final chapter… for now · Lawrence ↔ Tipaza</span><h3>Keeping it connected</h3><p>Midwest hospitality met Algerian hospitality, and that is the love story. I now sit on the Sister City committee working toward a Lawrence and Tipaza partnership, and the page keeps going: sports, culture and news for the Algerian diaspora, followed by more than 120,000 people.</p><p>Follow along this journey through my social media pages.</p><div class="follow"><a href="https://www.instagram.com/lalgeriefikansascity/" target="_blank" rel="noopener">Instagram</a><a href="https://www.facebook.com/profile.php?id=61590783831959" target="_blank" rel="noopener">Facebook</a></div></div>
+      <div class="ch-media pile"><figure style="--r:-5deg;--x:-6%;--y:-4%;z-index:1" class="pr"><img src="images/alg/kids.jpg" alt="Sajedah taking a selfie with kids in traditional Algerian dress" loading="lazy"></figure></div>
+    </article>
+  </div>
+
+  <div class="pages">
+    <div class="sub">
+      <p class="k rv">Social media</p>
+      <h2 class="rv">Other pages I run and post for</h2>
+      <p class="rv">Strategy, design, photos and captions, from the first idea to the posted reel.</p>
+    </div>
+    <div class="phones">
+      <a class="phone" href="https://www.instagram.com/lalgeriefikansascity/" target="_blank" rel="noopener" data-float="-0.04" style="--rot:-5deg">
+        <div class="scr"><div class="sbar"><span>9:41</span><span class="si"><i></i><i></i><i></i></span></div>
+          <div class="prow"><i style="background:url(images/alg/profile.jpg) 40% 50%/cover"></i><div><b>L'Algérie fi Kansas City</b><span>@lalgeriefikansascity</span></div></div>
+          <div class="pimg" style="aspect-ratio:4/5"><img src="images/alg/selfie.jpg" alt="Fans with Algerian flag face paint taking a selfie with an Algerian flag" loading="lazy" style="object-position:45% 50%"></div><div class="acts"><svg viewBox="0 0 24 24"><path d="M12 21s-7-4.5-9.3-9A5 5 0 0 1 12 6a5 5 0 0 1 9.3 6C19 16.5 12 21 12 21z"/></svg><svg viewBox="0 0 24 24"><path d="M21 11.5a8.5 8.5 0 0 1-12.6 7.4L3 20l1.2-5A8.5 8.5 0 1 1 21 11.5z"/></svg><svg viewBox="0 0 24 24"><path d="M22 3 2 10l8 3 3 8z"/></svg><svg class="sv" viewBox="0 0 24 24"><path d="M6 3h12v18l-6-4-6 4z"/></svg></div>
+          
+          <p class="cap">For the community. For the diaspora 🇩🇿</p>
+        </div>
+      </a>
+      <a class="phone mid" href="https://www.instagram.com/icjc.yp/" target="_blank" rel="noopener" data-float="-0.08" style="--rot:2deg">
+        <div class="scr"><div class="sbar"><span>9:41</span><span class="si"><i></i><i></i><i></i></span></div>
+          <div class="prow"><i style="background:#ece9e0 url(images/alg/icjc-logo.jpg) 50% 50%/130% no-repeat"></i><div><b>ICJC Young Professionals</b><span>@icjc.yp</span></div></div>
+          <div class="pimg" style="aspect-ratio:4/5"><img src="images/alg/icjc-event.jpg" alt="Three-photo post from an ICJC Young Professionals talk: the audience and the speaker on a leather couch" loading="lazy"></div><div class="acts"><svg viewBox="0 0 24 24"><path d="M12 21s-7-4.5-9.3-9A5 5 0 0 1 12 6a5 5 0 0 1 9.3 6C19 16.5 12 21 12 21z"/></svg><svg viewBox="0 0 24 24"><path d="M21 11.5a8.5 8.5 0 0 1-12.6 7.4L3 20l1.2-5A8.5 8.5 0 1 1 21 11.5z"/></svg><svg viewBox="0 0 24 24"><path d="M22 3 2 10l8 3 3 8z"/></svg><svg class="sv" viewBox="0 0 24 24"><path d="M6 3h12v18l-6-4-6 4z"/></svg></div>
+          
+          <p class="cap">A community-focused space for young professionals.</p>
+        </div>
+      </a>
+      <a class="phone" href="https://www.instagram.com/designsbysaj/" target="_blank" rel="noopener" data-float="-0.02" style="--rot:6deg">
+        <div class="scr"><div class="sbar"><span>9:41</span><span class="si"><i></i><i></i><i></i></span></div>
+          <div class="prow"><i style="background:#9dc5f8 url(images/alg/saj-logo.jpg) 50% 50%/118% no-repeat"></i><div><b>designsbysaj</b><span>@designsbysaj</span></div></div>
+          <div class="pimg" style="aspect-ratio:4/5"><img src="images/alg/saj-crowd-illustration.jpg" alt="Illustration by Sajedah of a stadium crowd in green jerseys, with one fan wrapped in the Algerian flag" loading="lazy"></div><div class="acts"><svg viewBox="0 0 24 24"><path d="M12 21s-7-4.5-9.3-9A5 5 0 0 1 12 6a5 5 0 0 1 9.3 6C19 16.5 12 21 12 21z"/></svg><svg viewBox="0 0 24 24"><path d="M21 11.5a8.5 8.5 0 0 1-12.6 7.4L3 20l1.2-5A8.5 8.5 0 1 1 21 11.5z"/></svg><svg viewBox="0 0 24 24"><path d="M22 3 2 10l8 3 3 8z"/></svg><svg class="sv" viewBox="0 0 24 24"><path d="M6 3h12v18l-6-4-6 4z"/></svg></div>
+          
+          <p class="cap">My design page: startups, events and small businesses.</p>
+        </div>
+      </a>
+    </div>
+  </div>
+
+  <div class="events" id="events">
+    <div class="sub">
+      <p class="k rv">Events</p>
+      <h2 class="rv">Events I've hosted</h2>
+      <p class="rv">Gatherings for Algerian families and their Lawrence and Kansas City neighbors.</p>
+    </div>
+    <div class="tickets" id="tickets">
+      <article class="tk" style="--k:-1.5"><div class="tk-top"><img src="images/alg/ev-alive.jpg" alt="Algeria Comes Alive in Lawrence flyer" loading="lazy"></div>
+        <div class="tk-bot"><b>Algeria comes alive in Lawrence</b><span>Jun 13 · Lied Center, Lawrence</span></div></article>
+      <article class="tk" style="--k:-0.5"><div class="tk-top"><img src="images/alg/ev-lesverts.jpg" alt="Les Verts Watch Party flyer" loading="lazy"></div>
+        <div class="tk-bot"><b>Les Verts watch party</b><span>Jun 22 · Red Lyon Reserve, Lawrence</span></div></article>
+      <article class="tk" style="--k:0.5"><div class="tk-top"><img src="images/alg/ev-flag.jpg" alt="Building the Flag Together flyer showing a living Algerian flag from above" loading="lazy"></div>
+        <div class="tk-bot"><b>Building the flag together</b><span>Jun 26 · Lied Center, Lawrence</span></div></article>
+      <article class="tk" style="--k:1.5"><div class="tk-top"><img src="images/alg/ev-doc.jpg" alt="Watch party flyer for the KSHB 41 documentary" loading="lazy"></div>
+        <div class="tk-bot"><b>Documentary watch party</b><span>Dec 17 · Red Lyon Reserve, Lawrence</span></div></article>
+    </div>
+    <p class="tk-hint">Keep swiping <span aria-hidden="true">→</span></p>
+  </div>
+</section>
+
+<section class="hs" id="more" aria-label="Graphic design and photography">
+  <div class="hs-pin">
+    <div class="hs-track" id="hsTrack">
+      <div class="hs-intro"><p class="k">Beyond UX</p><h2>Posters, photos and everything between</h2><p class="hint">Keep scrolling <span aria-hidden="true">→</span></p></div>
+      <a class="hs-item" href="aktiv-grotesk.html" style="--ar:805/1145"><div class="im"><img src="images/aktiv/tile.jpg" alt="Aktiv Grotesk posters"></div><span class="cap"><em>01</em><b>Aktiv Grotesk</b><span>Type study</span></span></a>
+      <a class="hs-item" href="gallery.html#graphic" style="--ar:1758/973"><div class="im"><img src="images/canes-hero.jpg" alt="Cane's × Carhartt"></div><span class="cap"><em>02</em><b>Cane's × Carhartt</b><span>Campaign</span></span></a>
+      <a class="hs-item" href="gallery.html#photo" style="--ar:1001/1217"><div class="im"><img src="images/photo-tea.jpg" alt="Mint tea"></div><span class="cap"><em>03</em><b>Mint tea</b><span>Morocco</span></span></a>
+      <a class="hs-item" href="visual-votes.html" style="--ar:900/1152"><div class="im"><img src="images/brand-icjc.jpg" alt="Visual Votes poster"></div><span class="cap"><em>04</em><b>Visual Votes</b><span>Poster</span></span></a>
+      <a class="hs-item" href="gallery.html#photo" style="--ar:1400/787"><div class="im"><img src="images/photo-skc-dribble.jpg" alt="Sporting KC"></div><span class="cap"><em>05</em><b>Sporting KC</b><span>Matchday</span></span></a>
+      <a class="hs-item" href="gallery.html#graphic" style="--ar:805/1145"><div class="im"><img src="images/chai/cover.jpg" alt="Chai & Vibes"></div><span class="cap"><em>06</em><b>Chai & Vibes</b><span>Event posters</span></span></a>
+      <a class="hs-item" href="gallery.html#photo" style="--ar:808/908"><div class="im"><img src="images/photo-souk-bags.jpg" alt="The souk"></div><span class="cap"><em>07</em><b>The souk</b><span>Morocco</span></span></a>
+      <a class="hs-item" href="gallery.html#graphic" style="--ar:900/1152"><div class="im"><img src="images/csm/tv.jpg" alt="City Scrap Metal"></div><span class="cap"><em>08</em><b>City Scrap Metal</b><span>Identity</span></span></a>
+      <a class="hs-item" href="gallery.html#photo" style="--ar:1195/673"><div class="im"><img src="images/photo-kc-current.jpg" alt="KC Current"></div><span class="cap"><em>09</em><b>KC Current</b><span>Matchday</span></span></a>
+      <a class="hs-item" href="gallery.html#photo" style="--ar:1001/1217"><div class="im"><img src="images/photo-madrid-bikes.jpg" alt="Madrid"></div><span class="cap"><em>10</em><b>Madrid</b><span>Street</span></span></a>
+      <a class="hs-item" href="gallery.html#graphic" style="--ar:852/1151"><div class="im"><img src="images/brand-canes.jpg" alt="Raising Cane's"></div><span class="cap"><em>11</em><b>Raising Cane's</b><span>Social</span></span></a>
+      <a class="hs-end" href="gallery.html#graphic"><span>Open the<br>gallery</span><span aria-hidden="true">→</span></a>
+    </div>
+    <div class="hs-bar" aria-hidden="true"><i id="hsBar"></i></div>
+  </div>
+</section>
+
+<section class="about" id="about">
+  <div>
+    <p class="lead rv">I started making brand work for friends and local businesses in 2020 and fell in love with figuring out <em>why people get stuck.</em></p>
+    <p class="more rv">Now I study Interaction Design at KU, research with real users and prototype in Figma. When I'm not designing, I'm behind a camera at a match or planning the next community event.</p>
+  </div>
+  <div class="rv">
+    <div class="facts">
+      <div><span>Year</span><span>Senior</span></div>
+      <div><span>Studying</span><span>Interaction Design, KU</span></div>
+      <div><span>Minor</span><span>Design Entrepreneurship</span></div>
+      <div><span>Graduating</span><span>May 2027</span></div>
+      <div><span>Based in</span><span>Kansas City</span></div>
+    </div>
+    <a class="btn" href="Sajedah_Andalsi_Resume.pdf" target="_blank" rel="noopener">View my résumé</a>
+  </div>
+</section>
+</main>
+
+<footer id="contact">
+  <p class="say">Hiring a designer? Say hello</p>
+  <a class="mail" href="mailto:sandalsi@ku.edu">sandalsi@ku.edu</a>
+  <a class="mail mail2" href="mailto:designsbysajedah@gmail.com">designsbysajedah@gmail.com</a>
+  <div class="fl"><span>© 2026 Sajedah Andalsi · 816-674-0065</span>
+    <nav aria-label="Social"><a href="https://linkedin.com/in/sajedah-andalsi" target="_blank" rel="noopener">LinkedIn</a><a href="https://www.behance.net/sajedahandalsi" target="_blank" rel="noopener">Behance</a><a href="#" class="todo">Instagram</a><a href="#" class="todo">TikTok</a></nav></div>
+</footer>
+
+<script>
+(() => {
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const hdr = document.getElementById('hdr');
+  const cards = [...document.querySelectorAll('.card')];
+  const toc = [...document.querySelectorAll('#toc a')];
+  const navs = [...document.querySelectorAll('header nav a')];
+  const px = [...document.querySelectorAll('[data-speed]')];
+  let mx = 0, my = 0, ticking = false;
+
+  // Reveal on scroll (things already on screen stay visible)
+  if (!reduce && 'IntersectionObserver' in window) {
+    const rvs = [...document.querySelectorAll('.rv')].filter(el => el.getBoundingClientRect().top > innerHeight * 0.9);
+    document.documentElement.classList.add('anim');
+    rvs.forEach((el, i) => { el.style.transitionDelay = (i % 3) * 90 + 'ms'; });
+    document.querySelectorAll('.rv').forEach(el => { if (!rvs.includes(el)) el.classList.add('in'); });
+    const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: 0.15 });
+    rvs.forEach(el => io.observe(el));
+  }
+
+  // Count up the follower number once
+  const count = document.getElementById('count');
+  if (!reduce && 'IntersectionObserver' in window) {
+    const co = new IntersectionObserver(es => es.forEach(e => {
+      if (!e.isIntersecting) return; co.disconnect();
+      const t0 = performance.now(), to = +count.dataset.to;
+      const step = t => { const k = Math.min(1, (t - t0) / 1400), v = Math.round(to * (1 - Math.pow(1 - k, 3))); count.textContent = v + 'k+'; if (k < 1) requestAnimationFrame(step); };
+      count.textContent = '0k+'; requestAnimationFrame(step);
+    }), { threshold: 0.5 });
+    co.observe(count);
+  }
+
+  // Community marquee, floating phones, ticket fan-out, and the sideways gallery
+  const mq = document.getElementById('mq');
+  const floats = [...document.querySelectorAll('[data-float]')];
+  const tickets = document.getElementById('tickets');
+  const intro = document.getElementById('intro'), book = document.getElementById('story'), rail = document.getElementById('rail'), board = document.getElementById('board');
+  const chs = [...document.querySelectorAll('.dz-book [data-ch]')], rl = rail ? [...rail.querySelectorAll('a')] : [], frs = board ? [...board.children] : [];
+  const pchs = [...document.querySelectorAll('.chapter')]; pchs.forEach(c => c._it = [...c.querySelectorAll('.pile .pr')]);
+  const hs = document.querySelector('.hs'), track = document.getElementById('hsTrack'), hsBar = document.getElementById('hsBar');
+  const hsImgs = [...track.querySelectorAll('.hs-item')].map(a => [a, a.querySelector('img')]);
+  const wide = matchMedia('(min-width: 821px)'), wideT = matchMedia('(min-width: 1025px)');
+  function sizeHs() {
+    if (!reduce && wide.matches) { hs.classList.add('pin'); hs.style.height = (track.scrollWidth - innerWidth + innerHeight) + 'px'; }
+    else { hs.classList.remove('pin'); hs.style.height = ''; }
+  }
+  function extra(vh) {
+    if (reduce) return;
+    const r0 = mq.parentElement.getBoundingClientRect();
+    if (r0.bottom > 0 && r0.top < vh) { mq.style.transform = `translate3d(${(Math.max(0, vh * 0.8 - r0.top) * 2.2).toFixed(1)}px,0,0)`; }
+    floats.forEach(el => { const r = el.parentElement.getBoundingClientRect(); el.style.setProperty('--fy', ((r.top + r.height / 2 - vh / 2) * +el.dataset.float).toFixed(1) + 'px'); });
+    { const r = intro.getBoundingClientRect(); intro.style.setProperty('--ip', Math.min(1, Math.max(0, -r.top / (r.height - vh))).toFixed(3)); }
+    { const r = document.getElementById('community').getBoundingClientRect(); document.getElementById('skipDz').classList.toggle('show', r.top < vh * 0.6 && r.bottom > vh); }
+    { const r = book.getBoundingClientRect(); rail.classList.toggle('show', r.top < vh * 0.15 && r.bottom > vh * 0.5); rail.style.setProperty('--rp', Math.min(1, Math.max(0, (vh * 0.5 - r.top) / r.height)).toFixed(4));
+      let cur = 0; chs.forEach(c => { if (c.getBoundingClientRect().top < vh * 0.55) cur = +c.dataset.ch; }); rl.forEach(a => a.classList.toggle('on', +a.dataset.n === cur)); rl.forEach(a => a.classList.toggle('past', +a.dataset.n < cur)); }
+    pchs.forEach(c => { const r = c.getBoundingClientRect(), p = (-r.top) / Math.max(1, r.height - vh); c._it.forEach((el, i) => el.classList.toggle('in', i === 0 ? p > -0.6 : p > (i - 0.2) / c._it.length)); });
+    { const w = board.parentElement.parentElement.getBoundingClientRect(), p = Math.min(1, Math.max(0, -w.top / (w.height - vh))); frs.forEach((fr, i) => fr.classList.toggle('on', p > (i + 0.5) / (frs.length + 2))); board.parentElement.classList.toggle('done', p > (frs.length + 0.6) / (frs.length + 2)); }
+    if (wideT.matches) { const r = tickets.getBoundingClientRect(); const p = Math.min(1, Math.max(0, (vh - r.top) / (vh * 0.7))); tickets.style.setProperty('--p', (1 - Math.pow(1 - p, 3)).toFixed(3)); }
+    if (hs.classList.contains('pin')) {
+      const r = hs.getBoundingClientRect(), max = track.scrollWidth - innerWidth;
+      const p = Math.min(1, Math.max(0, -r.top / (r.height - vh)));
+      track.style.transform = `translate3d(${(-p * max).toFixed(1)}px,0,0)`;
+      hsBar.style.transform = `scaleX(${p.toFixed(3)})`;
+      hsImgs.forEach(([a, img]) => { const ir = a.getBoundingClientRect(); if (ir.right < 0 || ir.left > innerWidth) return; const c = (ir.left + ir.width / 2 - innerWidth / 2) / innerWidth; img.style.transform = `translate3d(${(c * -ir.width * 0.08).toFixed(1)}px,0,0)`; });
+    }
+  }
+
+  function frame() {
+    ticking = false;
+    const y = scrollY, vh = innerHeight;
+    hdr.classList.toggle('solid', y > 40);
+    extra(vh);
+
+    if (!reduce) {
+      // Layered parallax: each layer moves at its own speed, plus a little mouse drift in the hero
+      px.forEach(el => {
+        const s = +el.dataset.speed, d = +(el.dataset.depth || 0);
+        let ty;
+        if (el.dataset.local) { const r = el.parentElement.getBoundingClientRect(); ty = (r.top + r.height / 2 - vh / 2) * s; }
+        else ty = y * s;
+        el.style.transform = `translate3d(${(mx * d).toFixed(1)}px, ${(ty + my * d).toFixed(1)}px, 0)`;
+      });
+      // Deck: cards underneath shrink and dim as the next ones slide over
+      const H = cards[0].offsetHeight;
+      const prog = cards.map(c => { const top = parseFloat(getComputedStyle(c).top); return Math.min(1, Math.max(0, 1 - (c.getBoundingClientRect().top - top) / H)); });
+      cards.forEach((c, i) => {
+        let cover = 0; for (let j = i + 1; j < cards.length; j++) cover += prog[j];
+        c.style.transform = `scale(${(1 - Math.min(cover, 3) * 0.045).toFixed(4)})`;
+        c.querySelector('.shade').style.opacity = Math.min(cover * 0.12, 0.3).toFixed(3);
+      });
+    }
+
+    // Active card in the side list
+    let active = 0; cards.forEach((c, i) => { if (c.getBoundingClientRect().top < vh * 0.5) active = i; });
+    toc.forEach((a, i) => a.classList.toggle('on', i === active));
+    // Active section in the header
+    let sec = '';
+    ['work', 'community', 'about', 'contact'].forEach(id => { const el = document.getElementById(id); if (el && el.getBoundingClientRect().top < vh * 0.45) sec = id; });
+    navs.forEach(a => a.classList.toggle('on', a.dataset.s === sec));
+  }
+  const req = () => { if (!ticking) { ticking = true; requestAnimationFrame(frame); } };
+  addEventListener('scroll', req, { passive: true });
+  addEventListener('resize', () => { sizeHs(); req(); });
+  sizeHs(); if (document.fonts) document.fonts.ready.then(() => { sizeHs(); req(); });
+  if (!reduce && matchMedia('(hover: hover)').matches) {
+    addEventListener('mousemove', e => { mx = (e.clientX / innerWidth - 0.5) * -1; my = (e.clientY / innerHeight - 0.5) * -1; req(); }, { passive: true });
+  }
+  frame();
+})();
+</script>
+
+<script>
+// slide-down blackout before opening the fridge page
+document.querySelectorAll('a.skbtn.fresh').forEach(a => a.addEventListener('click', e => {
+  if (e.metaKey || e.ctrlKey || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  e.preventDefault();
+  const d = document.createElement('div');
+  d.style.cssText = 'position:fixed;inset:0;background:#000;z-index:9999;transform:translateY(-100%);transition:transform .55s cubic-bezier(.7,0,.3,1)';
+  document.body.appendChild(d); d.getBoundingClientRect(); d.style.transform = 'none';
+  setTimeout(() => { location.href = a.href; }, 560);
+}));
+</script>
+<script>
+// phone/tablet photo deck: swipe moves the top print to the back; the stack fans a little as you scroll
+(() => {
+  if (!matchMedia('(max-width: 900px)').matches) return;
+  const decks = [];
+  document.querySelectorAll('.pile, .board').forEach(p => {
+    let cards = [...p.querySelectorAll(p.classList.contains('board') ? '.fr' : '.pr')]; if (cards.length < 2) return;
+    p.classList.add('deck'); decks.push(p);
+    const hint = document.createElement('p'); hint.className = 'pile-hint'; p.after(hint);
+    let n = 0;
+    cards = cards.reverse(); // last print sits on top, as on desktop
+    const paint = () => { cards.forEach((c, i) => { c.style.zIndex = cards.length - i; c.style.setProperty('--i', i); }); hint.textContent = (n % cards.length + 1) + ' / ' + cards.length + ' · swipe'; };
+    paint();
+    let busy = false;
+    const next = () => { if (busy) return; busy = true; const top = cards[0]; top.classList.add('out');
+      setTimeout(() => { cards.push(cards.shift()); n++; paint(); top.classList.remove('out'); busy = false; }, 380); };
+    let x0 = null;
+    p.addEventListener('touchstart', e => { x0 = e.touches[0].clientX; }, { passive: true });
+    p.addEventListener('touchend', e => { if (x0 !== null && Math.abs(e.changedTouches[0].clientX - x0) > 40) next(); x0 = null; });
+  });
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const tick = () => { const vh = innerHeight; decks.forEach(d => { const r = d.getBoundingClientRect(); const t = (r.top + r.height / 2 - vh / 2) / vh; d.style.setProperty('--sp', Math.max(-1, Math.min(1, t)) * 18 + 'px'); }); };
+  addEventListener('scroll', () => requestAnimationFrame(tick), { passive: true }); tick();
+})();
+</script>
+</body></html>
