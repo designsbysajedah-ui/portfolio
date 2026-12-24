@@ -1,11 +1,11 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Clique · Sajedah Andalsi</title>
-<meta name="claude:search" content="Draft UX case study for Clique, a shared alarm clock web app for teams. White page with electric blue accents, research, prototypes, testing findings, safety choices, and a tap-to-wake demo.">
+<meta name="claude:search" content="UX case study for Clique, a shared alarm clock web app for teams. White page with electric blue accents, research, prototypes, testing findings, safety choices, and a tap-to-wake demo.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Funnel+Display:wght@500;600;700&family=Funnel+Sans:wght@400;500&display=swap">
 <style>
-/* Clique case study. Blue text marks what still needs Sajedah's input. */
+/* Clique case study. Content and screens come from the group's Figma slides. */
 :root {
   --bg: #ffffff; --soft: #f4f4f5; --ink: #0e0e0e; --sec: #4a4a4a; --mut: #6b6b6b;
   --line: rgba(14, 14, 14, 0.12); --accent: #1f44ff;
@@ -234,22 +234,36 @@ header .name .logo { height: 30px; width: auto; display: block; }
 @media (max-width: 600px) { header .name .logo { height: 26px; } }
 
 /* Clique */
-.clq .cover .im { aspect-ratio: 16 / 9; background: linear-gradient(#1c1c19 35%, #5f7449 75%, #b9e085); color: #fff; container-type: inline-size; }
-.clq .art p { position: absolute; left: 7%; bottom: 9%; font: 600 9.5cqw/1 var(--display); letter-spacing: -0.05em; }
-.clq .art .phone { position: absolute; right: 9%; top: 11%; width: 29%; padding: .8cqw; background: #0b0b0b; border-radius: 4cqw; }
-.clq .cover .im .phone img { position: static; width: 100%; height: auto !important; border-radius: 3.3cqw; }
-.clq .todo { font-weight: 500; }
+.clq .cover .im { aspect-ratio: 16 / 9; background: #1c1c19; }
 .clq .hero .pill { justify-self: start; }
-.clq .ph { min-height: 220px; border-radius: 16px; }
-.clq .shots3 .ph { aspect-ratio: 390 / 844; min-height: 0; }
-.wake { margin-top: 40px; background: var(--soft); border-radius: 20px; padding: 36px 28px; text-align: center; }
-.wake ul { list-style: none; margin: 0 auto; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; max-width: 420px; }
-.wake button { font: 600 20px var(--display); width: 88px; height: 88px; border-radius: 50%; border: 0; cursor: pointer; background: #d5d5d9; color: #4a4a4a; transition: background-color .5s, color .5s; }
-.wake button[aria-pressed="true"] { background: #177a3d; color: #fff; }
-.wake li span { display: block; font-size: 15px; color: var(--sec); margin-top: 8px; }
+.clq .q p { margin-top: 0; }
+.clq blockquote { font-size: clamp(26px, 2.8vw, 36px); }
+.clq figure img { height: auto; border-radius: 16px; }
+.phones { display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px 24px; margin-top: 48px; }
+.phones.two { grid-template-columns: repeat(2, 220px); }
+.phones figure { margin: 0; }
+.clq .phones img { border-radius: 0; }
+.clq .two img { aspect-ratio: 552 / 1096; object-fit: cover; object-position: top; border-radius: 14px; }
+.clq .pics img { border-radius: 16px; aspect-ratio: 3 / 4; }
+.pics + .lead { margin-top: 48px; }
+.fix { border-top: 1px solid var(--line); padding: 28px 0 36px; }
+.lead + .fix { margin-top: 28px; }
+.fix h3, .try { font-size: 22px; letter-spacing: -0.02em; }
+.try { margin-top: 56px; }
+.fix > div { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; align-items: end; margin-top: 20px; }
+.fix figure { margin: 0; align-self: start; }
+.clq .fix img { border-radius: 0; }
+.fix figcaption b { display: block; color: var(--mut); font-weight: 500; }
+.fix figcaption b.on { color: var(--accent); }
+.wake { margin-top: 20px; background: #121212; color: #fff; border-radius: 20px; padding: 40px 28px 32px; text-align: center; }
+.wake ul { list-style: none; margin: 0 auto; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; max-width: 400px; }
+.wake button { font: 600 22px var(--display); width: 88px; height: 88px; border-radius: 50%; border: 0; cursor: pointer; background: #333; color: #b5b5b5; transition: background-color .5s, color .5s; }
+.wake button[aria-pressed="true"] { background: #d5f79d; color: #1c260c; }
+.wake li span { display: block; font-size: 15px; color: #b5b5b5; margin-top: 8px; }
 .wake .status { font: 600 24px/1.2 var(--display); letter-spacing: -0.02em; margin-top: 28px; }
-.wake .again { font: 500 16px var(--body); width: auto; height: 44px; padding: 0 20px; border-radius: 99px; background: none; color: var(--accent); margin-top: 8px; }
-@media (max-width: 720px) { .wake { padding: 28px 12px; } .wake button:not(.again) { width: 76px; height: 76px; } .clq .cover .im { aspect-ratio: 4 / 3; } }
+.wake .again { font: 500 16px var(--body); width: auto; height: 44px; padding: 0 20px; border-radius: 99px; background: none; color: #d5f79d; margin-top: 8px; }
+.wake :focus-visible { outline-color: #fff; }
+@media (max-width: 720px) { .wake { padding: 28px 12px; } .wake button:not(.again) { width: 76px; height: 76px; } .clq .cover .im { aspect-ratio: 16 / 9; } .phones, .phones.two { grid-template-columns: 1fr 1fr; gap: 24px 16px; } .phones.pics { grid-template-columns: repeat(3, 1fr); gap: 8px; } .clq .pics img { border-radius: 12px; } .fix > div { gap: 12px; } }
 </style></head><body class="cc clq">
 
 <header><a class="name" href="index.html"><img class="logo" src="images/logo-blue.svg" alt="Designs by Sajedah"></a><nav aria-label="Main"><a href="gallery.html">Gallery</a><a class="opt" href="index.html#community">Community</a><a href="index.html#about">About</a><a href="index.html#contact">Contact</a></nav></header>
@@ -257,60 +271,67 @@ header .name .logo { height: 30px; width: auto; display: block; }
 
 <main>
 <div class="hero"><a class="back" href="index.html#work">← All projects</a>
-<p class="meta"><span>Web app</span><span>Group project</span><span class="todo">Your role</span><span class="todo">Year</span></p>
+<p class="meta"><span>Web app</span><span>Group project</span><span>IXD 415</span><span>2026</span></p>
 <h1>Clique</h1><div class="sub"><p>A shared alarm clock for teams. It rings until everyone is awake.</p><a class="pill" href="https://clique-clock.vercel.app" target="_blank" rel="noopener">Open the live app ↗</a></div></div>
-<div class="cover"><div class="im art"><p>Wake up<br>together.</p><div class="phone"><img src="images/clique/welcome.jpg" alt="Clique welcome screen with the time in dotted scoreboard digits"></div></div></div>
+<div class="cover"><div class="im"><img src="images/clique/cover.jpg" alt="Clique, show up together"></div></div>
 <div class="stats"><div class="stat rv"><div class="n">7</div><div class="l">people interviewed</div></div><div class="stat rv"><div class="n">2</div><div class="l">prototypes</div></div><div class="stat rv"><div class="n">3</div><div class="l">rounds of testing</div></div><div class="stat rv"><div class="n">118</div><div class="l">people used the live app</div></div></div>
-<div class="body"><aside class="toc" aria-label="Sections"><p>On this page</p><ol id="toc"><li><a href="#problem"><i></i>The problem</a></li><li><a href="#role"><i></i>My role</a></li><li><a href="#research"><i></i>Research</a></li><li><a href="#prototypes"><i></i>Prototypes</a></li><li><a href="#merge"><i></i>Four versions, one app</a></li><li><a href="#app"><i></i>The app</a></li><li><a href="#testing"><i></i>User testing</a></li><li><a href="#safety"><i></i>Safety</a></li><li><a href="#reflection"><i></i>Reflection</a></li></ol></aside><div>
-<section id="problem"><p class="eyebrow rv">The problem</p><h2 class="rv">One person sleeping in can cost the whole team.</h2>
-<p class="lead rv">Teams rely on everyone showing up on time, but nobody knows who overslept until practice has started. By then the options are a head count, a call that goes unanswered, or a punishment for the whole group.</p></section>
-<section id="role"><p class="eyebrow rv">My role</p><h2 class="rv"><span class="todo">What I worked on goes here.</span></h2>
-<p class="lead rv">Clique was a group project. We researched, prototyped and tested it together.</p>
-<p class="lead rv"><span class="todo">Sajedah: which parts were yours? For example interviews, a prototype, screens, testing or the build.</span></p></section>
+<div class="body"><aside class="toc" aria-label="Sections"><p>On this page</p><ol id="toc"><li><a href="#problem"><i></i>The problem</a></li><li><a href="#research"><i></i>Research</a></li><li><a href="#prototype-1"><i></i>Prototype 1</a></li><li><a href="#prototype-2"><i></i>Prototype 2</a></li><li><a href="#merge"><i></i>Four versions, one app</a></li><li><a href="#app"><i></i>The app</a></li><li><a href="#testing"><i></i>Final testing</a></li><li><a href="#safety"><i></i>Safety</a></li></ol></aside><div>
+<section id="problem"><p class="eyebrow rv">The problem</p><h2 class="rv">One person sleeping in can hold up the whole team.</h2>
+<p class="lead rv">Teams count on each other to show up on time, but it's hard to hold anyone accountable before it's too late. Clique moves that accountability to the start of the day, with one alarm the whole team wakes up to.</p></section>
 <section id="research"><p class="eyebrow rv">Research</p><h2 class="rv">People follow through when someone else is counting on them.</h2>
-<p class="lead rv">We interviewed 7 people about the groups they belong to, including teams, classes, labs and friend groups. Depending on other people was hard. Being depended on was what got them to act.</p>
-<p class="note rv"><b>Takeaway:</b> a little social pressure might get people out of bed when a normal alarm doesn't.</p></section>
-<section id="prototypes"><p class="eyebrow rv">Prototypes</p><h2 class="rv">Waking up together worked. Feeling guilty about it didn't.</h2>
-<p class="lead rv">The first prototype tested whether a shared alarm would get people up. The second gave coaches and players their own roles, with a team code to join.</p>
-<div class="figs2"><figure class="rv"><div class="ph"><b>Image needed</b>Prototype 1: the shared alarm</div></figure><figure class="rv"><div class="ph"><b>Image needed</b>Prototype 2: coach and player roles</div></figure></div>
+<p class="lead rv">We interviewed 7 people about the groups they belong to. The same idea kept coming up: relying on other people is hard, but being relied on gets you moving.</p>
+<div class="qpair"><div class="q rv"><p>“You kind of just have to rely on other people, and that is hard sometimes.”</p></div><div class="q rv"><p>“There’s more pressure to follow through when someone else is counting on you.”</p></div></div>
+<p class="note rv"><b>What stood out:</b> one person couldn't stick to a screen time limit until someone else had the password.</p></section>
+<section id="prototype-1"><p class="eyebrow rv">Prototype 1</p><h2 class="rv">The shared alarm worked, but it felt like guilt.</h2>
+<p class="lead rv">We started with a low-fidelity team alarm to see if social pressure would get people up. It did.</p>
+<div class="phones two"><figure class="rv"><img src="images/clique/p1-ring.png" alt="Prototype 1 alarm ringing with 2 of 11 people up" loading="lazy"><figcaption>The alarm, with 2 of 11 up</figcaption></figure><figure class="rv"><img src="images/clique/p1-status.png" alt="Prototype 1 status screen listing who is still asleep" loading="lazy"><figcaption>Who is still asleep</figcaption></figure></div>
+<div class="qpair"><div class="q rv"><p>“I felt pressured to wake up because if everyone else is awake and I’m not I feel left behind.”</p></div><div class="q rv"><p>“What’s this outline around my icon? Oh, that means it’s me, right?”</p></div></div>
 <div class="before">
-<div class="rv"><span>Before</span><p>The last person asleep turned red, and testers said the alarm made them feel guilty and stressed.</p></div>
-<div class="after rv"><span>After</span><p>The wording is encouraging, and the last person up turns green like everyone else.</p></div>
-<div class="rv"><span>Before</span><p>Testers couldn't tell what the circles meant.</p></div>
-<div class="after rv"><span>After</span><p>Each circle is clearly a person, either asleep or awake.</p></div>
+<div class="rv"><span>Finding</span><p>The tone read as guilt and stress.</p></div><div class="after rv"><span>Change</span><p>Make it more encouraging.</p></div>
+<div class="rv"><span>Finding</span><p>The circles weren't clear right away.</p></div><div class="after rv"><span>Change</span><p>Use initials, and show Zs over anyone still asleep.</p></div>
 </div></section>
-<section id="merge"><p class="eyebrow rv">Coming together</p><h2 class="rv">We designed four versions, then merged them into one.</h2>
-<p class="lead rv">Each version had its own flow, audience and design system. To combine them, we had to agree on the basics first.</p>
-<div class="grid2">
-<div class="item rv"><b>Who it's for</b><p>Teams, each with one owner. Often that's the coach.</p></div>
-<div class="item rv"><b>Where it lives</b><p>On the web, so it opens on any phone.</p></div>
-<div class="item rv"><b>How you join</b><p>With a team code. No links, QR codes or adding contacts one by one.</p></div>
-<div class="item rv"><b>What it looks like</b><p>One system built from the strongest parts of each version. The scoreboard look, schedule and curved time picker came from Sicily Manganaro.</p></div>
+<section id="prototype-2"><p class="eyebrow rv">Prototype 2</p><h2 class="rv">Clear roles made setup easy.</h2>
+<p class="lead rv">The second prototype split the flow in two. Coaches name a team and set the times, and players join with a code.</p>
+<figure class="rv"><img src="images/clique/p2.jpg" alt="Prototype 2 screens: welcome, coach or player, name, team code, and turning on alarms" loading="lazy"></figure>
+<div class="before">
+<div class="rv"><span>Finding</span><p>“Why is the person that's last red?”</p></div><div class="after rv"><span>Change</span><p>The last person up turns green, like everyone else.</p></div>
+<div class="rv"><span>Finding</span><p>3 people didn't know what would happen next.</p></div><div class="after rv"><span>Change</span><p>Show clear feedback after setting and turning off the alarm.</p></div>
 </div>
-<figure class="rv"><div class="ph"><b>Image needed</b>Your version of the app, and what carried over into the final design</div></figure></section>
-<section id="app"><p class="eyebrow rv">The app</p><h2 class="rv">The alarm keeps ringing until the whole team is up.</h2>
-<p class="lead rv">The owner creates a team, shares the code, then picks a time, a day and a sound. When the alarm goes off, everyone can see who's awake.</p>
-<div class="wake rv" id="wake"><ul><li><button type="button" aria-pressed="false" aria-label="Wake teammate 1">Zz</button><span>Teammate 1</span></li><li><button type="button" aria-pressed="false" aria-label="Wake teammate 2">Zz</button><span>Teammate 2</span></li><li><button type="button" aria-pressed="false" aria-label="Wake teammate 3">Zz</button><span>Teammate 3</span></li><li><button type="button" aria-pressed="false" aria-label="Wake teammate 4">Zz</button><span>Teammate 4</span></li><li><button type="button" aria-pressed="false" aria-label="Wake teammate 5">Zz</button><span>Teammate 5</span></li><li><button type="button" aria-pressed="false" aria-label="Wake teammate 6">Zz</button><span>Teammate 6</span></li></ul><p class="status" role="status">0 of 6 up. Tap to wake them.</p><button type="button" class="again" hidden>Start over</button></div>
-<p class="rv" style="margin-top:12px;font-size:15px;color:var(--mut)">A simple demo of the idea, not a screen from the app. <a href="https://clique-clock.vercel.app" target="_blank" rel="noopener" style="color:var(--accent)">Open the live app ↗</a></p>
-<div class="shots3"><figure class="rv"><div class="im"><img src="images/clique/welcome.jpg" alt="Clique welcome screen" loading="lazy"></div><figcaption>Welcome</figcaption></figure><figure class="rv"><div class="ph"><b>Screen needed</b>Alarm ringing</div></figure><figure class="rv"><div class="ph"><b>Screen needed</b>Everyone's up</div></figure></div></section>
-<section id="testing"><p class="eyebrow rv">User testing</p><h2 class="rv">Every group got in without help. Setting the alarm was harder.</h2>
-<p class="lead rv">In the last round, groups of three or more used Clique together on their own phones. The team code worked for every group, and people enjoyed the "Everyone's up" moment. Setting an alarm needed four fixes.</p>
-<div class="before">
-<div class="rv"><span>Finding 1</span><p>AM and PM were easy to miss.</p></div><div class="after rv"><span>Fix</span><p>A larger AM/PM switch that glows on the selected side.</p></div>
-<div class="rv"><span>Finding 2</span><p>Three people picked the wrong day.</p></div><div class="after rv"><span>Fix</span><p>No day is chosen in advance, and a dot marks today.</p></div>
-<div class="rv"><span>Finding 3</span><p>An alarm set for a minute from now was saved for tomorrow.</p></div><div class="after rv"><span>Fix</span><p>The day picker moved onto the time screen.</p></div>
-<div class="rv"><span>Finding 4</span><p>Nobody wanted to name their alarm.</p></div><div class="after rv"><span>Fix</span><p>The name is optional and comes last.</p></div>
-</div></section>
-<section id="safety"><p class="eyebrow rv">Designing for safety</p><h2 class="rv">Peer pressure is what makes it work, and what could make it harmful.</h2>
-<p class="lead rv">Many of the people on these teams would be minors, so we set limits on what the group can see and do.</p>
+<blockquote class="rv">“I would hate this but it would work lol”<cite>Prototype 2 tester</cite></blockquote></section>
+<section id="merge"><p class="eyebrow rv">Coming together</p><h2 class="rv">We each designed a version, then merged the best parts.</h2>
+<p class="lead rv">Over Thanksgiving break we each worked on our own version. Then we lined them up and picked the strongest idea from each one.</p>
+<figure class="rv"><img src="images/clique/merge.jpg" alt="Four early versions on the left of each pair, with arrows to the final part each one became: the ringing dial, the scoreboard digits and schedule, the curved time picker, and the Everyone is up dial" loading="lazy"><figcaption>Each early version, and the part of the final app it became</figcaption></figure>
 <div class="grid2">
-<div class="item rv"><b>It stops after 10 minutes</b><p>Someone could be sick, traveling or have a dead phone.</p></div>
-<div class="item rv"><b>Only the owner can end it for everyone</b><p>There's always one person responsible.</p></div>
-<div class="item rv"><b>Only a name and wake time are shared</b><p>No photos and no location.</p></div>
-<div class="item rv"><b>No motion sensing</b><p>It would leave out injured players and wheelchair users.</p></div>
+<div class="item rv"><b>Who it's for</b><p>Teams, with a coach or captain who sets the alarm.</p></div>
+<div class="item rv"><b>Where it lives</b><p>A website, so anyone can join from the phone they have.</p></div>
 </div></section>
-<section id="reflection"><p class="eyebrow rv">Reflection</p><h2 class="rv"><span class="todo">What I learned goes here.</span></h2>
-<p class="lead rv"><span class="todo">Sajedah: what surprised you, and what would you do differently? Two or three sentences is enough.</span></p></section>
+<section id="app"><p class="eyebrow rv">The app</p><h2 class="rv">The alarm keeps ringing until the whole team is up.</h2>
+<p class="lead rv">Create a team, share the code, and set the alarm. When it rings, everyone sees who's awake.</p>
+<div class="phones"><figure class="rv"><img src="images/clique/team.png" alt="Team code screen" loading="lazy"><figcaption>1. Share the team code</figcaption></figure><figure class="rv"><img src="images/clique/time.png" alt="Set alarm screen with a curved time picker" loading="lazy"><figcaption>2. Pick a time</figcaption></figure><figure class="rv"><img src="images/clique/day.png" alt="Calendar with December 10 selected" loading="lazy"><figcaption>3. Pick a day</figcaption></figure><figure class="rv"><img src="images/clique/home.png" alt="Home screen showing the next alarm at 5:30" loading="lazy"><figcaption>4. The alarm is set</figcaption></figure><figure class="rv"><img src="images/clique/ring.png" alt="Alarm ringing with 2 of 4 people up" loading="lazy"><figcaption>5. It rings for everyone</figcaption></figure><figure class="rv"><img src="images/clique/up.png" alt="Everyone is up screen, with the order people woke in" loading="lazy"><figcaption>6. Everyone's up</figcaption></figure></div>
+<h3 class="try rv">Try it: wake the team</h3>
+<div class="wake rv" id="wake"><ul><li><button type="button" data-n="MK" aria-pressed="false" aria-label="Wake MK">MK</button><span>Asleep</span></li><li><button type="button" data-n="TP" aria-pressed="false" aria-label="Wake TP">TP</button><span>Asleep</span></li><li><button type="button" data-n="JL" aria-pressed="false" aria-label="Wake JL">JL</button><span>Asleep</span></li><li><button type="button" data-n="SO" aria-pressed="false" aria-label="Wake SO">SO</button><span>Asleep</span></li><li><button type="button" data-n="DB" aria-pressed="false" aria-label="Wake DB">DB</button><span>Asleep</span></li><li><button type="button" data-n="AK" aria-pressed="false" aria-label="Wake AK">AK</button><span>Asleep</span></li></ul><p class="status" role="status">0 of 6 up. Tap to wake them.</p><button type="button" class="again" hidden>Start over</button></div>
+<p class="rv" style="margin-top:12px;font-size:15px;color:var(--mut)">A simple demo of the idea. <a href="https://clique-clock.vercel.app" target="_blank" rel="noopener" style="color:var(--accent)">Open the live app ↗</a></p></section>
+<section id="testing"><p class="eyebrow rv">Final testing</p><h2 class="rv">Every group got in without help. Setting the alarm was harder.</h2>
+<p class="lead rv">For the last round, groups used Clique together on their own phones. "Everyone's up" was a clear moment of satisfaction for each group.</p>
+<div class="phones pics"><figure class="rv"><img src="images/clique/t1.jpg" alt="Four phones on a table, all open to Clique" loading="lazy"></figure><figure class="rv"><img src="images/clique/t2.jpg" alt="Three people joining a team on their phones" loading="lazy"></figure><figure class="rv"><img src="images/clique/t3.jpg" alt="Two people setting an alarm at a table" loading="lazy"></figure></div>
+<p class="lead rv">Setting the alarm needed four fixes.</p>
+<div class="fix rv "><h3>Nobody wanted to name their alarm</h3><div><figure><img src="images/clique/name-before.png" alt="Before: A name was required." loading="lazy"><figcaption><b>Before</b> A name was required.</figcaption></figure><figure><img src="images/clique/name-after.png" alt="After: The name is optional." loading="lazy"><figcaption><b class="on">After</b> The name is optional.</figcaption></figure></div></div>
+<div class="fix rv "><h3>AM and PM were hard to find</h3><div><figure><img src="images/clique/ampm-before.png" alt="Before: Hidden below the fold." loading="lazy"><figcaption><b>Before</b> Hidden below the fold.</figcaption></figure><figure><img src="images/clique/ampm-after.png" alt="After: A pill right above Next." loading="lazy"><figcaption><b class="on">After</b> A pill right above Next.</figcaption></figure></div></div>
+<div class="fix rv "><h3>The day picker was hidden</h3><div><figure><img src="images/clique/day-hidden-before.png" alt="Before: Its own step, which people missed." loading="lazy"><figcaption><b>Before</b> Its own step, which people missed.</figcaption></figure><figure><img src="images/clique/day-hidden-after.png" alt="After: A button on the time screen." loading="lazy"><figcaption><b class="on">After</b> A button on the time screen.</figcaption></figure></div></div>
+<div class="fix rv "><h3>Alarms were saved for tomorrow</h3><div><figure><img src="images/clique/tomorrow-before.png" alt="Before: Tomorrow was already picked, and 3 people set the wrong day." loading="lazy"><figcaption><b>Before</b> Tomorrow was already picked, and 3 people set the wrong day.</figcaption></figure><figure><img src="images/clique/tomorrow-after.png" alt="After: Nothing is picked, and a dot marks today." loading="lazy"><figcaption><b class="on">After</b> Nothing is picked, and a dot marks today.</figcaption></figure></div></div></section>
+<section id="safety"><p class="eyebrow rv">Designing for safety</p><h2 class="rv">Peer pressure is the feature, and also the risk.</h2>
+<p class="lead rv">Some of the people on these teams are minors, so we planned for what could go wrong.</p>
+<div class="before">
+<div class="rv"><span>Risk</span><p>Someone is sick, traveling or has a dead phone.</p></div><div class="after rv"><span>Answer</span><p>The ring stops after 10 minutes.</p></div>
+<div class="rv"><span>Risk</span><p>Someone keeps it ringing on purpose.</p></div><div class="after rv"><span>Answer</span><p>The coach can end it for everyone.</p></div>
+<div class="rv"><span>Risk</span><p>The last one up gets shamed.</p></div><div class="after rv"><span>Answer</span><p>They turn green like everyone else.</p></div>
+</div>
+<h3 class="try rv">What we chose not to build</h3>
+<div class="grid3" style="margin-top:20px">
+<div class="item rv"><b>Photo proof</b><p>It puts bedrooms on camera.</p></div>
+<div class="item rv"><b>Location tracking</b><p>It shows where kids live.</p></div>
+<div class="item rv"><b>Motion sensing</b><p>It shuts out injured players.</p></div>
+</div></section>
 </div></div>
 <a class="next" href="threadline.html"><div class="in"><div><small>Next project</small><h2>Threadline</h2></div><div class="im"><img src="images/threadline/cover.jpg" alt="Threadline coach app" loading="lazy"></div></div></a>
 </main>
@@ -350,8 +371,8 @@ header .name .logo { height: 30px; width: auto; display: block; }
     s.textContent = n === b.length ? "Everyone's up. The alarm stops." : n ? `${n} of ${b.length} up. Still ringing.` : `0 of ${b.length} up. Tap to wake them.`;
     again.hidden = n !== b.length;
   };
-  b.forEach(x => x.addEventListener('click', () => { x.setAttribute('aria-pressed', 'true'); x.textContent = 'Up'; show(); }));
-  again.addEventListener('click', () => { b.forEach(x => { x.setAttribute('aria-pressed', 'false'); x.textContent = 'Zz'; }); show(); b[0].focus(); });
+  b.forEach(x => x.addEventListener('click', () => { x.setAttribute('aria-pressed', 'true'); x.nextElementSibling.textContent = 'Up'; show(); }));
+  again.addEventListener('click', () => { b.forEach(x => { x.setAttribute('aria-pressed', 'false'); x.nextElementSibling.textContent = 'Asleep'; }); show(); b[0].focus(); });
 })();
 </script>
 <script src="nav.js"></script></body></html>
