@@ -48,7 +48,7 @@
   '@media(prefers-reduced-motion:reduce){html.night,html.night body{transition:none}}';
   document.head.appendChild(s);
   var swap=[['logo-blue.svg','logo-night.svg'],['logo-white.svg','logo-night.svg'],['hey-im-saj.png','hey-im-saj-night.png']];
-  function imgs(){var n=h.classList.contains('night');document.querySelectorAll('img').forEach(function(i){var a=i.dataset.day||i.getAttribute('src')||'';swap.forEach(function(p){if(a.indexOf(p[0])>-1){i.dataset.day=a;i.setAttribute('src',n?a.replace(p[0],p[1]):a);}});});var w=document.querySelector('.hm-me img.nite');if(n&&w)w.loading='eager';}
+  function imgs(){var n=h.classList.contains('night');document.querySelectorAll('img').forEach(function(i){var a=i.dataset.day||i.getAttribute('src')||'';swap.forEach(function(p){if(p[0]==='logo-white.svg'&&!i.closest('header'))return;if(a.indexOf(p[0])>-1){i.dataset.day=a;i.setAttribute('src',n?a.replace(p[0],p[1]):a);}});});var w=document.querySelector('.hm-me img.nite');if(n&&w)w.loading='eager';}
   var b=document.getElementById('nightBtn');
   if(!b){var nav=document.querySelector('nav[aria-label="Main"],nav[aria-label="Gallery"]');if(!nav)return;
     b=document.createElement('button');b.className='nm-btn';b.id='nightBtn';b.type='button';
