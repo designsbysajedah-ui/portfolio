@@ -263,7 +263,20 @@ header .name .logo { height: 30px; width: auto; display: block; }
 .wake .status { font: 600 24px/1.2 var(--display); letter-spacing: -0.02em; margin-top: 28px; }
 .wake .again { font: 500 16px var(--body); width: auto; height: 44px; padding: 0 20px; border-radius: 99px; background: none; color: #d5f79d; margin-top: 8px; }
 .wake :focus-visible { outline-color: #fff; }
-@media (max-width: 720px) { .wake { padding: 28px 12px; } .wake button:not(.again) { width: 76px; height: 76px; } .clq .cover .im { aspect-ratio: 16 / 9; } .phones, .phones.two { grid-template-columns: 1fr 1fr; gap: 24px 16px; } .phones.pics { grid-template-columns: repeat(3, 1fr); gap: 8px; } .clq .pics img { border-radius: 12px; } .fix > div { gap: 12px; } }
+.clq .cover svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.cover circle { fill: #d5f79d; opacity: 0; animation: wakeup 12s ease-in-out infinite; animation-delay: calc(var(--i) * .9s); }
+@keyframes wakeup { 0%, 4% { opacity: 0; } 14%, 48% { opacity: 1; } 62%, 100% { opacity: 0; } }
+.clip { display: block; width: 100%; height: auto; background: #121212; border-radius: 22px; }
+.pairs { display: grid; grid-template-columns: 1fr 1fr; gap: 32px 24px; margin-top: 48px; }
+.pairs figure { margin: 0; }
+.pair { display: grid; grid-template-columns: 30% auto minmax(0, 1fr); gap: 10px; align-items: center; background: #121212; border-radius: 20px; padding: 18px 14px; color: #b5b5b5; }
+.pair i { font-style: normal; }
+.clq .pair img { border-radius: 0; }
+.pair .clip { border-radius: 12px; }
+.clipctl { margin-top: 16px; }
+.pause { font: 500 15px var(--body); color: var(--accent); background: none; border: 0; padding: 10px 0; min-height: 44px; cursor: pointer; }
+@media (prefers-reduced-motion: reduce) { .cover circle { animation: none; } }
+@media (max-width: 720px) { .wake { padding: 28px 12px; } .wake button:not(.again) { width: 76px; height: 76px; } .clq .cover .im { aspect-ratio: 16 / 9; } .phones, .phones.two { grid-template-columns: 1fr 1fr; gap: 24px 16px; } .phones.pics { grid-template-columns: repeat(3, 1fr); gap: 8px; } .clq .pics img { border-radius: 12px; } .fix > div { gap: 12px; } .pairs { grid-template-columns: 1fr; } .clip { border-radius: 16px; } }
 </style></head><body class="cc clq">
 
 <header><a class="name" href="index.html"><img class="logo" src="images/logo-blue.svg" alt="Designs by Sajedah"></a><nav aria-label="Main"><a href="gallery.html">Gallery</a><a class="opt" href="index.html#community">Community</a><a href="index.html#about">About</a><a href="index.html#contact">Contact</a></nav></header>
@@ -273,7 +286,7 @@ header .name .logo { height: 30px; width: auto; display: block; }
 <div class="hero"><a class="back" href="index.html#work">← All projects</a>
 <p class="meta"><span>Web app</span><span>Group project</span><span>IXD 415</span><span>2026</span></p>
 <h1>Clique</h1><div class="sub"><p>A shared alarm clock for teams. It rings until everyone is awake.</p><a class="pill" href="https://clique-clock.vercel.app" target="_blank" rel="noopener">Open the live app ↗</a></div></div>
-<div class="cover"><div class="im"><img src="images/clique/cover.jpg" alt="Clique, show up together"></div></div>
+<div class="cover"><div class="im"><img src="images/clique/cover.jpg" alt="Clique, show up together"><svg viewBox="0 0 1920 1080" aria-hidden="true"><circle cx="438" cy="733" r="43" style="--i:0"/><circle cx="562" cy="766" r="43" style="--i:1"/><circle cx="686" cy="733" r="43" style="--i:2"/><circle cx="686" cy="304" r="43" style="--i:3"/><circle cx="562" cy="270" r="43" style="--i:4"/><circle cx="438" cy="304" r="43" style="--i:5"/></svg></div></div>
 <div class="stats"><div class="stat rv"><div class="n">7</div><div class="l">people interviewed</div></div><div class="stat rv"><div class="n">2</div><div class="l">prototypes</div></div><div class="stat rv"><div class="n">3</div><div class="l">rounds of testing</div></div><div class="stat rv"><div class="n">118</div><div class="l">people used the live app</div></div></div>
 <div class="body"><aside class="toc" aria-label="Sections"><p>On this page</p><ol id="toc"><li><a href="#problem"><i></i>The problem</a></li><li><a href="#research"><i></i>Research</a></li><li><a href="#prototype-1"><i></i>Prototype 1</a></li><li><a href="#prototype-2"><i></i>Prototype 2</a></li><li><a href="#merge"><i></i>Four versions, one app</a></li><li><a href="#app"><i></i>The app</a></li><li><a href="#testing"><i></i>Final testing</a></li><li><a href="#safety"><i></i>Safety</a></li></ol></aside><div>
 <section id="problem"><p class="eyebrow rv">The problem</p><h2 class="rv">One person sleeping in can hold up the whole team.</h2>
@@ -300,14 +313,14 @@ header .name .logo { height: 30px; width: auto; display: block; }
 <blockquote class="rv">“I would hate this but it would work lol”<cite>Prototype 2 tester</cite></blockquote></section>
 <section id="merge"><p class="eyebrow rv">Coming together</p><h2 class="rv">We each designed a version, then merged the best parts.</h2>
 <p class="lead rv">Over Thanksgiving break we each worked on our own version. Then we lined them up and picked the strongest idea from each one.</p>
-<figure class="rv"><img src="images/clique/merge.jpg" alt="Four early versions on the left of each pair, with arrows to the final part each one became: the ringing dial, the scoreboard digits and schedule, the curved time picker, and the Everyone is up dial" loading="lazy"><figcaption>Each early version, and the part of the final app it became</figcaption></figure>
+<div class="pairs"><figure class="rv"><div class="pair"><img src="images/clique/early-ring.png" alt="Early version: Time to get up" loading="lazy"><i aria-hidden="true">→</i><video class="clip" src="images/clique/part-dial.mp4" poster="images/clique/part-dial-poster.jpg" width="560" height="502" muted loop playsinline preload="none" aria-label="The final ringing dial, with teammates landing on it as they wake up"></video></div><figcaption>The ringing dial</figcaption></figure><figure class="rv"><div class="pair"><img src="images/clique/early-week.png" alt="Early version with dotted digits and a week view" loading="lazy"><i aria-hidden="true">→</i><video class="clip" src="images/clique/part-week.mp4" poster="images/clique/part-week-poster.jpg" width="560" height="502" muted loop playsinline preload="none" aria-label="The final schedule switching between week and month"></video></div><figcaption>The digits and schedule</figcaption></figure><figure class="rv"><div class="pair"><img src="images/clique/early-time.png" alt="Early version with a curved time picker" loading="lazy"><i aria-hidden="true">→</i><video class="clip" src="images/clique/part-time.mp4" poster="images/clique/part-time-poster.jpg" width="560" height="502" muted loop playsinline preload="none" aria-label="The final time wheel turning from 7 to 5"></video></div><figcaption>The time wheel</figcaption></figure><figure class="rv"><div class="pair"><img src="images/clique/early-watch.png" alt="Early version with a stopwatch" loading="lazy"><i aria-hidden="true">→</i><video class="clip" src="images/clique/part-up.mp4" poster="images/clique/part-up-poster.jpg" width="560" height="502" muted loop playsinline preload="none" aria-label="The final dial turning green when everyone is up"></video></div><figcaption>The “Everyone's up” moment</figcaption></figure></div><p class="clipctl"><button type="button" class="pause">Pause clips</button></p>
 <div class="grid2">
 <div class="item rv"><b>Who it's for</b><p>Teams, with a coach or captain who sets the alarm.</p></div>
 <div class="item rv"><b>Where it lives</b><p>A website, so anyone can join from the phone they have.</p></div>
 </div></section>
 <section id="app"><p class="eyebrow rv">The app</p><h2 class="rv">The alarm keeps ringing until the whole team is up.</h2>
 <p class="lead rv">Create a team, share the code, and set the alarm. When it rings, everyone sees who's awake.</p>
-<div class="phones"><figure class="rv"><img src="images/clique/team.png" alt="Team code screen" loading="lazy"><figcaption>1. Share the team code</figcaption></figure><figure class="rv"><img src="images/clique/time.png" alt="Set alarm screen with a curved time picker" loading="lazy"><figcaption>2. Pick a time</figcaption></figure><figure class="rv"><img src="images/clique/day.png" alt="Calendar with December 10 selected" loading="lazy"><figcaption>3. Pick a day</figcaption></figure><figure class="rv"><img src="images/clique/home.png" alt="Home screen showing the next alarm at 5:30" loading="lazy"><figcaption>4. The alarm is set</figcaption></figure><figure class="rv"><img src="images/clique/ring.png" alt="Alarm ringing with 2 of 4 people up" loading="lazy"><figcaption>5. It rings for everyone</figcaption></figure><figure class="rv"><img src="images/clique/up.png" alt="Everyone is up screen, with the order people woke in" loading="lazy"><figcaption>6. Everyone's up</figcaption></figure></div>
+<div class="phones"><figure class="rv"><video class="clip" src="images/clique/join.mp4" poster="images/clique/join-poster.jpg" width="720" height="1558" muted loop playsinline preload="none" aria-label="Joining a team: entering a name, typing the team code and landing on the next alarm"></video><figcaption>1. Join with the team code</figcaption></figure><figure class="rv"><video class="clip" src="images/clique/set.mp4" poster="images/clique/set-poster.jpg" width="720" height="1558" muted loop playsinline preload="none" aria-label="Setting an alarm: turning the time wheel, picking a day and choosing a sound"></video><figcaption>2. Set the time, day and sound</figcaption></figure><figure class="rv"><video class="clip" src="images/clique/wake.mp4" poster="images/clique/wake-poster.jpg" width="720" height="1558" muted loop playsinline preload="none" aria-label="The alarm rings, teammates land on the dial one by one, and the screen turns green when everyone is up"></video><figcaption>3. Wake up together</figcaption></figure></div><p class="clipctl"><button type="button" class="pause">Pause clips</button></p>
 <h3 class="try rv">Try it: wake the team</h3>
 <div class="wake rv" id="wake"><ul><li><button type="button" data-n="MK" aria-pressed="false" aria-label="Wake MK">MK</button><span>Asleep</span></li><li><button type="button" data-n="TP" aria-pressed="false" aria-label="Wake TP">TP</button><span>Asleep</span></li><li><button type="button" data-n="JL" aria-pressed="false" aria-label="Wake JL">JL</button><span>Asleep</span></li><li><button type="button" data-n="SO" aria-pressed="false" aria-label="Wake SO">SO</button><span>Asleep</span></li><li><button type="button" data-n="DB" aria-pressed="false" aria-label="Wake DB">DB</button><span>Asleep</span></li><li><button type="button" data-n="AK" aria-pressed="false" aria-label="Wake AK">AK</button><span>Asleep</span></li></ul><p class="status" role="status">0 of 6 up. Tap to wake them.</p><button type="button" class="again" hidden>Start over</button></div>
 <p class="rv" style="margin-top:12px;font-size:15px;color:var(--mut)">A simple demo of the idea. <a href="https://clique-clock.vercel.app" target="_blank" rel="noopener" style="color:var(--accent)">Open the live app ↗</a></p></section>
@@ -373,6 +386,23 @@ header .name .logo { height: 30px; width: auto; display: block; }
   };
   b.forEach(x => x.addEventListener('click', () => { x.setAttribute('aria-pressed', 'true'); x.nextElementSibling.textContent = 'Up'; show(); }));
   again.addEventListener('click', () => { b.forEach(x => { x.setAttribute('aria-pressed', 'false'); x.nextElementSibling.textContent = 'Asleep'; }); show(); b[0].focus(); });
+})();
+</script>
+<script>
+(() => { // clips play only while they are on screen
+  const vs = [...document.querySelectorAll('.clip')], seen = new Set();
+  let paused = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const bs = [...document.querySelectorAll('.pause')];
+  const sync = () => {
+    vs.forEach(v => { if (!paused && seen.has(v)) v.play().catch(() => {}); else v.pause(); });
+    bs.forEach(b => { b.textContent = paused ? 'Play clips' : 'Pause clips'; });
+  };
+  bs.forEach(b => b.addEventListener('click', () => { paused = !paused; sync(); }));
+  if ('IntersectionObserver' in window) {
+    const io = new IntersectionObserver(es => { es.forEach(e => e.isIntersecting ? seen.add(e.target) : seen.delete(e.target)); sync(); }, { threshold: .2 });
+    vs.forEach(v => io.observe(v));
+  } else vs.forEach(v => seen.add(v));
+  sync();
 })();
 </script>
 <script src="nav.js"></script></body></html>
