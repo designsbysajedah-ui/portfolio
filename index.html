@@ -651,6 +651,13 @@ html.night .hm-me img{mix-blend-mode:normal}
 html.night .hm-me img.day,.hm-me img.nite{display:none}
 html.night .hm-me img.nite{display:block}
 @media(prefers-reduced-motion:reduce){html.night,html.night body,html.night section,html.night header{transition:none}}
+.cool-k{font:600 clamp(40px,5.4vw,80px)/.95 var(--display)!important;letter-spacing:-.045em;color:var(--ink)!important;margin:0 0 40px!important}
+@media(max-width:820px){
+.pages-home .phones{display:flex!important;flex-direction:column!important;align-items:flex-start!important;overflow:visible!important;scroll-snap-type:none!important;padding:24px 20px 40px!important;gap:0!important}
+.pages-home .phone{width:62vw!important;max-width:280px;transform:translate3d(0,var(--fy,0px),0) rotate(var(--rot,0deg))!important}
+.pages-home .phone:nth-child(2){align-self:flex-end;margin-top:-28vw!important}
+.pages-home .phone:nth-child(3){margin:-28vw 0 0 4vw!important}
+}
 </style>
 <script>try{if(localStorage.night==="1")document.documentElement.classList.add("night")}catch(e){}</script>
 </head><body>
@@ -699,7 +706,7 @@ html.night .hm-me img.nite{display:block}
 </section>
 
 <section class="cool" id="community" aria-label="Cool things I've done">
-  <p class="cool-k">Cool things I've done</p>
+  <h2 class="cool-k">Cool things I've done</h2>
   <div class="cool-in">
     <ol class="cool-list">
       <li class="on rv" data-img="images/alg/westernauto.jpg"><span class="n">01</span><div><h3>Founded an <a href="algerie-fi-kc.html">Algerian World Cup page</a> with 120k+ followers</h3></div><img src="images/alg/westernauto.jpg" alt="Algeria fans under the Western Auto sign in Kansas City" loading="lazy"></li>
@@ -755,10 +762,10 @@ html.night .hm-me img.nite{display:block}
   <div class="hs-pin">
     <div class="hs-track" id="hsTrack">
       <div class="hs-intro"><p class="k">Beyond UX</p><h2>Posters, photos and everything between</h2><p class="hint">Keep scrolling <span aria-hidden="true">→</span></p></div>
-      <a class="hs-item" href="aktiv-grotesk.html" style="--ar:805/1145"><div class="im"><img src="images/aktiv/tile.jpg" alt="Aktiv Grotesk posters"></div><span class="cap"><em>01</em><b>Aktiv Grotesk</b><span>Type study</span></span></a>
+      <a class="hs-item" href="thank-the-block.html" style="--ar:1312/1176"><div class="im"><img src="images/ttb/logo.jpg" alt="Thank The Block"></div><span class="cap"><em>01</em><b>Thank The Block</b><span>Branding</span></span></a>
       <a class="hs-item" href="gallery.html#graphic" style="--ar:1758/973"><div class="im"><img src="images/canes-hero.jpg" alt="Cane's × Carhartt"></div><span class="cap"><em>02</em><b>Cane's × Carhartt</b><span>Campaign</span></span></a>
       <a class="hs-item" href="gallery.html#photo" style="--ar:1001/1217"><div class="im"><img src="images/photo-tea.jpg" alt="Mint tea"></div><span class="cap"><em>03</em><b>Mint tea</b><span>Morocco</span></span></a>
-      <a class="hs-item" href="visual-votes.html" style="--ar:900/1152"><div class="im"><img src="images/brand-icjc.jpg" alt="Visual Votes poster"></div><span class="cap"><em>04</em><b>Visual Votes</b><span>Poster</span></span></a>
+      <a class="hs-item" href="chai-and-vibes.html" style="--ar:1354/1600"><div class="im"><img src="images/chai/pm-sf.jpg" alt="Post Moves San Francisco poster for Chai &amp; Vibes"></div><span class="cap"><em>04</em><b>Post Moves SF</b><span>Chai &amp; Vibes poster</span></span></a>
       <a class="hs-item" href="gallery.html#photo" style="--ar:1400/787"><div class="im"><img src="images/photo-skc-dribble.jpg" alt="Sporting KC"></div><span class="cap"><em>05</em><b>Sporting KC</b><span>Matchday</span></span></a>
       <a class="hs-item" href="gallery.html#graphic" style="--ar:805/1145"><div class="im"><img src="images/chai/cover.jpg" alt="Chai & Vibes"></div><span class="cap"><em>06</em><b>Chai & Vibes</b><span>Event posters</span></span></a>
       <a class="hs-item" href="gallery.html#photo" style="--ar:808/908"><div class="im"><img src="images/photo-souk-bags.jpg" alt="The souk"></div><span class="cap"><em>07</em><b>The souk</b><span>Morocco</span></span></a>
@@ -840,7 +847,7 @@ html.night .hm-me img.nite{display:block}
   const wide = matchMedia('(min-width: 821px)'), wideT = matchMedia('(min-width: 1025px)');
   function sizeHs() {
     if (!hs) return;
-    if (!reduce && wide.matches) { hs.classList.add('pin'); hs.style.height = (track.scrollWidth - innerWidth + innerHeight) + 'px'; }
+    if (!reduce) { hs.classList.add('pin'); hs.style.height = (track.scrollWidth - innerWidth + innerHeight) + 'px'; }
     else { hs.classList.remove('pin'); hs.style.height = ''; }
   }
   function extra(vh) {
