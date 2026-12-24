@@ -583,24 +583,19 @@ header .name .logo { height: 30px; width: auto; display: block; }
 }
 .tk-hint { display: none; }
 @media (max-width: 600px) { .tk-hint { display: block; margin: 16px var(--gutr) 0 var(--gut); color: var(--accent); font-size: 16px; } }
+.hero.hero-min{display:grid;grid-template-columns:1fr;place-items:center;text-align:center;height:100vh;height:100svh;min-height:520px;padding:68px 24px 0}
+.hero-min h1{font-size:clamp(52px,10vw,160px);line-height:.92;letter-spacing:-.05em;font-weight:700;margin:0}
+.hm-go{display:inline-block;margin-top:28px;font-size:20px;color:var(--sec);text-decoration:none}
+.hm-go:hover{color:var(--accent)}
 </style>
 </head><body>
 
-<header id="hdr"><a class="name" href="#top"><img class="logo" src="images/logo-blue.svg" alt="Designs by Sajedah"></a><nav aria-label="Main"><a href="gallery.html">Gallery</a><a class="opt" href="#community" data-s="community">L'Algérie fi KC</a><a href="#about" data-s="about">Contact</a><a href="Sajedah_Andalsi_Resume.pdf" target="_blank" rel="noopener">Résumé</a><a class="skbtn fresh" href="skills.html">Grab somethin' fresh</a></nav>
+<header id="hdr"><a class="name" href="#top"><img class="logo" src="images/logo-blue.svg" alt="Designs by Sajedah"></a><nav aria-label="Main"><a href="gallery.html">Gallery</a><a href="#about" data-s="about">Contact</a><a href="Sajedah_Andalsi_Resume.pdf" target="_blank" rel="noopener">Résumé</a><a class="skbtn fresh" href="skills.html">Grab somethin' fresh</a></nav>
 </header>
 
 <main id="top">
-<section class="hero" aria-label="Introduction">
-  <div class="hero-copy px" data-speed="0.12">
-    <p class="k">Interaction and UX designer · Kansas City · KU '27</p>
-    <h1>I design products people <em>actually get.</em></h1>
-    <p class="l">Healthcare platforms, fintech apps, posters, photos, and a community of 120,000 people.</p>
-    <a class="cta" href="#work">See my work</a>
-  </div>
-  <div class="cols" aria-label="A selection of work">
-    <div class="colwrap px" data-speed="-0.12"><div class="col up"><figure style="aspect-ratio:3/2"><img src="images/threadline/cover.jpg" alt="Threadline coaching app"></figure><figure style="aspect-ratio:805/1145"><img src="images/aktiv/tile.jpg" alt="Font Forensics poster"></figure><figure style="aspect-ratio:1150/759"><img src="images/checkup/card.jpg" alt="CheckUp dashboard"></figure><figure style="aspect-ratio:1001/1217"><img src="images/photo-tea.jpg" alt="Mint tea being poured"></figure><figure style="aspect-ratio:1150/759"><img src="images/prescripta/cover-sajedah.jpg" alt="Prescripta screens"></figure><figure style="aspect-ratio:805/1145"><img src="images/chai/cover.jpg" alt="Chai and Vibes posters"></figure><figure style="aspect-ratio:3/2"><img src="images/threadline/cover.jpg" aria-hidden="true" alt="" data-x="Threadline coaching app"></figure><figure style="aspect-ratio:805/1145"><img src="images/aktiv/tile.jpg" aria-hidden="true" alt="" data-x="Font Forensics poster"></figure><figure style="aspect-ratio:1150/759"><img src="images/checkup/card.jpg" aria-hidden="true" alt="" data-x="CheckUp dashboard"></figure><figure style="aspect-ratio:1001/1217"><img src="images/photo-tea.jpg" aria-hidden="true" alt="" data-x="Mint tea being poured"></figure><figure style="aspect-ratio:1150/759"><img src="images/ux-prescripta.jpg" aria-hidden="true" alt="" data-x="Prescripta screens"></figure><figure style="aspect-ratio:805/1145"><img src="images/chai/cover.jpg" aria-hidden="true" alt="" data-x="Chai and Vibes posters"></figure></div></div>
-    <div class="colwrap px" data-speed="-0.28"><div class="col down"><figure style="aspect-ratio:900/1152"><img src="images/brand-icjc.jpg" alt="Visual Votes poster"></figure><figure style="aspect-ratio:3/2"><img src="images/credify/cover.jpg" alt="Credify app"></figure><figure style="aspect-ratio:1001/1217"><img src="images/photo-madrid-bikes.jpg" alt="Madrid street"></figure><figure style="aspect-ratio:1318/743"><img src="images/photo-algeria-kc.jpg" alt="Algerian community gathering in Kansas City"></figure><figure style="aspect-ratio:852/1151"><img src="images/brand-canes.jpg" alt="Social posts for Raising Cane's"></figure><figure style="aspect-ratio:3/2"><img src="images/polara/card.jpg" alt="Polara launch website"></figure><figure style="aspect-ratio:900/1152"><img src="images/brand-icjc.jpg" aria-hidden="true" alt="" data-x="Ya Ummah poster"></figure><figure style="aspect-ratio:3/2"><img src="images/credify/cover.jpg" aria-hidden="true" alt="" data-x="Credify app"></figure><figure style="aspect-ratio:1001/1217"><img src="images/photo-madrid-bikes.jpg" aria-hidden="true" alt="" data-x="Madrid street"></figure><figure style="aspect-ratio:1318/743"><img src="images/photo-algeria-kc.jpg" aria-hidden="true" alt="" data-x="Algerian community gathering in Kansas City"></figure><figure style="aspect-ratio:852/1151"><img src="images/brand-canes.jpg" aria-hidden="true" alt="" data-x="Social posts for Raising Cane's"></figure><figure style="aspect-ratio:3/2"><img src="images/polara/card.jpg" aria-hidden="true" alt="" data-x="Polara launch website"></figure></div></div>
-  </div>
+<section class="hero hero-min" aria-label="Introduction">
+  <div class="hm"><h1>Sajedah Andalsi</h1><a class="hm-go" href="#work">Swipe to see my work below :) <span aria-hidden="true">↓</span></a></div>
 </section>
 
 <section class="deck-wrap" id="work">
@@ -610,31 +605,20 @@ header .name .logo { height: 30px; width: auto; display: block; }
       <h2>Projects</h2>
       <ol id="toc">
         <li><a href="#c0" class="on"><i></i>Beside<b class="new">New</b></a></li>
-        <li><a href="#c1"><i></i>Threadline</a></li>
         <li><a href="#c2"><i></i>Sandouk<b class="new">New</b></a></li>
         <li><a href="#c3"><i></i>Polara</a></li>
-        <li><a href="#c4"><i></i>Picmates<b class="new">New</b></a></li>
-        <li><a href="#c5"><i></i>Prescripta</a></li>
-        <li><a href="#c6"><i></i>Caffeine Collectiv</a></li>
-        <li><a href="#c7"><i></i>Credify</a></li>
-        <li><a href="#c8"><i></i>CheckUp</a></li>
+        <li><a href="#c1"><i></i>Threadline</a></li>
       </ol>
     </aside>
     <div class="deck" id="deck">
       <article class="card" id="c0" style="--i:0"><div class="im"><img src="images/beside/cover.jpg" alt="Beside caregiver app" style="object-position:center"></div><div><span class="n">01 · Healthcare · KUMC</span><h3>Beside <b class="new">New</b></h3><p>A dementia care app designed around the caregiver, with a navigator dashboard for KU Medical Center.</p><a class="go" href="beside.html">Read case study</a></div><div class="shade"></div></article>
-      <article class="card" id="c1" style="--i:1"><div class="im"><img loading="lazy" src="images/threadline/cover.jpg" alt="Threadline app on a tablet and phone beside an athlete"></div><div><span class="n">02 · UX, brand and film</span><h3>Threadline</h3><p>Helping coaches monitor performance and make smarter decisions in the moment.</p><a class="go" href="threadline.html">Read case study</a></div><div class="shade"></div></article>
       <article class="card" id="c2" style="--i:2"><div class="im"><img src="images/sandouk/s1.jpg" alt="Sandouk title screen" loading="lazy" style="object-position:center"></div><div><span class="n">03 · Video game</span><h3>Sandouk <b class="new">New</b></h3><p>A pixel-art game about opening boxes and sorting what's inside, with a real-life Key Clicker.</p><a class="go" href="sandouk.html">Read case study</a></div><div class="shade"></div></article>
       <article class="card" id="c3" style="--i:3"><div class="im"><img src="images/polara/card.jpg" alt="The Parla One launch website in a browser window" loading="lazy"></div><div><span class="n">04 · Product launch · 2025</span><h3>Polara</h3><p>Brand, launch website and app for Parla One, smart glasses that translate as you talk.</p><a class="go" href="polara.html">Read case study</a></div><div class="shade"></div></article>
-      <article class="card" id="c4" style="--i:4"><div class="im"><img src="images/picmates/cover.jpg" alt="Picmates app screens" loading="lazy" style="object-position:center"></div><div><span class="n">05 · iOS app · 2026</span><h3>Picmates <b class="new">New</b></h3><p>Finds your group trip in your camera roll and sends each friend only the photos they're in.</p><a class="go" href="picmates.html">Read case study</a></div><div class="shade"></div></article>
-      <article class="card" id="c5" style="--i:5"><div class="im"><img src="images/prescripta/cover-sajedah.jpg" alt="Prescripta patient profile screens" loading="lazy"></div><div><span class="n">06 · Healthcare · 2025</span><h3>Prescripta</h3><p>Prescription management for patients and providers, built with a team of four.</p><a class="go" href="prescripta.html">Read case study</a></div><div class="shade"></div></article>
-      <article class="card" id="c6" style="--i:6"><div class="im"><img src="images/cc/cover.jpg" alt="Caffeine Collectiv app screens" loading="lazy" style="object-position:center"></div><div><span class="n">07 · Mobile app · 2026</span><h3>Caffeine Collectiv</h3><p>A coffee review community for Arab coffee lovers and baristas, with a Kansas City café passport.</p><a class="go" href="caffeine-collectiv.html">Read case study</a></div><div class="shade"></div></article>
-      <article class="card" id="c7" style="--i:7"><div class="im"><img src="images/credify/cover.jpg" alt="Credify app screens on navy" loading="lazy"></div><div><span class="n">08 · Fintech · 2025</span><h3>Credify</h3><p>A mobile app that makes credit management and money basics approachable.</p><a class="go" href="credify.html">Read case study</a></div><div class="shade"></div></article>
-      <article class="card" id="c8" style="--i:8"><div class="im"><img src="images/checkup/card.jpg" alt="CheckUp veterinary dashboard" loading="lazy"></div><div><span class="n">09 · Dashboard · 2025</span><h3>CheckUp</h3><p>Patient intake, scheduling and clinic operations in one screen for veterinary teams.</p><a class="go" href="checkup.html">Read case study</a></div><div class="shade"></div></article>
+      <article class="card" id="c1" style="--i:1"><div class="im"><img loading="lazy" src="images/threadline/cover.jpg" alt="Threadline app on a tablet and phone beside an athlete"></div><div><span class="n">02 · UX, brand and film</span><h3>Threadline</h3><p>Helping coaches monitor performance and make smarter decisions in the moment.</p><a class="go" href="threadline.html">Read case study</a></div><div class="shade"></div></article>
     </div>
   </div>
 </section>
 
-<a class="skip-dz" id="skipDz" href="#more">Skip to Beyond UX <span aria-hidden="true">↓</span></a>
 <section class="community dz" id="community">
   <div class="dz-hero">
     <img class="dz-bg px" data-speed="-0.12" data-local="1" src="images/alg/westernauto.jpg" alt="Algeria fans in jerseys and flags gathered under the Western Auto sign in Kansas City">
@@ -643,113 +627,11 @@ header .name .logo { height: 30px; width: auto; display: block; }
       <p class="big rv" id="count" data-to="120">120k+</p>
       <h2 class="rv">people follow the community I started for Algerians in Kansas City, across Facebook and Instagram.</h2>
       <p class="rv">I plan the events, design every post, and run the page day to day: helping Kansas Citians discover Algerian culture, and helping Algerian fans find the watch parties and gatherings across the city.</p>
-      <div class="follow rv"><a href="https://www.instagram.com/lalgeriefikansascity/" target="_blank" rel="noopener">Instagram</a><a href="https://www.facebook.com/profile.php?id=61590783831959" target="_blank" rel="noopener">Facebook</a></div>
+      <div class="follow rv"><a href="algerie-fi-kc.html">Read the story →</a><a href="https://www.instagram.com/lalgeriefikansascity/" target="_blank" rel="noopener">Instagram</a><a href="https://www.facebook.com/profile.php?id=61590783831959" target="_blank" rel="noopener">Facebook</a></div>
     </div>
     <div class="dz-stats rv"><div><b>97K</b>Facebook followers</div><div><b>31K</b>Instagram followers</div><div><b>274</b>posts and reels</div></div>
   </div>
 
-  <div class="marq" aria-hidden="true"><div class="mq" id="mq">
-    <span>Keep scrolling for the story</span><i>↓</i>
-  </div></div>
-
-  <div class="dz-intro" id="intro">
-    <div class="in-stick">
-      <div class="ibg" aria-hidden="true"></div>
-      <blockquote>“My two worlds have collided.”</blockquote>
-      <p class="by">Sajedah Andalsi</p>
-      <p class="when">It all started in June 2026.</p>
-    </div>
-  </div>
-  <div class="dz-book" id="story">
-    <nav class="rail" id="rail" aria-label="Story chapters">
-      <svg viewBox="0 0 40 1000" preserveAspectRatio="none" aria-hidden="true"><path d="M20 0 C 36 80, 4 160, 20 250 S 36 420, 20 500 S 4 660, 20 750 S 36 920, 20 1000"/></svg>
-      <a href="#ch1" data-n="1"><b>01</b><span>The Midwest</span></a><a href="#ch2" data-n="2"><b>02</b><span>Olathe → Lawrence</span></a><a href="#ch3" data-n="3"><b>03</b><span>Stan Herd's flag</span></a><a href="#ch4" data-n="4"><b>04</b><span>In the news</span></a><a href="#ch5" data-n="5"><b>05</b><span>City Hall</span></a><a href="#ch6" data-n="6"><b>06</b><span>Algeria</span></a><a href="#ch7" data-n="7"><b>07</b><span>Lawrence ↔ Tipaza</span></a>
-    </nav>
-    <div class="bk-head"><p class="k">The story</p><h2>Two worlds, one community</h2><p>I'm Algerian, I was born and raised in Kansas, and I've spent the last few years in Lawrence. When I found out Algeria's World Cup team chose Lawrence as its home base, I started thinking about how I could help build that connection.</p></div>
-    <article style="--n:3" class="chapter" id="ch1" data-ch="1">
-      <div class="ch-text"><span class="chap">Chapter one · The Midwest</span><h3>Start with the user</h3><p>As a UX designer, and as someone who cares for others, I wanted an Algerian arriving in the Midwest for the first time to feel comfortable. I did my own research, asked what they would need, and started posting about hotels, places to eat, mosques for prayer, and how the area works, especially around KC2026.</p></div>
-      <div class="ch-media pile"><figure style="--r:-5deg;--x:-6%;--y:-4%;z-index:1" class="pr port post"><img src="images/alg/post-food.jpg" alt="Instagram post by lalgeriefikansascity: Where to eat Algerian food in KC" loading="lazy"></figure><figure style="--r:4deg;--x:5%;--y:3%;z-index:2" class="pr port post"><img src="images/alg/post-transit.jpg" alt="Instagram post by lalgeriefikansascity: Guide de pass pour les matches, ConnectKC26 transit guide" loading="lazy"></figure><figure style="--r:-2deg;--x:-1%;--y:5%;z-index:3" class="pr port post"><img src="images/alg/post-matchday.jpg" alt="Instagram post by lalgeriefikansascity: Algeria vs. Austria match day, what you need to know" loading="lazy"></figure></div>
-    </article>
-    <article style="--n:4" class="chapter" id="ch2" data-ch="2">
-      <div class="ch-text"><span class="chap">Chapter two · Olathe → Lawrence</span><h3>Nothing was planned, so I planned it</h3><p>No one had organized anything for the team's arrival. On the day they came, I put together a welcome: a caravan from Olathe to Lawrence. It left with about 50 cars, more people joined as they saw my live posts, and by Lawrence it was over 150. Hundreds of people waited until the team arrived.</p><p>That was the moment Lawrence realized how big its Algerian community is.</p></div>
-      <div class="ch-media pile"><figure style="--r:-5deg;--x:-6%;--y:-4%;z-index:1" class="pr tall"><video src="images/alg/caravan-8383.mp4" poster="images/alg/caravan-8383.jpg" autoplay muted loop playsinline preload="metadata" aria-label="The caravan driving the highway to Lawrence at night"></video></figure><figure style="--r:4deg;--x:5%;--y:3%;z-index:2" class="pr tall"><video src="images/alg/caravan-8439.mp4" poster="images/alg/caravan-8439.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Crowds cheering as the police escort arrives in the rain"></video></figure><figure style="--r:-2deg;--x:-2%;--y:5%;z-index:3" class="pr tall"><img src="images/alg/bus.jpg" alt="Fans filming as the team bus arrives" loading="lazy"></figure><figure style="--r:-3deg;--x:-4%;--y:2%;z-index:5" class="pr tall"><img src="images/alg/night-flags.jpg" alt="Fans waving Algerian flags at night under the trees" loading="lazy"></figure></div>
-    </article>
-    <article style="--n:7" class="chapter" id="ch3" data-ch="3">
-      <div class="ch-text"><span class="chap">Chapter three · Stan Herd's flag</span><h3>The day it blew up</h3><p>Then came the flag event with Stan Herd, the earthwork artist. The first one was big. The second one was even bigger: the flag, then a caravan to the team's hotel the day before their match.</p></div>
-      <div class="ch-media pile"><figure style="--r:-5deg;--x:-6%;--y:-4%;z-index:1" class="pr port"><img src="images/alg/live-flag.jpg" alt="Drone view of hundreds of people in green, white and red forming a living Algerian flag on the lawn" loading="lazy"></figure><figure style="--r:4deg;--x:5%;--y:3%;z-index:2" class="pr port"><img src="images/alg/herd-interview.jpg" alt="Sajedah explaining her artwork with Stan Herd while being interviewed" loading="lazy"></figure><figure style="--r:-2deg;--x:-2%;--y:5%;z-index:3" class="pr port"><img src="images/alg/flag-carry.jpg" alt="Fans and camera crews around a giant Algerian flag carried through the crowd" loading="lazy"></figure><figure style="--r:6deg;--x:6%;--y:-3%;z-index:4" class="pr"><img src="images/alg/herd-crowd.jpg" alt="Stan Herd, the KU Jayhawk mascot and a crowd gathered on the lawn at the flag event" loading="lazy"></figure><figure style="--r:-3deg;--x:-4%;--y:2%;z-index:5" class="pr"><img src="images/alg/herd-drum.jpg" alt="Fans drumming and cheering at the flag event" loading="lazy"></figure><figure style="--r:2deg;--x:3%;--y:-5%;z-index:6" class="pr"><img src="images/alg/herd-dress.jpg" alt="Women in traditional Algerian dress dancing with children" loading="lazy"></figure><figure style="--r:-4deg;--x:-5%;--y:3%;z-index:7" class="pr"><img src="images/alg/herd-dance.jpg" alt="Sajedah dancing with kids and friends at the celebration" loading="lazy"></figure></div>
-    </article>
-    <section class="wall" id="ch4" data-ch="4">
-      <div class="wall-in">
-        <div class="board" id="board"><div class="fr" style="--i:0"><a class="clip" href="https://www.theguardian.com/football/2026/jun/16/algeria-lawrence-kansas-world-cup-fans-adopted-team" target="_blank" rel="noopener"><span class="m">The Guardian</span><span class="o">Jun 16, 2026</span><b>How Lawrence fans adopted Algeria’s team</b><span class="rd">Read the story</span></a></div><div class="fr" style="--i:1"><a class="clip" href="https://www.zeit.de/sport/2026-06/algerische-nationalmannschaft-fussball-wm-lawrence-kansas-usa" target="_blank" rel="noopener"><span class="m">Die Zeit</span><span class="o">Jun 2026</span><b>Algeria’s national team in Lawrence, Kansas</b><span class="rd">Read the story</span></a></div><div class="fr" style="--i:2"><a class="clip" href="https://www.kshb.com/sports/world-cup/rock-chalk-algeria-algerian-ku-student-partners-with-lawrence-earthwork-artist-to-celebrate-world-cup-team" target="_blank" rel="noopener"><span class="m">KSHB 41</span><span class="o">Jun 26, 2026</span><b>‘Rock Chalk Algeria’: Algerian KU student partners with Lawrence earthwork artist</b><span class="rd">Read the story</span></a></div><div class="fr" style="--i:3"><a class="clip" href="https://www.kansascity.com/news/state/kansas/article316153245.html" target="_blank" rel="noopener"><span class="m">The Kansas City Star</span><span class="o">2026</span><b>Lawrence and Algeria’s World Cup summer</b><span class="rd">Read the story</span></a></div><div class="fr" style="--i:4"><a class="clip" href="https://kualumni.org/stories/world-cup-lawrence-algeria/" target="_blank" rel="noopener"><span class="m">KU Alumni</span><span class="o">Nov 1, 2026</span><b>How Lawrence and Algeria made the perfect match</b><span class="rd">Read the story</span></a></div><div class="fr" style="--i:5"><a class="clip" href="https://www.aljazeera.com/sports/2026/11/20/kansas-hosts-become-guests-as-algeria-repays-world-cup-welcome" target="_blank" rel="noopener"><span class="m">Al Jazeera</span><span class="o">Nov 20, 2026</span><b>Kansas hosts become guests as Algeria repays World Cup welcome</b><span class="rd">Read the story</span></a></div><div class="fr tv" style="--i:6"><a href="https://www.kshb.com/sports/world-cup/rock-chalk-algeria-algerian-ku-student-partners-with-lawrence-earthwork-artist-to-celebrate-world-cup-team" target="_blank" rel="noopener" aria-label="Watch the KSHB 41 story with Stan Herd"><img src="images/alg/kshb-herd.jpg" alt="KSHB 41 still of Stan Herd and Sajedah talking on the grass where the flag earthwork was made" loading="lazy"></a></div><div class="fr tv" style="--i:7"><a href="https://www.youtube.com/watch?v=dEv4oNjipGE" target="_blank" rel="noopener" aria-label="Watch the KCTV 5 interview on YouTube"><img src="images/alg/kctv5.jpg" alt="KCTV 5 interview still of Sajedah Andalsi, Algerian KU student, in front of the American and Algerian flags" loading="lazy"></a></div><div class="fr tv" style="--i:8"><a href="https://www.youtube.com/watch?v=pH6SZx7MGX0" target="_blank" rel="noopener" aria-label="Watch the KSHB 41 interview on YouTube"><img src="images/alg/kshb-campus.jpg" alt="KSHB 41 still of Sajedah smiling during an interview on the KU campus" loading="lazy"></a></div></div>
-        <div class="wall-cap"><span class="chap">Chapter four · In the news</span><p>News crews and journalists interviewed me and others who were important in making this love story come true.</p></div>
-      </div>
-    </section>
-    <article style="--n:3" class="chapter" id="ch5" data-ch="5">
-      <div class="ch-text"><span class="chap">Chapter five · City Hall</span><h3>A proclamation from the mayor</h3><p>I received a proclamation from the Mayor of Lawrence on behalf of the Algerian community. With about 3,000 followers, I partnered with eXplore Lawrence and the City of Lawrence to host more events.</p></div>
-      <div class="ch-media pile"><figure style="--r:-5deg;--x:-6%;--y:-4%;z-index:1" class="pr"><img src="images/alg/recog-present.jpg" alt="Sajedah receiving the mayor's recognition at Lawrence City Hall as people in Algeria scarves applaud" loading="lazy"></figure><figure style="--r:4deg;--x:5%;--y:3%;z-index:2" class="pr port"><img src="images/alg/recog-doc.jpg" alt="The Office of the Mayor recognition document from Lawrence, Kansas" loading="lazy"></figure><figure style="--r:-2deg;--x:-2%;--y:5%;z-index:3" class="pr"><img src="images/alg/cityhall.jpg" alt="Sajedah holding a recognition from the Office of the Mayor outside Lawrence City Hall" loading="lazy"></figure></div>
-    </article>
-    <article style="--n:9" class="chapter" id="ch6" data-ch="6">
-      <div class="ch-text"><span class="chap">Chapter six · Algeria</span><h3>Invited home</h3><p>In November, the President of Algeria invited a group of more than 30 from Lawrence to be hosted in Algeria, and I was one of them. I got to take my mom back home. Being welcomed by the country I come from, as an Algerian, is something I'm still grateful for.</p><ul class="crew"><li><b>Brad Finkeldei</b>Mayor of Lawrence</li><li><b>Majed Al-Ghafry</b>City Manager</li><li><b>Amber Sellers</b>City Commissioner</li><li><b>Cori Wallace</b>Communications Director</li><li><b>Lt. David Ernst</b>Lawrence Police</li><li><b>Det. Meghan Bardwell</b>Lawrence Police</li><li><b>Ruth DeWitt</b>eXplore Lawrence</li><li><b>Chris Neverve</b>Red Lyon Tavern</li></ul></div>
-      <div class="ch-media pile"><figure style="--r:-5deg;--x:-6%;--y:-4%;z-index:1" class="pr"><img src="images/alg/trip/t3.jpg" alt="The Lawrence group holding a banner on the coast in Algeria" loading="lazy"></figure><figure style="--r:4deg;--x:5%;--y:3%;z-index:2" class="pr"><img src="images/alg/trip/t2.jpg" alt="The Lawrence delegation gathered inside a white marble palace" loading="lazy"></figure><figure style="--r:-2deg;--x:-2%;--y:5%;z-index:3" class="pr port"><img src="images/alg/trip/t4.jpg" alt="Sajedah standing in an ornate palace hall holding flowers" loading="lazy"></figure><figure style="--r:6deg;--x:6%;--y:-3%;z-index:4" class="pr"><img src="images/alg/trip/t6.jpg" alt="Sajedah with fellow travelers under the Martyrs' Memorial in Algiers" loading="lazy"></figure><figure style="--r:-3deg;--x:-4%;--y:2%;z-index:5" class="pr"><img src="images/alg/trip/t1.jpg" alt="Sajedah taking a selfie with travelers on a boat" loading="lazy"></figure><figure style="--r:2deg;--x:3%;--y:-5%;z-index:6" class="pr port"><img src="images/alg/trip/t9.jpg" alt="Travelers posing together on the deck of a boat" loading="lazy"></figure><figure style="--r:-5deg;--x:-6%;--y:-4%;z-index:7" class="pr port"><img src="images/alg/trip/t8.jpg" alt="The group seated together in a traditional sitting room" loading="lazy"></figure><figure style="--r:4deg;--x:5%;--y:3%;z-index:8" class="pr"><img src="images/alg/trip/t5.jpg" alt="Sajedah smiling beside a woman at a dinner in a decorated hall" loading="lazy"></figure><figure style="--r:-2deg;--x:-2%;--y:5%;z-index:9" class="pr port"><img src="images/alg/trip/t7.jpg" alt="Sajedah on a balcony overlooking a city at night" loading="lazy"></figure></div>
-    </article>
-    <article style="--n:1" class="chapter" id="ch7" data-ch="7">
-      <div class="ch-text"><span class="chap">Final chapter… for now · Lawrence ↔ Tipaza</span><h3>Keeping it connected</h3><p>Midwest hospitality met Algerian hospitality, and that is the love story. I now sit on the Sister City committee working toward a Lawrence and Tipaza partnership, and the page keeps going: sports, culture and news for the Algerian diaspora, followed by more than 120,000 people.</p><p>Follow along this journey through my social media pages.</p><div class="follow"><a href="https://www.instagram.com/lalgeriefikansascity/" target="_blank" rel="noopener">Instagram</a><a href="https://www.facebook.com/profile.php?id=61590783831959" target="_blank" rel="noopener">Facebook</a></div></div>
-      <div class="ch-media pile"><figure style="--r:-5deg;--x:-6%;--y:-4%;z-index:1" class="pr"><img src="images/alg/kids.jpg" alt="Sajedah taking a selfie with kids in traditional Algerian dress" loading="lazy"></figure></div>
-    </article>
-  </div>
-
-  <div class="pages">
-    <div class="sub">
-      <p class="k rv">Social media</p>
-      <h2 class="rv">Other pages I run and post for</h2>
-      <p class="rv">Strategy, design, photos and captions, from the first idea to the posted reel.</p>
-    </div>
-    <div class="phones">
-      <a class="phone" href="https://www.instagram.com/lalgeriefikansascity/" target="_blank" rel="noopener" data-float="-0.04" style="--rot:-5deg">
-        <div class="scr"><div class="sbar"><span>9:41</span><span class="si"><i></i><i></i><i></i></span></div>
-          <div class="prow"><i style="background:url(images/alg/profile.jpg) 40% 50%/cover"></i><div><b>L'Algérie fi Kansas City</b><span>@lalgeriefikansascity</span></div></div>
-          <div class="pimg" style="aspect-ratio:4/5"><img src="images/alg/selfie.jpg" alt="Fans with Algerian flag face paint taking a selfie with an Algerian flag" loading="lazy" style="object-position:45% 50%"></div><div class="acts"><svg viewBox="0 0 24 24"><path d="M12 21s-7-4.5-9.3-9A5 5 0 0 1 12 6a5 5 0 0 1 9.3 6C19 16.5 12 21 12 21z"/></svg><svg viewBox="0 0 24 24"><path d="M21 11.5a8.5 8.5 0 0 1-12.6 7.4L3 20l1.2-5A8.5 8.5 0 1 1 21 11.5z"/></svg><svg viewBox="0 0 24 24"><path d="M22 3 2 10l8 3 3 8z"/></svg><svg class="sv" viewBox="0 0 24 24"><path d="M6 3h12v18l-6-4-6 4z"/></svg></div>
-          
-          <p class="cap">For the community. For the diaspora 🇩🇿</p>
-        </div>
-      </a>
-      <a class="phone mid" href="https://www.instagram.com/icjc.yp/" target="_blank" rel="noopener" data-float="-0.08" style="--rot:2deg">
-        <div class="scr"><div class="sbar"><span>9:41</span><span class="si"><i></i><i></i><i></i></span></div>
-          <div class="prow"><i style="background:#ece9e0 url(images/alg/icjc-logo.jpg) 50% 50%/130% no-repeat"></i><div><b>ICJC Young Professionals</b><span>@icjc.yp</span></div></div>
-          <div class="pimg" style="aspect-ratio:4/5"><img src="images/alg/icjc-event.jpg" alt="Three-photo post from an ICJC Young Professionals talk: the audience and the speaker on a leather couch" loading="lazy"></div><div class="acts"><svg viewBox="0 0 24 24"><path d="M12 21s-7-4.5-9.3-9A5 5 0 0 1 12 6a5 5 0 0 1 9.3 6C19 16.5 12 21 12 21z"/></svg><svg viewBox="0 0 24 24"><path d="M21 11.5a8.5 8.5 0 0 1-12.6 7.4L3 20l1.2-5A8.5 8.5 0 1 1 21 11.5z"/></svg><svg viewBox="0 0 24 24"><path d="M22 3 2 10l8 3 3 8z"/></svg><svg class="sv" viewBox="0 0 24 24"><path d="M6 3h12v18l-6-4-6 4z"/></svg></div>
-          
-          <p class="cap">A community-focused space for young professionals.</p>
-        </div>
-      </a>
-      <a class="phone" href="https://www.instagram.com/designsbysaj/" target="_blank" rel="noopener" data-float="-0.02" style="--rot:6deg">
-        <div class="scr"><div class="sbar"><span>9:41</span><span class="si"><i></i><i></i><i></i></span></div>
-          <div class="prow"><i style="background:#9dc5f8 url(images/alg/saj-logo.jpg) 50% 50%/118% no-repeat"></i><div><b>designsbysaj</b><span>@designsbysaj</span></div></div>
-          <div class="pimg" style="aspect-ratio:4/5"><img src="images/alg/saj-crowd-illustration.jpg" alt="Illustration by Sajedah of a stadium crowd in green jerseys, with one fan wrapped in the Algerian flag" loading="lazy"></div><div class="acts"><svg viewBox="0 0 24 24"><path d="M12 21s-7-4.5-9.3-9A5 5 0 0 1 12 6a5 5 0 0 1 9.3 6C19 16.5 12 21 12 21z"/></svg><svg viewBox="0 0 24 24"><path d="M21 11.5a8.5 8.5 0 0 1-12.6 7.4L3 20l1.2-5A8.5 8.5 0 1 1 21 11.5z"/></svg><svg viewBox="0 0 24 24"><path d="M22 3 2 10l8 3 3 8z"/></svg><svg class="sv" viewBox="0 0 24 24"><path d="M6 3h12v18l-6-4-6 4z"/></svg></div>
-          
-          <p class="cap">My design page: startups, events and small businesses.</p>
-        </div>
-      </a>
-    </div>
-  </div>
-
-  <div class="events" id="events">
-    <div class="sub">
-      <p class="k rv">Events</p>
-      <h2 class="rv">Events I've hosted</h2>
-      <p class="rv">Gatherings for Algerian families and their Lawrence and Kansas City neighbors.</p>
-    </div>
-    <div class="tickets" id="tickets">
-      <article class="tk" style="--k:-1.5"><div class="tk-top"><img src="images/alg/ev-alive.jpg" alt="Algeria Comes Alive in Lawrence flyer" loading="lazy"></div>
-        <div class="tk-bot"><b>Algeria comes alive in Lawrence</b><span>Jun 13 · Lied Center, Lawrence</span></div></article>
-      <article class="tk" style="--k:-0.5"><div class="tk-top"><img src="images/alg/ev-lesverts.jpg" alt="Les Verts Watch Party flyer" loading="lazy"></div>
-        <div class="tk-bot"><b>Les Verts watch party</b><span>Jun 22 · Red Lyon Reserve, Lawrence</span></div></article>
-      <article class="tk" style="--k:0.5"><div class="tk-top"><img src="images/alg/ev-flag.jpg" alt="Building the Flag Together flyer showing a living Algerian flag from above" loading="lazy"></div>
-        <div class="tk-bot"><b>Building the flag together</b><span>Jun 26 · Lied Center, Lawrence</span></div></article>
-      <article class="tk" style="--k:1.5"><div class="tk-top"><img src="images/alg/ev-doc.jpg" alt="Watch party flyer for the KSHB 41 documentary" loading="lazy"></div>
-        <div class="tk-bot"><b>Documentary watch party</b><span>Dec 17 · Red Lyon Reserve, Lawrence</span></div></article>
-    </div>
-    <p class="tk-hint">Keep swiping <span aria-hidden="true">→</span></p>
-  </div>
 </section>
 
 <section class="hs" id="more" aria-label="Graphic design and photography">
@@ -821,7 +703,7 @@ header .name .logo { height: 30px; width: auto; display: block; }
 
   // Count up the follower number once
   const count = document.getElementById('count');
-  if (!reduce && 'IntersectionObserver' in window) {
+  if (count && !reduce && 'IntersectionObserver' in window) {
     const co = new IntersectionObserver(es => es.forEach(e => {
       if (!e.isIntersecting) return; co.disconnect();
       const t0 = performance.now(), to = +count.dataset.to;
@@ -839,25 +721,26 @@ header .name .logo { height: 30px; width: auto; display: block; }
   const chs = [...document.querySelectorAll('.dz-book [data-ch]')], rl = rail ? [...rail.querySelectorAll('a')] : [], frs = board ? [...board.children] : [];
   const pchs = [...document.querySelectorAll('.chapter')]; pchs.forEach(c => c._it = [...c.querySelectorAll('.pile .pr')]);
   const hs = document.querySelector('.hs'), track = document.getElementById('hsTrack'), hsBar = document.getElementById('hsBar');
-  const hsImgs = [...track.querySelectorAll('.hs-item')].map(a => [a, a.querySelector('img')]);
+  const hsImgs = !track ? [] : [...track.querySelectorAll('.hs-item')].map(a => [a, a.querySelector('img')]);
   const wide = matchMedia('(min-width: 821px)'), wideT = matchMedia('(min-width: 1025px)');
   function sizeHs() {
+    if (!hs) return;
     if (!reduce && wide.matches) { hs.classList.add('pin'); hs.style.height = (track.scrollWidth - innerWidth + innerHeight) + 'px'; }
     else { hs.classList.remove('pin'); hs.style.height = ''; }
   }
   function extra(vh) {
     if (reduce) return;
-    const r0 = mq.parentElement.getBoundingClientRect();
-    if (r0.bottom > 0 && r0.top < vh) { mq.style.transform = `translate3d(${(Math.max(0, vh * 0.8 - r0.top) * 2.2).toFixed(1)}px,0,0)`; }
+    const r0 = mq ? mq.parentElement.getBoundingClientRect() : {bottom:0,top:0};
+    if (mq && r0.bottom > 0 && r0.top < vh) { mq.style.transform = `translate3d(${(Math.max(0, vh * 0.8 - r0.top) * 2.2).toFixed(1)}px,0,0)`; }
     floats.forEach(el => { const r = el.parentElement.getBoundingClientRect(); el.style.setProperty('--fy', ((r.top + r.height / 2 - vh / 2) * +el.dataset.float).toFixed(1) + 'px'); });
-    { const r = intro.getBoundingClientRect(); intro.style.setProperty('--ip', Math.min(1, Math.max(0, -r.top / (r.height - vh))).toFixed(3)); }
-    { const r = document.getElementById('community').getBoundingClientRect(); document.getElementById('skipDz').classList.toggle('show', r.top < vh * 0.6 && r.bottom > vh); }
-    { const r = book.getBoundingClientRect(); rail.classList.toggle('show', r.top < vh * 0.15 && r.bottom > vh * 0.5); rail.style.setProperty('--rp', Math.min(1, Math.max(0, (vh * 0.5 - r.top) / r.height)).toFixed(4));
+    if (intro) { const r = intro.getBoundingClientRect(); intro.style.setProperty('--ip', Math.min(1, Math.max(0, -r.top / (r.height - vh))).toFixed(3)); }
+    if (document.getElementById('skipDz')) { const r = document.getElementById('community').getBoundingClientRect(); document.getElementById('skipDz').classList.toggle('show', r.top < vh * 0.6 && r.bottom > vh); }
+    if (book) { const r = book.getBoundingClientRect(); rail.classList.toggle('show', r.top < vh * 0.15 && r.bottom > vh * 0.5); rail.style.setProperty('--rp', Math.min(1, Math.max(0, (vh * 0.5 - r.top) / r.height)).toFixed(4));
       let cur = 0; chs.forEach(c => { if (c.getBoundingClientRect().top < vh * 0.55) cur = +c.dataset.ch; }); rl.forEach(a => a.classList.toggle('on', +a.dataset.n === cur)); rl.forEach(a => a.classList.toggle('past', +a.dataset.n < cur)); }
     pchs.forEach(c => { const r = c.getBoundingClientRect(), p = (-r.top) / Math.max(1, r.height - vh); c._it.forEach((el, i) => el.classList.toggle('in', i === 0 ? p > -0.6 : p > (i - 0.2) / c._it.length)); });
-    { const w = board.parentElement.parentElement.getBoundingClientRect(), p = Math.min(1, Math.max(0, -w.top / (w.height - vh))); frs.forEach((fr, i) => fr.classList.toggle('on', p > (i + 0.5) / (frs.length + 2))); board.parentElement.classList.toggle('done', p > (frs.length + 0.6) / (frs.length + 2)); }
-    if (wideT.matches) { const r = tickets.getBoundingClientRect(); const p = Math.min(1, Math.max(0, (vh - r.top) / (vh * 0.7))); tickets.style.setProperty('--p', (1 - Math.pow(1 - p, 3)).toFixed(3)); }
-    if (hs.classList.contains('pin')) {
+    if (board) { const w = board.parentElement.parentElement.getBoundingClientRect(), p = Math.min(1, Math.max(0, -w.top / (w.height - vh))); frs.forEach((fr, i) => fr.classList.toggle('on', p > (i + 0.5) / (frs.length + 2))); board.parentElement.classList.toggle('done', p > (frs.length + 0.6) / (frs.length + 2)); }
+    if (wideT.matches && tickets) { const r = tickets.getBoundingClientRect(); const p = Math.min(1, Math.max(0, (vh - r.top) / (vh * 0.7))); tickets.style.setProperty('--p', (1 - Math.pow(1 - p, 3)).toFixed(3)); }
+    if (hs && hs.classList.contains('pin')) {
       const r = hs.getBoundingClientRect(), max = track.scrollWidth - innerWidth;
       const p = Math.min(1, Math.max(0, -r.top / (r.height - vh)));
       track.style.transform = `translate3d(${(-p * max).toFixed(1)}px,0,0)`;
@@ -882,7 +765,7 @@ header .name .logo { height: 30px; width: auto; display: block; }
         el.style.transform = `translate3d(${(mx * d).toFixed(1)}px, ${(ty + my * d).toFixed(1)}px, 0)`;
       });
       // Deck: cards underneath shrink and dim as the next ones slide over
-      const H = cards[0].offsetHeight;
+      const H = cards.length ? cards[0].offsetHeight : 1;
       const prog = cards.map(c => { const top = parseFloat(getComputedStyle(c).top); return Math.min(1, Math.max(0, 1 - (c.getBoundingClientRect().top - top) / H)); });
       cards.forEach((c, i) => {
         let cover = 0; for (let j = i + 1; j < cards.length; j++) cover += prog[j];
