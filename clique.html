@@ -1,0 +1,409 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Clique · Sajedah Andalsi</title>
+<meta name="claude:search" content="UX case study for Clique, a shared alarm clock web app for teams. White page with electric blue accents, research, prototypes, testing findings, safety choices, and a tap-to-wake demo.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Funnel+Display:wght@500;600;700&family=Funnel+Sans:wght@400;500&display=swap">
+<style>
+/* Clique case study. Content and screens come from the group's Figma slides. */
+:root {
+  --bg: #ffffff; --soft: #f4f4f5; --ink: #0e0e0e; --sec: #4a4a4a; --mut: #6b6b6b;
+  --line: rgba(14, 14, 14, 0.12); --accent: #1f44ff;
+  --display: "Funnel Display", "Helvetica Neue", system-ui, sans-serif;
+  --body: "Funnel Sans", "Helvetica Neue", system-ui, sans-serif;
+  --gut: max(40px, env(safe-area-inset-left, 0px)); --gutr: max(40px, env(safe-area-inset-right, 0px));
+  color-scheme: light;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 18px/1.65 var(--body); -webkit-font-smoothing: antialiased; overflow-x: clip; }
+img { display: block; max-width: 100%; }
+a { color: inherit; text-decoration: none; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
+h1, h2, h3, p, blockquote, figure { margin: 0; }
+h1, h2, h3 { font-family: var(--display); font-weight: 600; }
+@view-transition { navigation: auto; }
+
+/* Header + reading progress */
+header { position: fixed; top: 0; left: 0; right: 0; z-index: 20; height: 68px; display: flex; align-items: center; justify-content: space-between; padding: 0 var(--gutr) 0 var(--gut); background: rgba(255, 255, 255, .92); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); box-shadow: 0 1px 0 var(--line); }
+header .name { font: 600 18px var(--display); display: flex; gap: 10px; align-items: center; }
+header .dot { width: 10px; height: 10px; border-radius: 50%; background: var(--accent); }
+header nav { display: flex; gap: 24px; font-size: 15px; color: var(--sec); }
+header nav a:hover { color: var(--accent); }
+.progress { position: fixed; top: 68px; left: 0; height: 2px; width: 100%; background: var(--accent); transform-origin: 0 50%; transform: scaleX(0); z-index: 21; }
+
+/* Hero */
+.hero { padding: 140px var(--gutr) 0 var(--gut); max-width: 1400px; margin: 0 auto; }
+.back { font-size: 15px; color: var(--mut); display: inline-flex; gap: 8px; }
+.back:hover { color: var(--accent); }
+.meta { margin-top: 32px; font-size: 15px; color: var(--mut); display: flex; flex-wrap: wrap; gap: 4px 0; }
+.meta span + span::before { content: "·"; margin: 0 10px; }
+.hero h1 { font-size: clamp(64px, 11vw, 176px); line-height: .86; letter-spacing: -0.065em; font-weight: 700; margin-top: 16px; }
+.hero .sub { display: grid; grid-template-columns: 1fr auto; gap: 24px 48px; align-items: end; margin-top: 28px; }
+.hero .sub p { font-size: clamp(20px, 2vw, 26px); color: var(--sec); max-width: 36ch; line-height: 1.4; }
+.pill { display: inline-flex; align-items: center; height: 50px; padding: 0 24px; border-radius: 99px; background: var(--accent); color: #fff; font-weight: 500; font-size: 16px; white-space: nowrap; transition: background-color .25s; }
+.pill:hover { background: var(--ink); }
+.cover { margin: 56px auto 0; max-width: 1400px; padding: 0 var(--gutr) 0 var(--gut); }
+.cover .im { border-radius: 24px; overflow: hidden; aspect-ratio: 16 / 9; background: var(--soft); position: relative; }
+.cover .im img { position: absolute; left: 0; top: -10%; width: 100%; height: 120%; object-fit: cover; will-change: transform; }
+.stats { max-width: 1400px; margin: 0 auto; padding: 48px var(--gutr) 0 var(--gut); display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; }
+.stat { border-top: 2px solid var(--ink); padding-top: 16px; }
+.stat .n { font: 700 clamp(44px, 5vw, 72px)/1 var(--display); letter-spacing: -0.05em; font-variant-numeric: tabular-nums; }
+.stat .l { font-size: 15px; color: var(--sec); margin-top: 8px; }
+
+/* Body: sticky contents + sections */
+.body { max-width: 1400px; margin: 0 auto; padding: 120px var(--gutr) 0 var(--gut); display: grid; grid-template-columns: 220px 1fr; gap: 64px; }
+.toc { position: sticky; top: 108px; align-self: start; }
+.toc p { font-size: 14px; color: var(--mut); margin-bottom: 14px; }
+.toc ol { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; font-size: 15px; }
+.toc a { display: flex; align-items: center; gap: 12px; color: var(--mut); transition: color .25s; }
+.toc a i { width: 16px; height: 2px; background: var(--line); transition: width .35s cubic-bezier(.2, .7, .2, 1), background-color .25s; }
+.toc a.on { color: var(--ink); font-weight: 500; }
+.toc a.on i { width: 32px; background: var(--accent); }
+section { padding-bottom: 140px; scroll-margin-top: 100px; }
+.eyebrow { font-size: 15px; color: var(--accent); font-weight: 500; }
+section h2 { font-size: clamp(36px, 4.4vw, 64px); line-height: 1; letter-spacing: -0.045em; margin-top: 12px; max-width: 18ch; }
+.lead { font-size: 21px; color: var(--sec); max-width: 60ch; margin-top: 24px; line-height: 1.55; }
+.grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-top: 48px; }
+.grid3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin-top: 48px; }
+.item { border-top: 1px solid var(--line); padding-top: 18px; }
+.item b { display: block; font: 600 21px/1.25 var(--display); letter-spacing: -0.02em; }
+.item p { color: var(--sec); font-size: 16px; margin-top: 8px; }
+.item .num { font: 600 14px var(--display); color: var(--accent); display: block; margin-bottom: 8px; }
+figure { margin-top: 48px; }
+figure .im { border-radius: 18px; overflow: hidden; background: var(--soft); position: relative; }
+figure img { width: 100%; height: 100%; object-fit: cover; }
+figcaption { font-size: 15px; color: var(--mut); margin-top: 12px; }
+.figs2 { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+.figs2 figure { margin-top: 48px; }
+
+/* Placeholders */
+.todo { color: var(--accent); }
+.ph { display: flex; flex-direction: column; justify-content: flex-end; gap: 2px; padding: 18px; font-size: 14px; color: var(--mut); background: var(--soft); }
+.ph b { color: var(--accent); font-weight: 600; }
+
+/* Constraints: can vs can't */
+.split { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-top: 48px; }
+.split > div { border-radius: 20px; padding: 28px; }
+.split .yes { background: var(--soft); }
+.split .no { border: 1px solid var(--line); }
+.split h3 { font-size: 22px; letter-spacing: -0.02em; display: flex; align-items: center; gap: 10px; }
+.split h3 i { width: 10px; height: 10px; border-radius: 50%; background: var(--accent); }
+.split .no h3 i { background: transparent; border: 2px solid var(--mut); }
+.split ul { margin: 16px 0 0; padding: 0; list-style: none; display: grid; gap: 10px; font-size: 16px; color: var(--sec); }
+
+/* Survey bars */
+.bars { margin-top: 48px; display: grid; gap: 18px; max-width: 860px; }
+.bars h3 { font-size: 20px; letter-spacing: -0.02em; margin-top: 16px; }
+.bar { display: grid; grid-template-columns: 80px 1fr; gap: 20px; align-items: center; }
+.bar .f { font: 700 26px var(--display); letter-spacing: -0.03em; font-variant-numeric: tabular-nums; }
+.bar .t { font-size: 16px; color: var(--sec); }
+.bar .track { grid-column: 2; height: 8px; border-radius: 99px; background: var(--soft); overflow: hidden; margin-top: 8px; }
+.bar .track i { display: block; height: 100%; width: var(--w); background: var(--accent); border-radius: 99px; transform-origin: 0 50%; transition: transform 1.1s cubic-bezier(.2, .7, .2, 1); }
+.anim .bar .track i { transform: scaleX(0); }
+.anim .bars.in .bar .track i { transform: scaleX(1); }
+
+/* Quotes */
+blockquote { margin-top: 48px; font: 500 clamp(28px, 3.2vw, 44px)/1.18 var(--display); letter-spacing: -0.03em; max-width: 26ch; padding-left: 28px; border-left: 4px solid var(--accent); }
+blockquote cite { display: block; font: 400 15px var(--body); letter-spacing: 0; color: var(--mut); margin-top: 16px; font-style: normal; }
+.qpair { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-top: 48px; }
+.q { border-radius: 20px; padding: 28px; background: var(--soft); }
+.q.miss { background: var(--ink); color: #fff; }
+.q span { font: 600 14px var(--display); color: var(--accent); }
+.q.miss span { color: #8fa2ff; }
+.q p { font: 500 22px/1.35 var(--display); letter-spacing: -0.02em; margin-top: 12px; }
+
+/* Persona */
+.persona { display: grid; grid-template-columns: 280px 1fr; gap: 40px; margin-top: 48px; align-items: start; }
+.persona .im { aspect-ratio: 4 / 5; border-radius: 20px; overflow: hidden; }
+.persona blockquote { margin-top: 0; font-size: clamp(24px, 2.4vw, 32px); }
+.tags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 24px; }
+.tags span { border: 1px solid var(--line); border-radius: 99px; padding: 6px 14px; font-size: 14px; }
+
+/* Prototype versions */
+.versions { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 24px; }
+.v { border: 1px solid var(--line); border-radius: 18px; padding: 22px; transition: border-color .25s, transform .35s cubic-bezier(.2, .7, .2, 1); }
+.v:hover { border-color: var(--accent); transform: translateY(-4px); }
+.v span { font: 700 32px var(--display); color: var(--accent); letter-spacing: -0.04em; }
+.v b { display: block; font: 600 18px var(--display); margin-top: 8px; }
+.v p { font-size: 15px; color: var(--sec); margin-top: 6px; }
+
+/* Next project */
+.next { display: block; background: var(--ink); color: #fff; margin-top: 40px; position: relative; overflow: hidden; }
+.next .in { max-width: 1400px; margin: 0 auto; padding: 120px var(--gutr) 120px var(--gut); display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: center; }
+.next small { color: rgba(255, 255, 255, .6); font-size: 15px; }
+.next h2 { font-size: clamp(56px, 8vw, 128px); line-height: .9; letter-spacing: -0.06em; margin-top: 12px; transition: color .25s; }
+.next:hover h2 { color: #8fa2ff; }
+.next .im { border-radius: 20px; overflow: hidden; aspect-ratio: 1150 / 759; }
+.next .im img { width: 100%; height: 100%; object-fit: cover; transition: transform .8s cubic-bezier(.2, .7, .2, 1); }
+.next:hover .im img { transform: scale(1.04); }
+footer { background: var(--ink); color: rgba(255, 255, 255, .6); padding: 0 var(--gutr) 40px var(--gut); font-size: 15px; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 16px; }
+footer nav { display: flex; gap: 20px; flex-wrap: wrap; }
+footer a:hover { color: #fff; }
+
+/* Reveal */
+.rv { transition: opacity .9s cubic-bezier(.2, .7, .2, 1), transform .9s cubic-bezier(.2, .7, .2, 1); }
+.anim .rv:not(.in) { opacity: 0; transform: translateY(36px); }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .cover .im img { transform: none !important; }
+  .anim .bar .track i { transform: none; }
+  @view-transition { navigation: none; }
+}
+
+@media (max-width: 1024px) {
+  .body { grid-template-columns: 1fr; gap: 0; padding-top: 88px; }
+  .toc { display: none; }
+  .stats { grid-template-columns: 1fr 1fr; }
+  .next .in { grid-template-columns: 1fr; }
+}
+@media (max-width: 720px) {
+  :root { --gut: max(16px, env(safe-area-inset-left, 0px)); --gutr: max(16px, env(safe-area-inset-right, 0px)); }
+  body { font-size: 17px; }
+  header nav { gap: 16px; font-size: 14px; }
+  header nav a.opt { display: none; }
+  .hero { padding-top: 104px; }
+  .hero .sub { grid-template-columns: 1fr; }
+  .cover .im { aspect-ratio: 4 / 3; border-radius: 18px; }
+  .grid2, .grid3, .split, .figs2, .qpair, .versions { grid-template-columns: 1fr; }
+  .persona { grid-template-columns: 1fr; }
+  .persona .im { max-width: 240px; }
+  section { padding-bottom: 96px; }
+  .lead { font-size: 18px; }
+  .bar { grid-template-columns: 64px 1fr; gap: 14px; }
+  .bar .f { font-size: 22px; }
+}
+
+/* Caffeine Collectiv: one calm reading column */
+.cc .hero h1 { font-size: clamp(52px, 8.4vw, 132px); line-height: .9; }
+.cc .body { grid-template-columns: 200px minmax(0, 760px); justify-content: start; gap: 80px; }
+.cc section { padding-bottom: 120px; }
+.cc section h2 { font-size: clamp(32px, 3.6vw, 48px); line-height: 1.08; letter-spacing: -0.035em; max-width: 22ch; }
+.cc .lead { font-size: 19px; line-height: 1.7; color: var(--sec); max-width: 64ch; }
+.cc .note { margin-top: 28px; padding: 20px 24px; border-radius: 16px; background: var(--soft); font-size: 16px; color: var(--sec); max-width: 64ch; }
+.cc .note b { color: var(--ink); font-weight: 600; }
+.cc figure .im { border-radius: 16px; border: 1px solid var(--line); }
+.cc .bars h3 { font: 500 17px var(--body); color: var(--ink); letter-spacing: 0; margin-top: 28px; }
+.cc .bars h3 small { color: var(--mut); font-size: 15px; margin-left: 8px; }
+.cc .bar { grid-template-columns: 64px 1fr; row-gap: 4px; }
+.cc .bar .f { font-size: 20px; }
+.cc .bar .t { font-size: 16px; }
+.cc .stats { grid-template-columns: repeat(4, 1fr); }
+.cc .stat { border-top-width: 1px; }
+.cc .stat .n { font-size: clamp(40px, 4.4vw, 60px); }
+.feat { display: grid; grid-template-columns: 220px 1fr; gap: 40px; align-items: start; padding: 40px 0; border-top: 1px solid var(--line); }
+.feat:first-of-type { margin-top: 40px; }
+.feat .shot { border-radius: 22px; overflow: hidden; border: 1px solid var(--line); aspect-ratio: 390 / 844; background: var(--soft); }
+.feat .shot img { width: 100%; height: 100%; object-fit: cover; object-position: top; }
+.feat .num { font: 600 14px var(--display); color: var(--accent); }
+.feat h3 { font-size: 24px; letter-spacing: -0.02em; margin-top: 6px; }
+.feat p { color: var(--sec); font-size: 17px; margin-top: 10px; }
+.feat ul { margin: 14px 0 0; padding-left: 18px; color: var(--sec); font-size: 16px; display: grid; gap: 6px; }
+.shots3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 40px; }
+.shots3 figure { margin: 0; }
+.shots3 .im { aspect-ratio: 390 / 844; border-radius: 18px !important; }
+.shots3 img { object-position: top; }
+.before { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 40px; }
+.before > div { border: 1px solid var(--line); border-radius: 16px; padding: 22px 24px; }
+.before span { font: 600 13px var(--display); letter-spacing: .04em; text-transform: uppercase; color: var(--mut); }
+.before .after span { color: var(--accent); }
+.before p { margin-top: 8px; font-size: 17px; }
+.cc .cover .im { aspect-ratio: 2300 / 1518; border-radius: 20px; }
+@media (max-width: 1024px) { .cc .body { grid-template-columns: 1fr; } }
+@media (max-width: 720px) {
+  .cc .stats { grid-template-columns: 1fr 1fr; }
+  .feat { grid-template-columns: 1fr; gap: 20px; }
+  .feat .shot { max-width: 220px; }
+  .shots3 { grid-template-columns: repeat(3, 1fr); gap: 8px; }
+  .before { grid-template-columns: 1fr; }
+}
+
+/* Covers: show the whole image, no crop */
+.cover .im img { top: 0 !important; height: 100% !important; transform: none !important; }
+.next .im { aspect-ratio: 3 / 2 !important; }
+.cc-proto{display:grid;grid-template-columns:340px 1fr;gap:48px;align-items:center;margin-top:32px}
+.cc-frame{width:340px;height:700px;border-radius:24px;background:transparent;overflow:hidden}
+.cc-frame iframe{width:100%;height:100%;border:0;display:block;background:transparent}
+.cc-steps{list-style:none;padding:0;margin:0;display:grid;gap:22px;counter-reset:s}
+.cc-steps li{counter-increment:s;display:grid;grid-template-columns:44px 1fr;gap:4px 14px}
+.cc-steps li::before{content:counter(s);grid-row:span 2;width:36px;height:36px;border-radius:50%;background:var(--accent);color:#fff;display:grid;place-items:center;font-size:15px;font-weight:500}
+.cc-steps b{font-weight:500;font-size:18px}.cc-steps span{color:#6b6b6b;font-size:15px;line-height:1.45}
+@media (max-width:900px){.cc-proto{grid-template-columns:1fr}.cc-frame{width:340px;height:700px;margin:0 auto}}
+
+header .name .logo { height: 30px; width: auto; display: block; }
+@media (max-width: 600px) { header .name .logo { height: 26px; } }
+
+/* Clique */
+.clq .cover .im { aspect-ratio: 16 / 9; background: #1c1c19; }
+.clq .hero .pill { justify-self: start; }
+.clq .q p { margin-top: 0; }
+.clq blockquote { font-size: clamp(26px, 2.8vw, 36px); }
+.clq figure img { height: auto; border-radius: 16px; }
+.phones { display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px 24px; margin-top: 48px; }
+.phones.two { grid-template-columns: repeat(2, 220px); }
+.phones figure { margin: 0; }
+.clq .phones img { border-radius: 0; }
+.clq .two img { aspect-ratio: 552 / 1096; object-fit: cover; object-position: top; border-radius: 14px; }
+.clq .pics img { border-radius: 16px; aspect-ratio: 3 / 4; }
+.pics + .lead { margin-top: 48px; }
+.fix { border-top: 1px solid var(--line); padding: 28px 0 36px; }
+.lead + .fix { margin-top: 28px; }
+.fix h3, .try { font-size: 22px; letter-spacing: -0.02em; }
+.try { margin-top: 56px; }
+.fix > div { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; align-items: end; margin-top: 20px; }
+.fix figure { margin: 0; align-self: start; }
+.clq .fix img { border-radius: 0; }
+.fix figcaption b { display: block; color: var(--mut); font-weight: 500; }
+.fix figcaption b.on { color: var(--accent); }
+.wake { margin-top: 20px; background: #121212; color: #fff; border-radius: 20px; padding: 40px 28px 32px; text-align: center; }
+.wake ul { list-style: none; margin: 0 auto; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; max-width: 400px; }
+.wake button { font: 600 22px var(--display); width: 88px; height: 88px; border-radius: 50%; border: 0; cursor: pointer; background: #333; color: #b5b5b5; transition: background-color .5s, color .5s; }
+.wake button[aria-pressed="true"] { background: #d5f79d; color: #1c260c; }
+.wake li span { display: block; font-size: 15px; color: #b5b5b5; margin-top: 8px; }
+.wake .status { font: 600 24px/1.2 var(--display); letter-spacing: -0.02em; margin-top: 28px; }
+.wake .again { font: 500 16px var(--body); width: auto; height: 44px; padding: 0 20px; border-radius: 99px; background: none; color: #d5f79d; margin-top: 8px; }
+.wake :focus-visible { outline-color: #fff; }
+.clq .cover svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.cover circle { fill: #d5f79d; opacity: 0; animation: wakeup 12s ease-in-out infinite; animation-delay: calc(var(--i) * .9s); }
+@keyframes wakeup { 0%, 4% { opacity: 0; } 14%, 48% { opacity: 1; } 62%, 100% { opacity: 0; } }
+.clip { display: block; width: 100%; height: auto; background: #121212; border-radius: 22px; }
+.pairs { display: grid; grid-template-columns: 1fr 1fr; gap: 32px 24px; margin-top: 48px; }
+.pairs figure { margin: 0; }
+.pair { display: grid; grid-template-columns: 30% auto minmax(0, 1fr); gap: 10px; align-items: center; background: #121212; border-radius: 20px; padding: 18px 14px; color: #b5b5b5; }
+.pair i { font-style: normal; }
+.clq .pair img { border-radius: 0; }
+.pair .clip { border-radius: 12px; }
+.clipctl { margin-top: 16px; }
+.clq .stats { grid-template-columns: repeat(3, 1fr); }
+.pause { font: 500 15px var(--body); color: var(--accent); background: none; border: 0; padding: 10px 0; min-height: 44px; cursor: pointer; }
+@media (prefers-reduced-motion: reduce) { .cover circle { animation: none; } }
+@media (max-width: 720px) { .wake { padding: 28px 12px; } .wake button:not(.again) { width: 76px; height: 76px; } .clq .cover .im { aspect-ratio: 16 / 9; } .phones, .phones.two { grid-template-columns: 1fr 1fr; gap: 24px 16px; } .phones.pics { grid-template-columns: repeat(3, 1fr); gap: 8px; } .clq .pics img { border-radius: 12px; } .fix > div { gap: 12px; } .pairs { grid-template-columns: 1fr; } .clip { border-radius: 16px; } }
+</style></head><body class="cc clq">
+
+<header><a class="name" href="index.html"><img class="logo" src="images/logo-blue.svg" alt="Designs by Sajedah"></a><nav aria-label="Main"><a href="gallery.html">Gallery</a><a class="opt" href="index.html#community">Community</a><a href="index.html#about">About</a><a href="index.html#contact">Contact</a></nav></header>
+<div class="progress" id="progress" aria-hidden="true"></div>
+
+<main>
+<div class="hero"><a class="back" href="index.html#work">← All projects</a>
+<p class="meta"><span>Web app</span><span>Group project</span><span>IXD 415</span><span>2026</span></p>
+<h1>Clique</h1><div class="sub"><p>A shared alarm clock for teams. It rings until everyone is awake.</p><a class="pill" href="https://clique-clock.vercel.app" target="_blank" rel="noopener">Open the live app ↗</a></div></div>
+<div class="cover"><div class="im"><img src="images/clique/cover.jpg" alt="Clique, show up together"><svg viewBox="0 0 1920 1080" aria-hidden="true"><circle cx="438" cy="733" r="43" style="--i:0"/><circle cx="562" cy="766" r="43" style="--i:1"/><circle cx="686" cy="733" r="43" style="--i:2"/><circle cx="686" cy="304" r="43" style="--i:3"/><circle cx="562" cy="270" r="43" style="--i:4"/><circle cx="438" cy="304" r="43" style="--i:5"/></svg></div></div>
+<div class="stats"><div class="stat rv"><div class="n">7</div><div class="l">people interviewed</div></div><div class="stat rv"><div class="n">2</div><div class="l">prototypes</div></div><div class="stat rv"><div class="n">3</div><div class="l">rounds of testing</div></div></div>
+<div class="body"><aside class="toc" aria-label="Sections"><p>On this page</p><ol id="toc"><li><a href="#problem"><i></i>The problem</a></li><li><a href="#research"><i></i>Research</a></li><li><a href="#prototype-1"><i></i>Prototype 1</a></li><li><a href="#prototype-2"><i></i>Prototype 2</a></li><li><a href="#merge"><i></i>Four versions, one app</a></li><li><a href="#app"><i></i>The app</a></li><li><a href="#testing"><i></i>Final testing</a></li><li><a href="#safety"><i></i>Safety</a></li></ol></aside><div>
+<section id="problem"><p class="eyebrow rv">The problem</p><h2 class="rv">One person sleeping in can hold up the whole team.</h2>
+<p class="lead rv">Teams count on each other to show up on time, but it's hard to hold anyone accountable before it's too late. Clique moves that accountability to the start of the day, with one alarm the whole team wakes up to.</p></section>
+<section id="research"><p class="eyebrow rv">Research</p><h2 class="rv">People follow through when someone else is counting on them.</h2>
+<p class="lead rv">We interviewed 7 people about the groups they belong to. The same idea kept coming up: relying on other people is hard, but being relied on gets you moving.</p>
+<div class="qpair"><div class="q rv"><p>“You kind of just have to rely on other people, and that is hard sometimes.”</p></div><div class="q rv"><p>“There’s more pressure to follow through when someone else is counting on you.”</p></div></div>
+<p class="note rv"><b>What stood out:</b> one person couldn't stick to a screen time limit until someone else had the password.</p></section>
+<section id="prototype-1"><p class="eyebrow rv">Prototype 1</p><h2 class="rv">The shared alarm worked, but it felt like guilt.</h2>
+<p class="lead rv">We started with a low-fidelity team alarm to see if social pressure would get people up. It did.</p>
+<div class="phones two"><figure class="rv"><img src="images/clique/p1-ring.png" alt="Prototype 1 alarm ringing with 2 of 11 people up" loading="lazy"><figcaption>The alarm, with 2 of 11 up</figcaption></figure><figure class="rv"><img src="images/clique/p1-status.png" alt="Prototype 1 status screen listing who is still asleep" loading="lazy"><figcaption>Who is still asleep</figcaption></figure></div>
+<div class="qpair"><div class="q rv"><p>“I felt pressured to wake up because if everyone else is awake and I’m not I feel left behind.”</p></div><div class="q rv"><p>“What’s this outline around my icon? Oh, that means it’s me, right?”</p></div></div>
+<div class="before">
+<div class="rv"><span>Finding</span><p>The tone read as guilt and stress.</p></div><div class="after rv"><span>Change</span><p>Make it more encouraging.</p></div>
+<div class="rv"><span>Finding</span><p>The circles weren't clear right away.</p></div><div class="after rv"><span>Change</span><p>Use initials, and show Zs over anyone still asleep.</p></div>
+</div></section>
+<section id="prototype-2"><p class="eyebrow rv">Prototype 2</p><h2 class="rv">Clear roles made setup easy.</h2>
+<p class="lead rv">The second prototype split the flow in two. Coaches name a team and set the times, and players join with a code.</p>
+<figure class="rv"><img src="images/clique/p2.jpg" alt="Prototype 2 screens: welcome, coach or player, name, team code, and turning on alarms" loading="lazy"></figure>
+<div class="before">
+<div class="rv"><span>Finding</span><p>“Why is the person that's last red?”</p></div><div class="after rv"><span>Change</span><p>The last person up turns green, like everyone else.</p></div>
+<div class="rv"><span>Finding</span><p>3 people didn't know what would happen next.</p></div><div class="after rv"><span>Change</span><p>Show clear feedback after setting and turning off the alarm.</p></div>
+</div>
+<blockquote class="rv">“I would hate this but it would work lol”<cite>Prototype 2 tester</cite></blockquote></section>
+<section id="merge"><p class="eyebrow rv">Coming together</p><h2 class="rv">We each designed a version, then merged the best parts.</h2>
+<p class="lead rv">Over Thanksgiving break we each worked on our own version. Then we lined them up and picked the strongest idea from each one.</p>
+<div class="pairs"><figure class="rv"><div class="pair"><img src="images/clique/early-ring.png" alt="Early version: Time to get up" loading="lazy"><i aria-hidden="true">→</i><video class="clip" src="images/clique/part-dial.mp4" poster="images/clique/part-dial-poster.jpg" width="560" height="502" muted loop playsinline preload="none" aria-label="The final ringing dial, with teammates landing on it as they wake up"></video></div><figcaption>The ringing dial</figcaption></figure><figure class="rv"><div class="pair"><img src="images/clique/early-week.png" alt="Early version with dotted digits and a week view" loading="lazy"><i aria-hidden="true">→</i><video class="clip" src="images/clique/part-week.mp4" poster="images/clique/part-week-poster.jpg" width="560" height="502" muted loop playsinline preload="none" aria-label="The final schedule switching between week and month"></video></div><figcaption>The digits and schedule</figcaption></figure><figure class="rv"><div class="pair"><img src="images/clique/early-time.png" alt="Early version with a curved time picker" loading="lazy"><i aria-hidden="true">→</i><video class="clip" src="images/clique/part-time.mp4" poster="images/clique/part-time-poster.jpg" width="560" height="502" muted loop playsinline preload="none" aria-label="The final time wheel turning from 7 to 5"></video></div><figcaption>The time wheel</figcaption></figure><figure class="rv"><div class="pair"><img src="images/clique/early-watch.png" alt="Early version with a stopwatch" loading="lazy"><i aria-hidden="true">→</i><video class="clip" src="images/clique/part-up.mp4" poster="images/clique/part-up-poster.jpg" width="560" height="502" muted loop playsinline preload="none" aria-label="The final dial turning green when everyone is up"></video></div><figcaption>The “Everyone's up” moment</figcaption></figure></div><p class="clipctl"><button type="button" class="pause">Pause clips</button></p>
+<div class="grid2">
+<div class="item rv"><b>Who it's for</b><p>Teams, with a coach or captain who sets the alarm.</p></div>
+<div class="item rv"><b>Where it lives</b><p>A website, so anyone can join from the phone they have.</p></div>
+</div></section>
+<section id="app"><p class="eyebrow rv">The app</p><h2 class="rv">The alarm keeps ringing until the whole team is up.</h2>
+<p class="lead rv">Create a team, share the code, and set the alarm. When it rings, everyone sees who's awake.</p>
+<div class="phones"><figure class="rv"><video class="clip" src="images/clique/join.mp4" poster="images/clique/join-poster.jpg" width="720" height="1558" muted loop playsinline preload="none" aria-label="Joining a team: entering a name, typing the team code and landing on the next alarm"></video><figcaption>1. Join with the team code</figcaption></figure><figure class="rv"><video class="clip" src="images/clique/set.mp4" poster="images/clique/set-poster.jpg" width="720" height="1558" muted loop playsinline preload="none" aria-label="Setting an alarm: turning the time wheel, picking a day and choosing a sound"></video><figcaption>2. Set the time, day and sound</figcaption></figure><figure class="rv"><video class="clip" src="images/clique/wake.mp4" poster="images/clique/wake-poster.jpg" width="720" height="1558" muted loop playsinline preload="none" aria-label="The alarm rings, teammates land on the dial one by one, and the screen turns green when everyone is up"></video><figcaption>3. Wake up together</figcaption></figure></div><p class="clipctl"><button type="button" class="pause">Pause clips</button></p>
+<h3 class="try rv">Try it: wake the team</h3>
+<div class="wake rv" id="wake"><ul><li><button type="button" data-n="MK" aria-pressed="false" aria-label="Wake MK">MK</button><span>Asleep</span></li><li><button type="button" data-n="TP" aria-pressed="false" aria-label="Wake TP">TP</button><span>Asleep</span></li><li><button type="button" data-n="JL" aria-pressed="false" aria-label="Wake JL">JL</button><span>Asleep</span></li><li><button type="button" data-n="SO" aria-pressed="false" aria-label="Wake SO">SO</button><span>Asleep</span></li><li><button type="button" data-n="DB" aria-pressed="false" aria-label="Wake DB">DB</button><span>Asleep</span></li><li><button type="button" data-n="AK" aria-pressed="false" aria-label="Wake AK">AK</button><span>Asleep</span></li></ul><p class="status" role="status">0 of 6 up. Tap to wake them.</p><button type="button" class="again" hidden>Start over</button></div>
+<p class="rv" style="margin-top:12px;font-size:15px;color:var(--mut)">A simple demo of the idea. <a href="https://clique-clock.vercel.app" target="_blank" rel="noopener" style="color:var(--accent)">Open the live app ↗</a></p></section>
+<section id="testing"><p class="eyebrow rv">Final testing</p><h2 class="rv">Every group got in without help. Setting the alarm was harder.</h2>
+<p class="lead rv">For the last round, groups used Clique together on their own phones. "Everyone's up" was a clear moment of satisfaction for each group.</p>
+<div class="phones pics"><figure class="rv"><img src="images/clique/t1.jpg" alt="Four phones on a table, all open to Clique" loading="lazy"></figure><figure class="rv"><img src="images/clique/t2.jpg" alt="Three people joining a team on their phones" loading="lazy"></figure><figure class="rv"><img src="images/clique/t3.jpg" alt="Two people setting an alarm at a table" loading="lazy"></figure></div>
+<p class="lead rv">Setting the alarm needed four fixes.</p>
+<div class="fix rv "><h3>Nobody wanted to name their alarm</h3><div><figure><img src="images/clique/name-before.png" alt="Before: A name was required." loading="lazy"><figcaption><b>Before</b> A name was required.</figcaption></figure><figure><img src="images/clique/name-after.png" alt="After: The name is optional." loading="lazy"><figcaption><b class="on">After</b> The name is optional.</figcaption></figure></div></div>
+<div class="fix rv "><h3>AM and PM were hard to find</h3><div><figure><img src="images/clique/ampm-before.png" alt="Before: Hidden below the fold." loading="lazy"><figcaption><b>Before</b> Hidden below the fold.</figcaption></figure><figure><img src="images/clique/ampm-after.png" alt="After: A pill right above Next." loading="lazy"><figcaption><b class="on">After</b> A pill right above Next.</figcaption></figure></div></div>
+<div class="fix rv "><h3>The day picker was hidden</h3><div><figure><img src="images/clique/day-hidden-before.png" alt="Before: Its own step, which people missed." loading="lazy"><figcaption><b>Before</b> Its own step, which people missed.</figcaption></figure><figure><img src="images/clique/day-hidden-after.png" alt="After: A button on the time screen." loading="lazy"><figcaption><b class="on">After</b> A button on the time screen.</figcaption></figure></div></div>
+<div class="fix rv "><h3>Alarms were saved for tomorrow</h3><div><figure><img src="images/clique/tomorrow-before.png" alt="Before: Tomorrow was already picked, and 3 people set the wrong day." loading="lazy"><figcaption><b>Before</b> Tomorrow was already picked, and 3 people set the wrong day.</figcaption></figure><figure><img src="images/clique/tomorrow-after.png" alt="After: Nothing is picked, and a dot marks today." loading="lazy"><figcaption><b class="on">After</b> Nothing is picked, and a dot marks today.</figcaption></figure></div></div></section>
+<section id="safety"><p class="eyebrow rv">Designing for safety</p><h2 class="rv">Peer pressure is the feature, and also the risk.</h2>
+<p class="lead rv">Some of the people on these teams are minors, so we planned for what could go wrong.</p>
+<div class="before">
+<div class="rv"><span>Risk</span><p>Someone is sick, traveling or has a dead phone.</p></div><div class="after rv"><span>Answer</span><p>The ring stops after 10 minutes.</p></div>
+<div class="rv"><span>Risk</span><p>Someone keeps it ringing on purpose.</p></div><div class="after rv"><span>Answer</span><p>The coach can end it for everyone.</p></div>
+<div class="rv"><span>Risk</span><p>The last one up gets shamed.</p></div><div class="after rv"><span>Answer</span><p>They turn green like everyone else.</p></div>
+</div>
+<h3 class="try rv">What we chose not to build</h3>
+<div class="grid3" style="margin-top:20px">
+<div class="item rv"><b>Photo proof</b><p>It puts bedrooms on camera.</p></div>
+<div class="item rv"><b>Location tracking</b><p>It shows where kids live.</p></div>
+<div class="item rv"><b>Motion sensing</b><p>It shuts out injured players.</p></div>
+</div></section>
+</div></div>
+<a class="next" href="threadline.html"><div class="in"><div><small>Next project</small><h2>Threadline</h2></div><div class="im"><img src="images/threadline/cover.jpg" alt="Threadline coach app" loading="lazy"></div></div></a>
+</main>
+<footer><span>© 2026 Sajedah Andalsi · <a href="mailto:designsbysajedah@gmail.com">designsbysajedah@gmail.com</a></span><nav aria-label="Social"><a href="https://linkedin.com/in/sajedah-andalsi" target="_blank" rel="noopener">LinkedIn</a><a href="https://www.behance.net/sajedahandalsi" target="_blank" rel="noopener">Behance</a><a href="Sajedah_Andalsi_Resume.pdf" target="_blank" rel="noopener">Résumé</a><a href="#">Back to top</a></nav></footer>
+
+<script>
+(() => {
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const bar = document.getElementById('progress'), cover = document.getElementById('coverImg');
+  const links = [...document.querySelectorAll('#toc a')];
+  const secs = links.map(a => document.querySelector(a.getAttribute('href')));
+  let tick = false;
+  function frame() {
+    tick = false;
+    const h = document.documentElement.scrollHeight - innerHeight;
+    bar.style.transform = `scaleX(${h > 0 ? scrollY / h : 0})`;
+    if (!reduce && cover) { const r = cover.parentElement.getBoundingClientRect(); const lim = r.height * 0.1, y = Math.max(-lim, Math.min(lim, (innerHeight / 2 - r.top - r.height / 2) * 0.12)); cover.style.transform = `translate3d(0, ${y.toFixed(1)}px, 0)`; }
+    let on = 0; secs.forEach((s, i) => { if (s.getBoundingClientRect().top < innerHeight * 0.4) on = i; });
+    links.forEach((a, i) => a.classList.toggle('on', i === on));
+  }
+  addEventListener('scroll', () => { if (!tick) { tick = true; requestAnimationFrame(frame); } }, { passive: true });
+  frame();
+  if (reduce || !('IntersectionObserver' in window)) return;
+  const items = [...document.querySelectorAll('.rv')].filter(el => el.getBoundingClientRect().top > innerHeight * 0.9);
+  document.documentElement.classList.add('anim');
+  document.querySelectorAll('.rv').forEach(el => { if (!items.includes(el)) el.classList.add('in'); });
+  items.forEach((el, i) => { el.style.transitionDelay = (i % 4) * 70 + 'ms'; });
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: 0.15 });
+  items.forEach(el => io.observe(el));
+})();
+</script>
+<script>
+(() => {
+  const w = document.getElementById('wake'), b = [...w.querySelectorAll('li button')], s = w.querySelector('.status'), again = w.querySelector('.again');
+  const show = () => {
+    const n = b.filter(x => x.getAttribute('aria-pressed') === 'true').length;
+    s.textContent = n === b.length ? "Everyone's up. The alarm stops." : n ? `${n} of ${b.length} up. Still ringing.` : `0 of ${b.length} up. Tap to wake them.`;
+    again.hidden = n !== b.length;
+  };
+  b.forEach(x => x.addEventListener('click', () => { x.setAttribute('aria-pressed', 'true'); x.nextElementSibling.textContent = 'Up'; show(); }));
+  again.addEventListener('click', () => { b.forEach(x => { x.setAttribute('aria-pressed', 'false'); x.nextElementSibling.textContent = 'Asleep'; }); show(); b[0].focus(); });
+})();
+</script>
+<script>
+(() => { // clips play only while they are on screen
+  const vs = [...document.querySelectorAll('.clip')], seen = new Set();
+  let paused = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const bs = [...document.querySelectorAll('.pause')];
+  const sync = () => {
+    vs.forEach(v => { if (!paused && seen.has(v)) v.play().catch(() => {}); else v.pause(); });
+    bs.forEach(b => { b.textContent = paused ? 'Play clips' : 'Pause clips'; });
+  };
+  bs.forEach(b => b.addEventListener('click', () => { paused = !paused; sync(); }));
+  if ('IntersectionObserver' in window) {
+    const io = new IntersectionObserver(es => { es.forEach(e => e.isIntersecting ? seen.add(e.target) : seen.delete(e.target)); sync(); }, { threshold: .2 });
+    vs.forEach(v => io.observe(v));
+  } else vs.forEach(v => seen.add(v));
+  sync();
+})();
+</script>
+<script src="nav.js"></script></body></html>
