@@ -653,10 +653,13 @@ html.night .hm-me img.nite{display:block}
 @media(prefers-reduced-motion:reduce){html.night,html.night body,html.night section,html.night header{transition:none}}
 .cool-k{font:600 clamp(40px,5.4vw,80px)/.95 var(--display)!important;letter-spacing:-.045em;color:var(--ink)!important;margin:0 0 40px!important}
 @media(max-width:820px){
-.pages-home .phones{display:flex!important;flex-direction:column!important;align-items:flex-start!important;overflow:visible!important;scroll-snap-type:none!important;padding:24px 28px 64px!important;gap:0!important}
-.pages-home .phone{width:54vw!important;max-width:250px;transform:translate3d(0,var(--fy,0px),0) rotate(var(--rot,0deg))!important}
-.pages-home .phone:nth-child(2){align-self:flex-end;margin-top:56px!important}
-.pages-home .phone:nth-child(3){margin:56px 0 0 4vw!important}
+.pages-home.mpin .pages{padding:0!important}
+.pages-home.mpin .ph-pin{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;display:flex;flex-direction:column;justify-content:center;padding-top:60px}
+.pages-home.mpin .sub{margin-bottom:12px!important}
+.pages-home.mpin .sub h2{font-size:36px}
+.pages-home.mpin .phones{display:flex!important;flex-wrap:nowrap!important;overflow:visible!important;scroll-snap-type:none!important;width:max-content!important;gap:20px!important;padding:12px 20px 20px!important;align-items:flex-start!important;will-change:transform}
+.pages-home.mpin .phone{width:58vw!important;max-width:250px;margin:0!important;transform:rotate(calc(var(--rot,0deg) * .5))!important}
+.pages-home.mpin .phone.mid{margin-top:28px!important}
 }
 </style>
 <script>try{if(localStorage.night==="1")document.documentElement.classList.add("night")}catch(e){}</script>
@@ -847,7 +850,7 @@ html.night .hm-me img.nite{display:block}
   const wide = matchMedia('(min-width: 821px)'), wideT = matchMedia('(min-width: 1025px)');
   function sizeHs() {
     if (!hs) return;
-    if (!reduce) { hs.classList.add('pin'); hs.style.height = (track.scrollWidth - innerWidth + innerHeight) + 'px'; }
+    if (!reduce) { hs.classList.add('pin'); hs.style.height = (track.scrollWidth - innerWidth + hs.firstElementChild.offsetHeight) + 'px'; }
     else { hs.classList.remove('pin'); hs.style.height = ''; }
   }
   function extra(vh) {
@@ -864,10 +867,9 @@ html.night .hm-me img.nite{display:block}
     if (wideT.matches && tickets) { const r = tickets.getBoundingClientRect(); const p = Math.min(1, Math.max(0, (vh - r.top) / (vh * 0.7))); tickets.style.setProperty('--p', (1 - Math.pow(1 - p, 3)).toFixed(3)); }
     if (hs && hs.classList.contains('pin')) {
       const r = hs.getBoundingClientRect(), max = track.scrollWidth - innerWidth;
-      const p = Math.min(1, Math.max(0, -r.top / (r.height - vh)));
+      const p = Math.min(1, Math.max(0, -r.top / (r.height - hs.firstElementChild.offsetHeight)));
       track.style.transform = `translate3d(${(-p * max).toFixed(1)}px,0,0)`;
       hsBar.style.transform = `scaleX(${p.toFixed(3)})`;
-      hsImgs.forEach(([a, img]) => { const ir = a.getBoundingClientRect(); if (ir.right < 0 || ir.left > innerWidth) return; const c = (ir.left + ir.width / 2 - innerWidth / 2) / innerWidth; img.style.transform = `translate3d(${(c * -ir.width * 0.08).toFixed(1)}px,0,0)`; });
     }
   }
 
@@ -888,7 +890,7 @@ html.night .hm-me img.nite{display:block}
       });
       // Deck: cards underneath shrink and dim as the next ones slide over
       const H = cards.length ? cards[0].offsetHeight : 1;
-      const prog = cards.map(c => { const top = parseFloat(getComputedStyle(c).top); return Math.min(1, Math.max(0, 1 - (c.getBoundingClientRect().top - top) / H)); });
+      const prog = cards.map(c => { const top = c._top ?? (c._top = parseFloat(getComputedStyle(c).top)); return Math.min(1, Math.max(0, 1 - (c.getBoundingClientRect().top - top) / H)); });
       cards.forEach((c, i) => {
         let cover = 0; for (let j = i + 1; j < cards.length; j++) cover += prog[j];
         c.style.transform = `scale(${(1 - Math.min(cover, 3) * 0.045).toFixed(4)})`;
@@ -906,7 +908,8 @@ html.night .hm-me img.nite{display:block}
   }
   const req = () => { if (!ticking) { ticking = true; requestAnimationFrame(frame); } };
   addEventListener('scroll', req, { passive: true });
-  addEventListener('resize', () => { sizeHs(); req(); });
+  let lastW = innerWidth;
+  addEventListener('resize', () => { if (innerWidth === lastW && matchMedia('(pointer: coarse)').matches) return; lastW = innerWidth; cards.forEach(c => c._top = undefined); sizeHs(); req(); });
   sizeHs(); if (document.fonts) document.fonts.ready.then(() => { sizeHs(); req(); });
   if (!reduce && matchMedia('(hover: hover)').matches) {
     addEventListener('mousemove', e => { mx = (e.clientX / innerWidth - 0.5) * -1; my = (e.clientY / innerHeight - 0.5) * -1; req(); }, { passive: true });
@@ -951,4 +954,19 @@ document.querySelectorAll('a.skbtn.fresh').forEach(a => a.addEventListener('clic
   addEventListener('scroll', () => requestAnimationFrame(tick), { passive: true }); tick();
 })();
 </script>
-<script src="nav.js"></script></body></html>
+<script src="nav.js"></script><script>
+// Phones on mobile: a row that slides sideways as you scroll down (pinned)
+(() => { const sec = document.querySelector('.pages-home'); if (!sec || matchMedia('(prefers-reduced-motion: reduce)').matches || !matchMedia('(max-width: 820px)').matches) return;
+  const box = sec.querySelector('.pages'), row = sec.querySelector('.phones'); if (!box || !row) return;
+  const run = document.createElement('div'), pin = document.createElement('div'); run.className = 'ph-run'; pin.className = 'ph-pin';
+  while (box.firstChild) pin.appendChild(box.firstChild); run.appendChild(pin); box.appendChild(run); sec.classList.add('mpin');
+  const max = () => Math.max(0, row.scrollWidth - innerWidth);
+  const size = () => { run.style.height = (max() + pin.offsetHeight) + 'px'; };
+  let t = false; const upd = () => { t = false; const r = run.getBoundingClientRect(), p = Math.min(1, Math.max(0, -r.top / Math.max(1, r.height - pin.offsetHeight))); row.style.transform = `translate3d(${(-p * max()).toFixed(1)}px,0,0)`; };
+  size(); upd(); let w = innerWidth;
+  addEventListener('scroll', () => { if (!t) { t = true; requestAnimationFrame(upd); } }, { passive: true });
+  addEventListener('resize', () => { if (innerWidth === w) return; w = innerWidth; size(); upd(); });
+  addEventListener('load', () => { size(); upd(); });
+})();
+</script>
+</body></html>
