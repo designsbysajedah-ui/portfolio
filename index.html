@@ -603,6 +603,21 @@ footer .mail{font-size:clamp(22px,5.2vw,76px)!important;white-space:nowrap;overf
 .more-work{display:flex;justify-content:center;padding:24px var(--gut) 96px}
 .cta-more{display:inline-flex;align-items:center;gap:10px;height:52px;padding:0 28px;border-radius:99px;background:var(--accent);color:#fff;font-weight:500;font-size:16px;text-decoration:none;transition:background .3s}
 .cta-more:hover{background:#111}
+.cool{padding:120px var(--gutr) 120px var(--gut);background:#fff}
+.cool-k{font-size:15px;color:var(--accent);font-weight:500;margin:0 0 20px}
+.cool-in{display:grid;grid-template-columns:1fr 300px;gap:6vw;align-items:start}
+.cool-list{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.cool-list li{display:flex;gap:24px;align-items:baseline;padding:22px 0;border-bottom:1px solid var(--line);cursor:default}
+.cool-list .n{font-size:13px;color:#999;width:24px;flex:none}
+.cool-list h3{margin:0;font:600 clamp(22px,2.6vw,38px)/1.1 var(--display);letter-spacing:-.035em;color:#b5b5b5;transition:color .4s}
+.cool-list h3 a{color:inherit;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px}
+.cool-list li.on h3{color:var(--ink)}.cool-list li.on .n{color:var(--accent)}
+.cool-list em{font-style:normal;color:var(--accent)}
+.cool-list li>img{display:none}
+.cool-btn{display:inline-flex;align-items:center;margin-top:16px;height:40px;padding:0 18px;border-radius:99px;background:var(--accent);color:#fff;font-size:14px;font-weight:500;text-decoration:none}
+.cool-btn:hover{background:#111}
+.cool-ph{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:16px;transform:rotate(3deg);box-shadow:0 24px 48px rgba(0,0,0,.18);position:sticky;top:120px;transition:opacity .5s}
+@media(max-width:820px){.cool{padding:80px 20px}.cool-in{display:block}.cool-ph{display:none}.cool-list li{align-items:center}.cool-list li>img{display:block;width:84px;height:84px;object-fit:cover;border-radius:10px;flex:none;margin-left:auto}.cool-list h3{color:var(--ink);font-size:21px}.cool-list .n{color:var(--accent)}}
 </style>
 </head><body>
 
@@ -647,20 +662,22 @@ footer .mail{font-size:clamp(22px,5.2vw,76px)!important;white-space:nowrap;overf
   <div class="more-work"><a class="cta-more" href="gallery.html#ux">See all case studies <span aria-hidden="true">→</span></a></div>
 </section>
 
-<section class="community dz" id="community">
-  <div class="dz-hero">
-    <img class="dz-bg px" data-speed="-0.12" data-local="1" src="images/alg/westernauto.jpg" alt="Algeria fans in jerseys and flags gathered under the Western Auto sign in Kansas City">
-    <div class="dz-in">
-      <p class="k rv">L'Algérie fi Kansas City · Founder</p>
-      <p class="big rv" id="count" data-to="120">120k+</p>
-      <h2 class="rv">people follow the community I started for Algerians in Kansas City, across Facebook and Instagram.</h2>
-      <p class="rv">I plan the events, design every post, and run the page day to day: helping Kansas Citians discover Algerian culture, and helping Algerian fans find the watch parties and gatherings across the city.</p>
-      <div class="follow rv"><a href="algerie-fi-kc.html">Read the story →</a></div>
-    </div>
-    <div class="dz-stats rv"><div><b>97K</b>Facebook followers</div><div><b>31K</b>Instagram followers</div><div><b>274</b>posts and reels</div></div>
+<section class="cool" id="community" aria-label="Cool things I've done">
+  <p class="cool-k">Cool things I've done</p>
+  <div class="cool-in">
+    <ol class="cool-list">
+      <li class="on" data-img="images/alg/westernauto.jpg"><span class="n">01</span><div><h3>Founded an Algerian World Cup page with <em>120k+</em> followers</h3><a class="cool-btn" href="algerie-fi-kc.html">Read the story →</a></div><img src="images/alg/westernauto.jpg" alt="Algeria fans under the Western Auto sign in Kansas City" loading="lazy"></li>
+      <li data-img="images/alg/live-flag.jpg"><span class="n">02</span><div><h3>Won the eXplore Lawrence tourism championship</h3></div><img src="images/alg/live-flag.jpg" alt="Hundreds of people forming a living Algerian flag in Lawrence" loading="lazy"></li>
+      <li data-img="images/sisterhood/cover.jpg"><span class="n">03</span><div><h3>Designed the <a href="digital-sisterhood.html">Digital Sisterhood</a> podcast cover</h3></div><img src="images/sisterhood/cover.jpg" alt="The Digital Sisterhood podcast cover" loading="lazy"></li>
+    </ol>
+    <img class="cool-ph" id="coolPh" src="images/alg/westernauto.jpg" alt="" aria-hidden="true">
   </div>
-
 </section>
+<script>
+(() => { const ph = document.getElementById('coolPh'), lis = [...document.querySelectorAll('.cool-list li')];
+  const pick = li => { lis.forEach(l => l.classList.toggle('on', l === li)); if (ph.getAttribute('src') !== li.dataset.img) { ph.style.opacity = 0; setTimeout(() => { ph.src = li.dataset.img; ph.style.opacity = 1; }, 250); } };
+  lis.forEach(li => { li.addEventListener('mouseenter', () => pick(li)); li.addEventListener('focusin', () => pick(li)); }); })();
+</script>
 
 <section class="hs" id="more" aria-label="Graphic design and photography">
   <div class="hs-pin">
