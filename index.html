@@ -639,17 +639,14 @@ footer .mail{font-size:clamp(22px,5.2vw,76px)!important;white-space:nowrap;overf
 .nm-btn svg{width:17px;height:17px}
 .nm-btn .sun,html.night .nm-btn .moon{display:none}
 html.night .nm-btn .sun{display:block}
-html.night{--bg:#0d0e12;--soft:#17181d;--ink:#f2f2f0;--sec:#b9b9bf;--mut:#8d8d95;--line:rgba(255,255,255,.14);--accent:#6f8bff;--on:#0d0e12;color-scheme:dark}
 html.night body{background:var(--bg);color:var(--ink)}
 html.night,html.night body,html.night section,html.night header{transition:background-color .5s,color .5s}
 html.night header,html.night header.solid{background:rgba(13,14,18,.9)}
 html.night .cool,html.night .pages-home{background:var(--bg)!important}
 html.night .cool-list h3{color:#55565c}
-html.night .cool-list li.on h3{color:var(--ink)}
+html.night .cool-list li.on h3{color:var(--ink)}html.night .cool-list h3 a:hover{color:#fff}
 html.night .card .go,html.night .btn{background:var(--ink);color:#0d0e12}
-html.night footer{background:#000;color:#fff}
 html.night .skpop,html.night .sk-im{background:#17181d}
-html.night .hm2 h1 img,html.night .logo{filter:brightness(1.9) saturate(.9)}
 html.night .hm-me img{mix-blend-mode:normal}
 html.night .hm-me img.day,.hm-me img.nite{display:none}
 html.night .hm-me img.nite{display:block}
@@ -947,5 +944,4 @@ document.querySelectorAll('a.skbtn.fresh').forEach(a => a.addEventListener('clic
   addEventListener('scroll', () => requestAnimationFrame(tick), { passive: true }); tick();
 })();
 </script>
-<script src="nav.js"></script><script>(()=>{const b=document.getElementById('nightBtn'),h=document.documentElement;if(!b)return;const sync=()=>b.setAttribute('aria-pressed',h.classList.contains('night'));sync();b.addEventListener('click',()=>{h.classList.toggle('night');try{localStorage.night=h.classList.contains('night')?'1':'0'}catch(e){}sync();if(h.classList.contains('night')){const n=document.querySelector('.hm-me img.nite');if(n)n.loading='eager'}})})();</script>
-</body></html>
+<script src="nav.js"></script></body></html>
